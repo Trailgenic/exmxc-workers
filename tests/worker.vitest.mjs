@@ -13,8 +13,6 @@ const validArgs = {
   'ex.ai_commerce.signal.get': {},
   'ex.ai_power.rankings.get': { year: '2030', edition: '2026-09-18' },
   'ex.entities.get': { industry: 'Energy' },
-  'ex.speg.get': { ticker: 'NVDA' },
-  'ex.speg.index.get': { query: 'ASML' },
   'ex.datasets.index.get': {},
   'ex.ai_power_index.get': {},
   'ex.four_forces.get': {},
@@ -325,9 +323,6 @@ describe('tools and schemas', () => {
     expect(skHynix.scarcity.ticker).toBe('000660.KS');
     expect(skHynix.scarcity.input_confidence).toBe('low');
 
-    const [wdc] = await (await req('/speg?ticker=WDC')).json();
-    expect(wdc.speg_display).toBe('≤0.38');
-    expect(wdc.growth_is_lower_bound).toBe(true);
 
     const notFound = await (await req('/power-lens?query=NVIDA')).json();
     expect(notFound.found).toBe(false);
@@ -412,68 +407,12 @@ describe('tools and schemas', () => {
     expect(manifestSchema.$id).toBe('https://mcp.exmxc.ai/schemas/ai-power-source-manifest/v2');
   });
 
-  it('serves the released sPEG Index while preserving the immutable RC1 draft and valuation boundary', async () => {
-    const releaseResponse = await req('/speg/index/v1');
-    expect(releaseResponse.status).toBe(200);
-    const release = await releaseResponse.json();
-    expect(release.release_id).toBe('speg-index-2026-09-17-v1');
-    expect(release.release_state).toBe('released');
-    expect(release.membership_mutated).toBe(true);
-    expect(release.coverage.candidate_count).toBe(10);
-    expect(release.coverage.include_recommendations).toBe(5);
-    expect(release.coverage.watchlist).toBe(5);
-    expect(release.coverage.released_members).toBe(5);
-    expect(release.coverage.qualified_member_count).toBe(5);
-    expect(release.profiles.filter((profile) => profile.decision.research_decision === 'include').every((profile) => profile.decision.membership_state === 'member')).toBe(true);
-    expect(release.profiles.filter((profile) => profile.decision.research_decision === 'watchlist').every((profile) => profile.decision.membership_state === null)).toBe(true);
-    expect(release.profiles.every((profile) => profile.valuation.sds_used_as_valuation_input === false)).toBe(true);
-    expect(release.profiles.every((profile) => profile.valuation.peg === null && profile.valuation.economic_speg === null)).toBe(true);
-
-    const includes = await (await req('/speg/index/v1?decision=include')).json();
-    expect(includes.profiles).toHaveLength(5);
-    expect(includes.profiles.map((profile) => profile.identity.display_name)).toEqual(['ASML', 'Cadence', 'NVIDIA', 'Synopsys', 'TSMC']);
-    const referenced = new Set(includes.profiles.flatMap((profile) => Object.values(profile.dimensions).flatMap((dimension) => dimension.source_ids)));
-    expect(includes.sources.every((source) => referenced.has(source.id))).toBe(true);
-    expect(includes.provenance.source_count).toBe(includes.sources.length);
-
-    const adi = await (await req('/speg/index/v1/profiles/ADI')).json();
-    expect(adi.profiles).toHaveLength(1);
-    expect(adi.profiles[0].score.total).toBe(14);
-    expect(adi.profiles[0].eligibility.dimension_floors.pass).toBe(false);
-    expect(adi.profiles[0].decision.research_decision).toBe('watchlist');
-
-    const snps = await (await req('/speg/index/v1?query=SNPS')).json();
-    expect(snps.profiles[0].score.vector).toEqual([3, 3, 3, 3, 2]);
-    expect(snps.profiles[0].eligibility.eligible_for_inclusion).toBe(true);
-    expect(snps.profiles[0].sensitivity.binding_dimensions).toEqual(['constraint', 'substitution_resistance', 'economic_capture', 'persistence', 'cost_of_defense']);
-
-    expect((await req('/speg/index/v1/profiles/not-a-company')).status).toBe(404);
-    expect((await req('/speg/index/v1/releases/not-a-release')).status).toBe(404);
-    const ledger = await (await req('/speg/index/v1/releases')).json();
-    expect(ledger.latest_published_release_id).toBe('speg-index-2026-09-17-v1');
-    expect(ledger.draft_release_ids).toEqual(['speg-index-2026-09-17-rc1']);
-    const exactRelease = await (await req('/speg/index/v1/releases/speg-index-2026-09-17-v1')).json();
-    expect(exactRelease).toEqual(release);
-    const draftRelease = await (await req('/speg/index/v1/releases/speg-index-2026-09-17-rc1')).json();
-    expect(draftRelease.release_state).toBe('draft');
-    expect(draftRelease.coverage.released_members).toBe(0);
-    expect(draftRelease.profiles.every((profile) => profile.decision.membership_state === null)).toBe(true);
-
-    const methodology = await (await req('/speg/index/v1/methodology')).json();
-    expect(methodology.method_id).toBe('speg-index-scarcity-v1.0.0');
-    expect(methodology.valuation_separation.prohibition).toContain('must not change PEG');
-    const schema = await (await req('/schemas/speg-index-profile-v1')).json();
-    expect(schema.$id).toBe('https://mcp.exmxc.ai/schemas/speg-index-profile/v1');
-    const validate = new Ajv2020({ strict: false, validateFormats: false }).compile(schema);
-    expect(validate(release), JSON.stringify(validate.errors)).toBe(true);
-    const openApi = await (await req('/.well-known/openapi.json')).json();
-    expect(openApi.paths['/speg/index/v1'].get.parameters.map((parameter) => parameter.name)).toEqual(['query', 'decision', 'membership_state', 'release']);
-    expect(openApi.paths['/speg/index/v1/profiles/{stable_slug}'].get.parameters[0].in).toBe('path');
-    expect(openApi.paths['/speg/index/v1/releases/{release_id}'].get.responses[404].description).toBe('Unknown release');
-
-    const legacy = await (await req('/speg?ticker=NVDA')).json();
-    expect(legacy).toHaveLength(1);
-    expect(legacy[0].speg).toBe(0.27);
+  it('retires every sPEG route with HTTP 410 and a successor URL', async () => {
+    for (const path of ['/speg', '/speg?ticker=NVDA', '/speg/index/v1', '/speg/index/v1/profiles/ADI', '/speg/index/v1/releases', '/schemas/speg-index-profile-v1']) {
+      const response = await req(path);
+      expect(response.status).toBe(410);
+      expect((await response.json()).successor).toBe('https://www.exmxc.ai/capital/pattern-to-position');
+    }
   });
 
   it('propagates canonical Strategic Consequence scenarios deterministically', async () => {

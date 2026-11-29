@@ -18,7 +18,7 @@ node scripts/build-registry-packet.mjs
 - Auth: none
 - Homepage: https://exmxc.ai
 - Repository: https://github.com/Trailgenic/exmxc-workers
-- Version: 2.17.0
+- Version: 2.18.0
 - Categories: institutional intelligence, AI capital architecture, entity intelligence
 
 ## Tools
@@ -26,8 +26,6 @@ node scripts/build-registry-packet.mjs
 - ex.ai_commerce.signal.get — Get AI Commerce Signal: Versioned AI commerce evidence: signed-in app selection method checks, separate provider-API tests, shopper experience gates, and attributed survey, referral, and search context. No inferred agent purchases or market-share score.
 - ex.ai_power.rankings.get — Get AI Power rankings: Current exmxc editorial rankings and forecasts for 50 companies in 2026, 2027, and 2030 using the fixed Four Forces methodology. Immutable monthly editions preserve prior judgments.
 - ex.entities.get — Get Entity Intelligence Records: Institutional entity intelligence dataset including industry, entity_type, posture, capability, and ECC scoring.
-- ex.speg.get — Get sPEG Valuation Records: Scarcity-adjusted PEG valuation dataset covering AI infrastructure companies.
-- ex.speg.index.get — Get sPEG Index v1 Profiles: Evidence-backed durable-scarcity profiles with independently gated draft inclusion recommendations, immutable release semantics, full source provenance, and valuation fields kept separately nullable.
 - ex.datasets.index.get — Get Dataset Index: Retrieve index of all bundled datasets available through the exmxc MCP server.
 - ex.ai_power_index.get — Get Legacy AI Power Exposure Scaffold: Historical weighted exposure scaffold. Its 0–10 totals and ranks are not current evidence-backed measurements of company power.
 - ex.four_forces.get — Get Legacy Four Forces Exposure Dataset: Historical v1 exposure scaffold across compute, interface, alignment, and energy; retained for compatibility, not as AI Power v2 judgments.
@@ -67,5 +65,5 @@ node scripts/build-registry-packet.mjs
 - Ready-to-paste entry:
 
 ```markdown
-- [exmxc](https://exmxc.ai) — institutional intelligence MCP server (sPEG valuation, entity intelligence, AI Power Index). Remote: https://mcp.exmxc.ai/mcp
+- [exmxc](https://exmxc.ai) — institutional intelligence MCP server (entity intelligence, AI Power Index). Remote: https://mcp.exmxc.ai/mcp
 ```
