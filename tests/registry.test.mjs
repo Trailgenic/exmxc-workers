@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import Ajv2020 from 'ajv/dist/2020.js';
-import { DATASETS, DATA_TOOLS, MCP_RESOURCES, MCP_PROTOCOL_VERSIONS } from '../lib/registry.js';
+import { CONTENT_LINKS, DATASETS, DATA_TOOLS, INTERNAL_DATA, MCP_RESOURCES, MCP_PROTOCOL_VERSIONS } from '../lib/registry.js';
 import strategicConsequenceSchema from '../schema/strategic_consequence.schema.json' with { type: 'json' };
 import spegIndexProfileV1Schema from '../schema/speg_index_profile_v1.schema.json' with { type: 'json' };
 import {
@@ -29,9 +29,12 @@ assert.ok(MCP_PROTOCOL_VERSIONS.includes('2025-11-25'));
 assert.ok(MCP_RESOURCES.some(r=>r.uri === 'exmxc://datasets/index'));
 assert.ok(MCP_RESOURCES.some(r=>r.uri === 'exmxc://content/index'));
 assert.ok(DATA_TOOLS.some(t=>t.id === 'ex.power_lens.get'));
-assert.ok(DATA_TOOLS.some(t=>t.id === 'ex.speg.index.get'));
-assert.ok(MCP_RESOURCES.some(r=>r.uri === 'exmxc://datasets/speg-index/v1'));
-assert.ok(MCP_RESOURCES.some(r=>r.uri === 'exmxc://schemas/speg-index-profile/v1'));
+// sPEG retired 2026-11-28: no sPEG tools, datasets or schema resources are exposed.
+assert.ok(!DATA_TOOLS.some(t=>t.id.startsWith('ex.speg')));
+assert.ok(!MCP_RESOURCES.some(r=>r.uri.includes('speg')));
+assert.ok(!Object.keys(DATASETS).some(k=>k.startsWith('speg')));
+assert.ok(CONTENT_LINKS.some(l=>l.url === 'https://www.exmxc.ai/capital/pattern-to-position'));
+assert.ok(!CONTENT_LINKS.some(l=>l.url.includes('speg')));
 assert.ok(DATA_TOOLS.some(t=>t.id === 'ex.power_lens.v2.get'));
 assert.ok(DATA_TOOLS.some(t=>t.id === 'ex.ai_power.profiles.get'));
 assert.ok(MCP_RESOURCES.some(r=>r.uri === 'exmxc://datasets/ai_power_profiles_v2'));
@@ -59,10 +62,9 @@ assert.equal(DATASETS.entity_clarity_latest_changes.data.matched_panel_count, 74
 assert.equal(DATASETS.entity_clarity_latest_release.data.source_qa.duplicate_rows_removed, 3);
 assert.equal(DATASETS.entity_clarity_latest_release.data.current_observation_count, 744);
 assert.equal(DATASETS.entity_clarity_latest_release.data.registry_entity_count, 745);
-assert.equal(DATASETS.speg.data.metadata.as_of_date, '2026-07-16');
-assert.equal(DATASETS.speg.data.metadata.snapshot_type, 'forward_fiscal_eps_proxy');
-assert.equal(DATASETS.speg.data.rows.length, 25);
-assert.equal(DATASETS.speg_index_v1.data.release_id, 'speg-index-2026-09-17-v1');
+assert.equal(INTERNAL_DATA.speg_legacy.metadata.as_of_date, '2026-07-16');
+assert.equal(INTERNAL_DATA.speg_legacy.metadata.snapshot_type, 'forward_fiscal_eps_proxy');
+assert.equal(INTERNAL_DATA.speg_legacy.rows.length, 25);
 assert.equal(SPEG_INDEX_RELEASE.profiles.length, 10);
 assert.equal(SPEG_INDEX_RELEASE.coverage.include_recommendations, 5);
 assert.equal(SPEG_INDEX_RELEASE.coverage.watchlist, 5);
@@ -300,7 +302,7 @@ assert.equal(failedPipelineRelease.profiles[0].assessment.status, 'insufficient_
 assert.equal(failedPipelineRelease.coverage.attempted, 1);
 assert.equal(failedPipelineRelease.coverage.unassessed, 19);
 assert.deepEqual(validateAiPowerReleaseSemantics(failedPipelineRelease), { ok: true, errors: [] });
-for (const row of DATASETS.speg.data.rows) {
+for (const row of INTERNAL_DATA.speg_legacy.rows) {
   const y1 = row.forward_eps_year_1.midpoint * (row.normalization_factor_native_per_usd ?? 1);
   const expectedPe = row.price / y1;
   const expectedSpeg = expectedPe / (row.forward_eps_growth_pct * row.scarcity_multiplier);

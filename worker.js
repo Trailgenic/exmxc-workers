@@ -31,8 +31,6 @@ import {
   getPowerLens,
   getPowerLensV2,
   getRealityGap,
-  getSpeg,
-  getSpegIndexV1,
   getStrategicConsequence,
   TOOL_HANDLERS,
   validateAuditTarget,
@@ -40,7 +38,6 @@ import {
   validateAiPowerV2Query,
   validateStrategicConsequenceArgs
 } from "./lib/queries.js";
-import { getSpegIndexMethodologyV1, getSpegIndexReleasesV1 } from "./lib/speg-index-v1.js";
 import {
   AI_COMMERCE_METHODOLOGY,
   AI_COMMERCE_RELEASES,
@@ -171,29 +168,6 @@ function openApiDocument() {
     paths: {
       ...Object.fromEntries(Object.values(DATASETS).map((dataset) => [dataset.route, { get: { summary: `Retrieve ${dataset.displayName}`, responses: { 200: json200 } } }])),
       ...toolPaths,
-      "/speg/index/v1/methodology": {
-        get: { summary: "Retrieve the sPEG Index v1 methodology", responses: { 200: json200 } }
-      },
-      "/speg/index/v1/profiles/{stable_slug}": {
-        get: {
-          summary: "Retrieve one sPEG Index company profile",
-          parameters: [{ name: "stable_slug", in: "path", required: true, schema: { type: "string" }, description: "Stable issuer slug, name, or common ticker alias." }],
-          responses: { 200: json200, 404: { description: "Unknown issuer" } }
-        }
-      },
-      "/speg/index/v1/releases": {
-        get: { summary: "Retrieve the sPEG Index release ledger", responses: { 200: json200 } }
-      },
-      "/speg/index/v1/releases/{release_id}": {
-        get: {
-          summary: "Retrieve one immutable sPEG Index release",
-          parameters: [{ name: "release_id", in: "path", required: true, schema: { type: "string" }, description: "Exact release identifier." }],
-          responses: { 200: json200, 404: { description: "Unknown release" } }
-        }
-      },
-      "/schemas/speg-index-profile-v1": {
-        get: { summary: "Retrieve the sPEG Index profile-release schema", responses: { 200: json200 } }
-      },
       "/market/quote": {
         get: {
           summary: "Retrieve a Hyperliquid market signal for one symbol",
@@ -434,22 +408,8 @@ export default {
     if (url.pathname === "/.well-known/openapi.json") return jsonResponse(openApiDocument(), { headers: discoveryHeaders });
     if (url.pathname === "/.well-known/manifest.json") return jsonResponse(manifestDocument(), { headers: discoveryHeaders });
     if (url.pathname === "/.well-known/ai-plugin.json") return jsonResponse(pluginDocument(), { headers: discoveryHeaders });
-    if (url.pathname === "/speg") return jsonResponse(getSpeg(queryArgs(url, ["sector", "scarcity_layer", "ticker"])));
-    if (url.pathname === "/speg/index/v1/methodology") return jsonResponse(getSpegIndexMethodologyV1());
-    if (url.pathname === "/speg/index/v1/releases") return jsonResponse(getSpegIndexReleasesV1());
-    if (url.pathname.startsWith("/speg/index/v1/releases/")) {
-      const release = decodeURIComponent(url.pathname.slice("/speg/index/v1/releases/".length));
-      const result = getSpegIndexV1({ release });
-      return jsonResponse(result, { status: result.found === false ? 404 : 200 });
-    }
-    if (url.pathname.startsWith("/speg/index/v1/profiles/")) {
-      const query = decodeURIComponent(url.pathname.slice("/speg/index/v1/profiles/".length));
-      const result = getSpegIndexV1({ query });
-      return jsonResponse(result, { status: result.found === false ? 404 : 200 });
-    }
-    if (url.pathname === "/speg/index/v1" || url.pathname === "/speg/index/v1/profiles") {
-      const result = getSpegIndexV1(queryArgs(url, ["query", "decision", "membership_state", "release"]));
-      return jsonResponse(result, { status: result.found === false ? 404 : 200 });
+    if (url.pathname === "/speg" || url.pathname.startsWith("/speg/") || url.pathname === "/schemas/speg-index-profile-v1") {
+      return jsonResponse({ error: "Retired: exmxc retired sPEG on 2026-11-28.", successor: "https://www.exmxc.ai/capital/pattern-to-position" }, { status: 410, headers: noStore });
     }
     if (url.pathname === "/entities") return jsonResponse(getEntities(queryArgs(url, ["industry", "entity_type", "posture", "capability"])));
     if (url.pathname === "/datasets/ai_power_index") return jsonResponse(getAiPowerIndex());
@@ -474,7 +434,6 @@ export default {
     if (url.pathname === "/schemas/eci-observation") return jsonResponse(MCP_RESOURCES.find((resource) => resource.id === "eci_observation")?.data);
     if (url.pathname === "/schemas/eci-release") return jsonResponse(MCP_RESOURCES.find((resource) => resource.id === "eci_release")?.data);
     if (url.pathname === "/schemas/entity-clarity-evidence-v2") return jsonResponse(MCP_RESOURCES.find((resource) => resource.id === "entity_clarity_evidence_v2")?.data);
-    if (url.pathname === "/schemas/speg-index-profile-v1") return jsonResponse(DATASETS.speg_index_v1.schema);
     if (url.pathname === "/datasets/four_forces") return jsonResponse(getFourForces());
     if (url.pathname === "/datasets/entity_in_a_box" || url.pathname === "/datasets/entity_in_a_box_v1") return jsonResponse(DATASETS.entity_in_a_box.data);
     if (url.pathname === "/datasets") return jsonResponse(getDatasetIndex());

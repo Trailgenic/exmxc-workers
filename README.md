@@ -25,8 +25,8 @@ GitHub stores dated editions and the locked Four Forces methodology. Webflow pre
 - Domain: `https://exmxc.ai`
 - Founder: Mike Ye
 - Worker host: `https://mcp.exmxc.ai`
-- Build version: `2.16.0`
-- Stable build date / `last_updated`: `2026-09-21`
+- Build version: `2.18.0`
+- Stable build date / `last_updated`: `2026-11-28`
 
 `lib/registry.js` is the single source of truth for entity metadata, build metadata, dataset registrations, callable data tools, content links, and federated registries.
 
@@ -77,8 +77,8 @@ Example tool call:
   "id": 2,
   "method": "tools/call",
   "params": {
-    "name": "ex.speg.get",
-    "arguments": { "ticker": "NVDA" }
+    "name": "ex.ai_power.rankings.get",
+    "arguments": { "year": "2030" }
   }
 }
 ```
@@ -91,8 +91,6 @@ Callable JSON tools from `DATA_TOOLS`:
 
 - `ex.ai_commerce.signal.get`
 - `ex.entities.get`
-- `ex.speg.get`
-- `ex.speg.index.get`
 - `ex.datasets.index.get`
 - `ex.ai_power_index.get`
 - `ex.four_forces.get`
@@ -110,8 +108,7 @@ Content links from `CONTENT_LINKS`:
 
 - `ex.ai_commerce.page` — `https://www.exmxc.ai/ai-commerce`
 - `ex.ai_commerce.methodology` — `https://www.exmxc.ai/ai-commerce-methodology`
-- `ex.speg_index.page` — `https://www.exmxc.ai/speg-index`
-- `ex.speg_index.methodology` — `https://www.exmxc.ai/speg-methodology`
+- `ex.capital.philosophy` — `https://www.exmxc.ai/capital/pattern-to-position`
 - `ex.ai_power.page` — `https://www.exmxc.ai/ai-power-index`
 - `ex.ai_power.methodology` — `https://www.exmxc.ai/ai-power-index-methodology`
 - `ex.framework.get` — `https://exmxc.ai/frameworks`
@@ -162,24 +159,7 @@ Bundled datasets are imported directly into the Worker. Dataset updates require 
   - Source: `data/entities.json`
   - Filters: `industry`, `entity_type`, `posture`, `capability`
   - Canonical entity-name field: `company`
-- `GET /speg`
-  - Source: `data/speg_index.json`
-  - Filters: `sector`, `scarcity_layer`, `ticker`
-- `GET /speg/index/v1`
-  - Sources: `data/speg_index_v1/methodology.json` and the immutable RC1 authoring packet under `data/speg_index_v1/releases/`
-  - Filters: `query`, `decision`, `membership_state`, `release`
-  - Returns ten durable-scarcity profiles with C/S/E/P/D judgments, independent eligibility gates, source provenance, review state, rule sensitivity, and separately nullable valuation links
-  - RC1 is a draft research constitution: five include recommendations, five watchlist decisions, zero released members, and no live membership mutation
-- `GET /speg/index/v1/profiles/{stable-slug}`
-  - Exact issuer profile lookup; unknown issuers return `404`
-- `GET /speg/index/v1/methodology`
-  - Locked `speg-index-scarcity-v1.0.0` construct, anchors, gates, confidence, evidence, limits, and cadence
-- `GET /speg/index/v1/releases`
-  - Release ledger with a null latest-published pointer while only RC1 exists as a draft
-- `GET /speg/index/v1/releases/{release-id}`
-  - Exact immutable release lookup; unknown releases return `404`
-- `GET /schemas/speg-index-profile-v1`
-  - Source: `schema/speg_index_profile_v1.schema.json`
+- `GET /speg`, `GET /speg/*`, `GET /schemas/speg-index-profile-v1` — retired 2026-11-28 (HTTP 410, successor `https://www.exmxc.ai/capital/pattern-to-position`). The `ex.speg.get` and `ex.speg.index.get` tools and the sPEG MCP resources are removed.
 - `GET /datasets`
   - Generated dataset index
 - `GET /datasets/ai_power_index`
@@ -277,28 +257,7 @@ capability, not as a standalone performance ranking. A Blocked observation is
 assigned ECC `0` by definition. The website-audit `EEI` methodology is a separate
 measurement family and must not be substituted for ECI/ECC observations.
 
-sPEG record example using the row-level `date` field:
-
-```json
-{
-  "entity_id": "nvidia",
-  "company": "NVIDIA",
-  "ticker": "NVDA",
-  "sector": "AI Semiconductor",
-  "scarcity_layer": "Compute",
-  "date": "2026-07-16",
-  "price_usd": 207.4,
-  "forward_pe": 24.69,
-  "forward_eps_growth_pct": 36.9,
-  "scarcity_multiplier": 2.5,
-  "speg": 0.27,
-  "calculation_method": "forward_fiscal_eps_midpoint_proxy"
-}
-```
-
-The active sPEG snapshot uses disclosed user-supplied July 16 closing prices and forward fiscal EPS ranges. It is a proxy dataset rather than licensed point-in-time NTM consensus data. The prior February snapshot is preserved at `data/speg_index_2026-02-13.json`.
-
-The additive sPEG Index v1 does not overwrite that legacy ratio dataset. It measures durable economic scarcity as an ordinal, evidence-linked selection judgment across Constraint, Substitution resistance, Economic capture, Persistence, and Cost of defense. SDS is summed only when all five dimensions are known; it never changes PEG or an economic multiplier. RC1 contains no security pricing records, PEG values, economic-sPEG values, performance history, weights, buy/sell calls, or return claims.
+**sPEG retired (2026-11-28).** exmxc replaced sPEG with Pattern to Position. The legacy ratio snapshot (`data/speg_index.json`) stays in the repo only as `INTERNAL_DATA.speg_legacy`, read by the legacy Power Lens v1 and Strategic Consequence engines for scarcity layers. The sPEG Index v1 files (`lib/speg-index-v1.js`, `data/speg_index_v1/`, `schema/speg_index_profile_v1.schema.json`, `webflow/speg-*`) are an internal record and are not served.
 
 Legacy AI Power v1 weighted exposure record shape (historical compatibility only):
 

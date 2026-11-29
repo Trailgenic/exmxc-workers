@@ -98,7 +98,7 @@ ${packet.tools.map((tool) => `- ${tool.name} — ${tool.title}: ${tool.descripti
 - Ready-to-paste entry:
 
 \`\`\`markdown
-- [exmxc](https://exmxc.ai) — institutional intelligence MCP server (sPEG valuation, entity intelligence, AI Power Index). Remote: https://mcp.exmxc.ai/mcp
+- [exmxc](https://exmxc.ai) — institutional intelligence MCP server (entity intelligence, AI Power Index). Remote: https://mcp.exmxc.ai/mcp
 \`\`\`
 `;
 
