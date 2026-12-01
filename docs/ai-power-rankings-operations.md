@@ -86,3 +86,17 @@ After a monthly build, publish all six generated blocks and test an index compan
 ## November 9, 2026 release
 
 The next published snapshot is 2026-11-09; no October snapshot was fabricated. Current assessments use November 9. Forecast targets remain 2027-09-18 and 2030-09-18 so revisions compare fixed horizons. See docs/ai-power-rankings-review-2026-11-09.md. Generated webflow/ filenames are retained as build intermediates for compatibility; publication is to Vercel.
+
+## November 30, 2026 event review
+
+Edition `2026-11-30`, the first under methodology 2.1.0. Approved by Mike on November 30, 2026.
+
+- **NVIDIA:** current Compute 100 → 95; current rank #6 → #7, Apple #7 → #6. Cause: on its November 17 earnings call NVIDIA said it is no longer shipping licensed Hopper data center chips to China. That is a cut in supply that has already happened, so the current score moves. Forecast scores are unchanged.
+- **Oracle:** 2027 forecast Compute 95 → 90 and Energy 75 → 65; 2027 forecast rank #6 → #9. Current scores hold.
+- **OpenAI:** 2027 forecast Compute 95 → 90 and Energy 60 → 50; 2027 forecast rank stays #4. Current scores hold.
+- **Rule applied to Oracle and OpenAI:** doubts about financing change a forecast, never a current score. A current score records what a company controls today.
+- **Not changed:** every other company and every 2030 forecast. Larger changes were considered and dropped for lack of evidence; they go to the December review.
+- **Frozen calls:** the November 18 edition's 2027 rank calls stay frozen and are graded as published. This edition's 2027 ranks are a separate set of frozen calls.
+- **Timing note for the cadence test:** the NVIDIA halt was public on November 17 and was not reflected in the November 18 edition. Record it in the December edition's desk note.
+- **What would reverse it:** restore the Oracle and OpenAI 2027 forecasts if contracted racks are handed over on schedule by March 2027; restore NVIDIA's current Compute if data center shipments to China resume at scale.
+- **Still owed:** the full December 2026 quarterly review of all 50 companies under 2.1.0, including the evidence rule for scores of 75 or more.

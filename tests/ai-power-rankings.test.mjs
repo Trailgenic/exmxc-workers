@@ -13,6 +13,14 @@ assert.ok(POWER_METHODOLOGY.event_policy.triggers.includes('Major model or produ
 // Earlier methodologies stay byte-identical to what their editions were made under.
 for(const m of POWER_EDITIONS.methodology_history) assert.equal(hash(await readFile(`data/ai_power_rankings/${m.file}`)),m.sha256);
 assert.deepEqual(getPowerRankings({edition:'2026-11-18',year:2027}).rows.find(r=>r.id==='nvidia').assessments[2027].forces.compute,95);
+// Nov 30 event review: NVIDIA current Compute 95 (#7, Apple #6); Oracle and OpenAI 2027 forecasts lowered; Nov 18 calls stay as published.
+{const now=getPowerRankings({edition:'2026-11-30'}),f27=getPowerRankings({edition:'2026-11-30',year:2027}),was=getPowerRankings({edition:'2026-11-18',year:2027});
+const at=(d,id,y)=>d.rows.find(r=>r.id===id).assessments[y];
+assert.equal(POWER_EDITIONS.latest,'2026-11-30');
+assert.equal(at(now,'nvidia',2026).forces.compute,95);assert.equal(at(now,'nvidia',2026).rank,7);assert.equal(at(now,'apple',2026).rank,6);
+assert.deepEqual([at(f27,'oracle',2027).forces.compute,at(f27,'oracle',2027).forces.energy,at(f27,'oracle',2027).rank],[90,65,9]);
+assert.deepEqual([at(f27,'openai',2027).forces.compute,at(f27,'openai',2027).forces.energy,at(f27,'openai',2027).rank],[90,50,4]);
+assert.equal(at(was,'oracle',2027).rank,6);}
 for(const item of POWER_EDITIONS.editions) {
   assert.equal(hash(await readFile(`data/ai_power_rankings/editions/${item.edition_id}.json`)),item.sha256);
   for(const year of [2026,2027,2030]) {
