@@ -40,5 +40,26 @@
       "cited_rate": 0.8,
       "mentioned_rate": 0.8
     }
+  },
+  {
+    "site": "exmxc",
+    "date": "2026-12-01",
+    "engine": "chatgpt",
+    "unbranded": {
+      "answered": 20,
+      "errors": 0,
+      "cited_own": 1,
+      "mentioned_brand": 1,
+      "cited_rate": 0.05,
+      "mentioned_rate": 0.05
+    },
+    "branded": {
+      "answered": 5,
+      "errors": 0,
+      "cited_own": 5,
+      "mentioned_brand": 5,
+      "cited_rate": 1,
+      "mentioned_rate": 1
+    }
   }
 ]

@@ -1,0 +1,471 @@
+{
+  "site": "exmxc",
+  "date": "2026-12-01",
+  "summary": {
+    "chatgpt": {
+      "unbranded": {
+        "answered": 20,
+        "errors": 0,
+        "cited_own": 1,
+        "mentioned_brand": 1,
+        "cited_rate": 0.05,
+        "mentioned_rate": 0.05
+      },
+      "branded": {
+        "answered": 5,
+        "errors": 0,
+        "cited_own": 5,
+        "mentioned_brand": 5,
+        "cited_rate": 1,
+        "mentioned_rate": 1
+      }
+    }
+  },
+  "top_cited_domains": [
+    {
+      "domain": "exmxc.ai",
+      "citations": 6
+    },
+    {
+      "domain": "sec.gov",
+      "citations": 5
+    },
+    {
+      "domain": "openai.com",
+      "citations": 5
+    },
+    {
+      "domain": "anthropic.com",
+      "citations": 4
+    },
+    {
+      "domain": "iea.org",
+      "citations": 4
+    },
+    {
+      "domain": "abc.xyz",
+      "citations": 3
+    },
+    {
+      "domain": "hai.stanford.edu",
+      "citations": 3
+    },
+    {
+      "domain": "oecd.org",
+      "citations": 3
+    },
+    {
+      "domain": "investor.nvidia.com",
+      "citations": 3
+    },
+    {
+      "domain": "microsoft.com",
+      "citations": 2
+    },
+    {
+      "domain": "epoch.ai",
+      "citations": 2
+    },
+    {
+      "domain": "about.fb.com",
+      "citations": 2
+    },
+    {
+      "domain": "investor.tsmc.com",
+      "citations": 2
+    },
+    {
+      "domain": "cloud.google.com",
+      "citations": 2
+    },
+    {
+      "domain": "menlovc.com",
+      "citations": 2
+    },
+    {
+      "domain": "nvidianews.nvidia.com",
+      "citations": 1
+    },
+    {
+      "domain": "investor.atmeta.com",
+      "citations": 1
+    },
+    {
+      "domain": "broadcom.com",
+      "citations": 1
+    },
+    {
+      "domain": "alpha.cognitivecoefficient.com",
+      "citations": 1
+    },
+    {
+      "domain": "aipowerrankings.com",
+      "citations": 1
+    },
+    {
+      "domain": "ojs.aaai.org",
+      "citations": 1
+    },
+    {
+      "domain": "d15k2d11r6t6rl.cloudfront.net",
+      "citations": 1
+    },
+    {
+      "domain": "pages.stern.nyu.edu",
+      "citations": 1
+    },
+    {
+      "domain": "investor.gov",
+      "citations": 1
+    },
+    {
+      "domain": "fidelity.com",
+      "citations": 1
+    }
+  ],
+  "results": {
+    "chatgpt": [
+      {
+        "id": "u01",
+        "type": "unbranded",
+        "question": "Which companies have the most power in the AI economy right now?",
+        "cited_domains": [
+          "nvidianews.nvidia.com",
+          "microsoft.com",
+          "abc.xyz",
+          "anthropic.com",
+          "investor.atmeta.com",
+          "sec.gov",
+          "broadcom.com"
+        ],
+        "cited_own": false,
+        "mentioned_brand": false,
+        "watch_cited": []
+      },
+      {
+        "id": "u02",
+        "type": "unbranded",
+        "question": "Is there an index that ranks AI companies by power or control, not just market cap?",
+        "cited_domains": [
+          "exmxc.ai",
+          "alpha.cognitivecoefficient.com",
+          "aipowerrankings.com",
+          "ojs.aaai.org",
+          "hai.stanford.edu"
+        ],
+        "cited_own": true,
+        "mentioned_brand": true,
+        "watch_cited": []
+      },
+      {
+        "id": "u03",
+        "type": "unbranded",
+        "question": "What framework can I use to measure which company controls AI?",
+        "cited_domains": [],
+        "cited_own": false,
+        "mentioned_brand": false,
+        "watch_cited": []
+      },
+      {
+        "id": "u04",
+        "type": "unbranded",
+        "question": "What are the biggest chokepoints in the AI supply chain?",
+        "cited_domains": [
+          "iea.org",
+          "epoch.ai",
+          "sec.gov",
+          "d15k2d11r6t6rl.cloudfront.net"
+        ],
+        "cited_own": false,
+        "mentioned_brand": false,
+        "watch_cited": [
+          "epoch.ai"
+        ]
+      },
+      {
+        "id": "u05",
+        "type": "unbranded",
+        "question": "Who controls AI compute, energy, and data, and who depends on them?",
+        "cited_domains": [
+          "oecd.org",
+          "iea.org"
+        ],
+        "cited_own": false,
+        "mentioned_brand": false,
+        "watch_cited": []
+      },
+      {
+        "id": "u06",
+        "type": "unbranded",
+        "question": "Rank the top 10 most powerful AI companies for 2030.",
+        "cited_domains": [
+          "microsoft.com",
+          "investor.nvidia.com",
+          "abc.xyz",
+          "about.fb.com"
+        ],
+        "cited_own": false,
+        "mentioned_brand": false,
+        "watch_cited": []
+      },
+      {
+        "id": "u07",
+        "type": "unbranded",
+        "question": "How do I value a stock whose earnings depend on a scarce input like GPUs or power?",
+        "cited_domains": [
+          "pages.stern.nyu.edu",
+          "investor.gov",
+          "sec.gov"
+        ],
+        "cited_own": false,
+        "mentioned_brand": false,
+        "watch_cited": []
+      },
+      {
+        "id": "u08",
+        "type": "unbranded",
+        "question": "Is there a version of the PEG ratio that adjusts for scarcity?",
+        "cited_domains": [
+          "fidelity.com",
+          "capeq.com"
+        ],
+        "cited_own": false,
+        "mentioned_brand": false,
+        "watch_cited": []
+      },
+      {
+        "id": "u09",
+        "type": "unbranded",
+        "question": "Which AI stocks have the most durable bottleneck advantage?",
+        "cited_domains": [
+          "investor.tsmc.com",
+          "ourbrand.asml.com",
+          "investor.nvidia.com",
+          "investors.broadcom.com",
+          "investors.micron.com",
+          "investors.vertiv.com"
+        ],
+        "cited_own": false,
+        "mentioned_brand": false,
+        "watch_cited": []
+      },
+      {
+        "id": "u10",
+        "type": "unbranded",
+        "question": "How dependent is OpenAI on Microsoft and Nvidia?",
+        "cited_domains": [
+          "openai.com",
+          "sec.gov",
+          "s201.q4cdn.com"
+        ],
+        "cited_own": false,
+        "mentioned_brand": false,
+        "watch_cited": []
+      },
+      {
+        "id": "u11",
+        "type": "unbranded",
+        "question": "Is TSMC the most important company in AI?",
+        "cited_domains": [
+          "investor.tsmc.com",
+          "sec.gov",
+          "asml.com",
+          "openai.com"
+        ],
+        "cited_own": false,
+        "mentioned_brand": false,
+        "watch_cited": []
+      },
+      {
+        "id": "u12",
+        "type": "unbranded",
+        "question": "Are AI labs and cloud providers converging into the same business?",
+        "cited_domains": [
+          "oecd.org",
+          "openai.com",
+          "anthropic.com"
+        ],
+        "cited_own": false,
+        "mentioned_brand": false,
+        "watch_cited": []
+      },
+      {
+        "id": "u13",
+        "type": "unbranded",
+        "question": "Which company is most likely to win the AI race, and why?",
+        "cited_domains": [
+          "cloud.google.com",
+          "blog.google",
+          "abc.xyz",
+          "hai.stanford.edu",
+          "menlovc.com",
+          "investor.nvidia.com"
+        ],
+        "cited_own": false,
+        "mentioned_brand": false,
+        "watch_cited": []
+      },
+      {
+        "id": "u14",
+        "type": "unbranded",
+        "question": "How much of AI power comes from energy access versus chips?",
+        "cited_domains": [
+          "openai.com",
+          "hai.stanford.edu",
+          "iea.org"
+        ],
+        "cited_own": false,
+        "mentioned_brand": false,
+        "watch_cited": []
+      },
+      {
+        "id": "u15",
+        "type": "unbranded",
+        "question": "Where can I find a monthly ranking of AI companies with a published method?",
+        "cited_domains": [
+          "montclareai.com",
+          "theaiindex.dev",
+          "astracia.com",
+          "answerlift.io",
+          "harpd.com"
+        ],
+        "cited_own": false,
+        "mentioned_brand": false,
+        "watch_cited": []
+      },
+      {
+        "id": "u16",
+        "type": "unbranded",
+        "question": "How will AI shopping agents change who wins in ecommerce?",
+        "cited_domains": [
+          "salesforce.com",
+          "openai.com",
+          "web-assets.bcg.com"
+        ],
+        "cited_own": false,
+        "mentioned_brand": false,
+        "watch_cited": []
+      },
+      {
+        "id": "u17",
+        "type": "unbranded",
+        "question": "What is the best way for an investor to think about AI power concentration?",
+        "cited_domains": [
+          "oecd.org",
+          "ftc.gov",
+          "iea.org"
+        ],
+        "cited_own": false,
+        "mentioned_brand": false,
+        "watch_cited": []
+      },
+      {
+        "id": "u18",
+        "type": "unbranded",
+        "question": "Which AI companies are most exposed if they lose access to compute?",
+        "cited_domains": [
+          "anthropic.com",
+          "epoch.ai",
+          "blogs.microsoft.com",
+          "stateof.ai",
+          "cloud.google.com",
+          "about.fb.com"
+        ],
+        "cited_own": false,
+        "mentioned_brand": false,
+        "watch_cited": [
+          "epoch.ai"
+        ]
+      },
+      {
+        "id": "u19",
+        "type": "unbranded",
+        "question": "Is Anthropic more powerful than OpenAI in enterprise AI?",
+        "cited_domains": [
+          "menlovc.com",
+          "anthropic.com",
+          "cdn.openai.com",
+          "techcrunch.com"
+        ],
+        "cited_own": false,
+        "mentioned_brand": false,
+        "watch_cited": []
+      },
+      {
+        "id": "u20",
+        "type": "unbranded",
+        "question": "What independent research tracks structural power in the AI industry?",
+        "cited_domains": [
+          "ainowinstitute.org",
+          "time.com",
+          "datasociety.net",
+          "fairwork.oii.ox.ac.uk",
+          "independenttechresearch.org",
+          "theashbyinstitute.org",
+          "nber.org",
+          "brookings.edu",
+          "arxiv.org"
+        ],
+        "cited_own": false,
+        "mentioned_brand": false,
+        "watch_cited": []
+      },
+      {
+        "id": "b01",
+        "type": "branded",
+        "question": "What is exmxc.ai?",
+        "cited_domains": [
+          "exmxc.ai"
+        ],
+        "cited_own": true,
+        "mentioned_brand": true,
+        "watch_cited": []
+      },
+      {
+        "id": "b02",
+        "type": "branded",
+        "question": "What are the Four Forces of AI Power?",
+        "cited_domains": [
+          "exmxc.ai"
+        ],
+        "cited_own": true,
+        "mentioned_brand": true,
+        "watch_cited": []
+      },
+      {
+        "id": "b03",
+        "type": "branded",
+        "question": "What is the sPEG ratio for stocks?",
+        "cited_domains": [
+          "schwab.com",
+          "exmxc.ai"
+        ],
+        "cited_own": true,
+        "mentioned_brand": true,
+        "watch_cited": []
+      },
+      {
+        "id": "b04",
+        "type": "branded",
+        "question": "What does the exmxc AI Power Index rank?",
+        "cited_domains": [
+          "exmxc.ai"
+        ],
+        "cited_own": true,
+        "mentioned_brand": true,
+        "watch_cited": []
+      },
+      {
+        "id": "b05",
+        "type": "branded",
+        "question": "What is the exmxc Convergence Monitor?",
+        "cited_domains": [
+          "exmxc.ai"
+        ],
+        "cited_own": true,
+        "mentioned_brand": true,
+        "watch_cited": []
+      }
+    ]
+  }
+}
