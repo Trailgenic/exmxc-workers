@@ -1,5 +1,5 @@
 {
-  "latest": "2026-11-30",
+  "latest": "2026-12-09",
   "methodology_id": "ai-power-rankings-2.1.0",
   "methodology_sha256": "082618679d3a5b36b0c6a5de41808e2f1ff3709d6745899ef8ab4e03fcd8b4e6",
   "editions": [
@@ -32,6 +32,14 @@
       "sha256": "a8fa2b497cbdb4f70003165d2c65f3903871add57d707125f94fa12afa0dd1bf",
       "methodology_id": "ai-power-rankings-2.1.0",
       "change_note": "Event review under methodology 2.1.0. NVIDIA: current Compute falls from 100 to 95 after the company stopped shipping data center chips to China, a loss of supply that has already happened; it moves from #6 to #7 and Apple moves to #6. Oracle and OpenAI: 2027 forecasts are lowered because both build-outs depend on financing that credit markets now doubt. Oracle's 2027 forecast rank moves from #6 to #9; OpenAI's stays #4. Their current scores hold: financing changes a forecast, not what a company controls today. All other companies carry their November 18 judgments, and 2030 forecasts are unchanged. The 2027 forecast ranks in this edition are new frozen calls; the November 18 calls stay frozen and are graded as published. The full quarterly review of all 50 companies follows in December."
+    },
+    {
+      "edition_id": "2026-12-09",
+      "as_of": "2026-12-09",
+      "label": "December 2026 \u00b7 Quarterly review",
+      "sha256": "c8f3d52dd5ef072c83b98cee528859c5d9fe0cf425a8f39e7314d8a90ba518de",
+      "methodology_id": "ai-power-rankings-2.1.0",
+      "change_note": "First full quarterly review under methodology 2.1.0. Every current force score of 75 or more is checked against a published figure, and Alignment above 70 now needs documentation that a company can block, revoke and audit AI actions in production. Apple, Oracle, SAP, CrowdStrike, IBM, OpenAI, Huawei and Tencent did not meet that test and are capped at 70. No other score changes; forecasts are unchanged. The 2027 forecast ranks in this edition are new frozen calls."
     }
   ],
   "methodology_history": [
@@ -60,7 +68,8 @@
       "file": "methodology.json",
       "sha256": "082618679d3a5b36b0c6a5de41808e2f1ff3709d6745899ef8ab4e03fcd8b4e6",
       "editions": [
-        "2026-11-30"
+        "2026-11-30",
+        "2026-12-09"
       ]
     }
   ]
