@@ -16,11 +16,35 @@ assert.deepEqual(getPowerRankings({edition:'2026-11-18',year:2027}).rows.find(r=
 // Nov 30 event review: NVIDIA current Compute 95 (#7, Apple #6); Oracle and OpenAI 2027 forecasts lowered; Nov 18 calls stay as published.
 {const now=getPowerRankings({edition:'2026-11-30'}),f27=getPowerRankings({edition:'2026-11-30',year:2027}),was=getPowerRankings({edition:'2026-11-18',year:2027});
 const at=(d,id,y)=>d.rows.find(r=>r.id===id).assessments[y];
-assert.equal(POWER_EDITIONS.latest,'2026-11-30');
+
 assert.equal(at(now,'nvidia',2026).forces.compute,95);assert.equal(at(now,'nvidia',2026).rank,7);assert.equal(at(now,'apple',2026).rank,6);
 assert.deepEqual([at(f27,'oracle',2027).forces.compute,at(f27,'oracle',2027).forces.energy,at(f27,'oracle',2027).rank],[90,65,9]);
 assert.deepEqual([at(f27,'openai',2027).forces.compute,at(f27,'openai',2027).forces.energy,at(f27,'openai',2027).rank],[90,50,4]);
 assert.equal(at(was,'oracle',2027).rank,6);}
+// Dec 9 quarterly review: evidence rule applied to every current score of 75+; eight Alignment caps; Anthropic carried unchanged.
+{assert.equal(POWER_EDITIONS.latest,'2026-12-09');
+const now=getPowerRankings({edition:'2026-12-09'}),prev=getPowerRankings({edition:'2026-11-30'});
+const at=(d,id,y)=>d.rows.find(r=>r.id===id).assessments[y];
+const capped=['apple','oracle','sap','crowdstrike','ibm','openai','huawei','tencent'];
+for(const id of capped) assert.equal(at(now,id,2026).forces.alignment,70);
+for(const row of now.rows) for(const y of [2027,2030]) assert.deepEqual(row.assessments[y].forces,at(prev,row.id,y).forces);
+const raw=JSON.parse(await readFile('data/ai_power_rankings/editions/2026-12-09.json','utf8')), rawPrev=JSON.parse(await readFile('data/ai_power_rankings/editions/2026-11-30.json','utf8'));
+assert.deepEqual(raw.rows.find(r=>r.id==='anthropic'),rawPrev.rows.find(r=>r.id==='anthropic'));
+const changed=raw.rows.filter(r=>JSON.stringify(r.assessments[2026].forces)!==JSON.stringify(rawPrev.rows.find(p=>p.id===r.id).assessments[2026].forces)).map(r=>r.id).sort();
+assert.deepEqual(changed,[...capped].sort());
+for(const row of raw.rows.filter(r=>r.id!=='anthropic')) {
+  const f=row.assessments[2026].forces;
+  for(const force of ['compute','interface','energy']) if(f[force]>=75) assert.ok(row.evidence.some(e=>e.force===force&&e.year===2026),`${row.id} ${force} evidence record`);
+  if(f.alignment>=75) assert.ok(row.evidence.some(e=>e.force==='alignment'&&e.result==='documented'&&e.block_url&&e.revoke_url&&e.audit_url),`${row.id} alignment evidence`);
+}
+for(const y of ['2026','2027','2030']) {
+  const v=now.rows.map(r=>r.assessments[y].score_unrounded).sort((a,b)=>a-b);
+  assert.equal(raw.cohort_stats[y].mean,Math.round(v.reduce((a,b)=>a+b,0)/50*100)/100);
+  assert.equal(raw.cohort_stats[y].median,Math.round((v[24]+v[25])/2*100)/100);
+}
+const f27=getPowerRankings({edition:'2026-12-09',year:2027});
+for(const r of f27.rows) assert.equal(raw.frozen_calls.ranks[r.id],r.assessments[2027].rank);
+assert.equal(at(now,'apple',2026).rank,7);assert.equal(at(now,'nvidia',2026).rank,6);}
 for(const item of POWER_EDITIONS.editions) {
   assert.equal(hash(await readFile(`data/ai_power_rankings/editions/${item.edition_id}.json`)),item.sha256);
   for(const year of [2026,2027,2030]) {

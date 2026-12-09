@@ -100,3 +100,16 @@ Edition `2026-11-30`, the first under methodology 2.1.0. Approved by Mike on Nov
 - **Timing note for the cadence test:** the NVIDIA halt was public on November 17 and was not reflected in the November 18 edition. Record it in the December edition's desk note.
 - **What would reverse it:** restore the Oracle and OpenAI 2027 forecasts if contracted racks are handed over on schedule by March 2027; restore NVIDIA's current Compute if data center shipments to China resume at scale.
 - **Still owed:** the full December 2026 quarterly review of all 50 companies under 2.1.0, including the evidence rule for scores of 75 or more.
+
+## December 9, 2026 quarterly review
+
+Edition `2026-12-09`, the first full quarterly review under methodology 2.1.0. Research cut-off December 9, 2026. Baseline: the November 30 event edition. Draft for Mike's ruling; not live until merged.
+
+- **Evidence rule applied to every company.** Each current force score of 75 or more carries an `evidence` record: the figure, its source and whether it is primary or secondary. Where no acceptable figure was found by the cut-off, the record says so (`figure: null`); those scores are not cut, because the rule sets a cap only for Alignment, and they are owed for March 2027.
+- **Alignment test.** Current Alignment above 70 needs product documentation (or a filing) that the company can block, revoke and audit AI actions in a generally available product. Eight companies did not meet it and fall to 70: Apple (90), Oracle (85), SAP (85), CrowdStrike (85), IBM (80), OpenAI (80), Huawei (75), Tencent (75). Twelve met it; each record links the block, revoke and audit documentation.
+- **Forecasts unchanged.** The method does not cap forecasts. The 2027 and 2030 Alignment forecasts of the capped companies now sit above their current scores and are the bias tripwire's to test.
+- **Events since November 30:** reviewed; none moves a score (NVIDIA's delayed quarterly filing and reported subpoenas, Amazon's chip and agent launches, Snowflake, Salesforce and CrowdStrike results, the CrowdStrike–Zscaler and Palo Alto–Applied Compute deals, which have not closed, and model launches from Alibaba, MiniMax and Mistral).
+- **Anthropic:** its row is carried byte for byte from November 30; it is scored separately.
+- **New edition fields:** `frozen_calls` (the 2027 rank calls, graded after the September 2027 assessment) and `bias_tripwire` (status note; it cannot fire before September 2027).
+- **Pages:** the index and Power Lens credit "AI research analyst: Ella"; the index carries the positions line once, before "Not investment advice". The Power Lens toolbar now shows the current methodology version instead of a fixed 1.0.0.
+- **Cadence test (December 2026):** no company in the 2026 top 20 moved five or more places. Count 0.
