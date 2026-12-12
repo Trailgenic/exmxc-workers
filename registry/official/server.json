@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "ai.exmxc/exmxc",
+  "title": "exmxc",
+  "description": "AI company rankings, AI power index, AI search visibility audits and agentic commerce research.",
+  "version": "2.18.0",
+  "websiteUrl": "https://www.exmxc.ai",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.exmxc.ai/mcp"
+    }
+  ]
+}
