@@ -6,4 +6,4 @@ Baseline on Dec 12, 2026: exmxc was #1 for "AI power rankings" and "entity clari
 
 Change: the descriptions of `ex.ai_power.rankings.get`, `ex.eei.audit.run` and `ex.ai_commerce.signal.get` in `lib/registry.js` now use those plain words. The dataset descriptions in `DATASETS` are unchanged.
 
-Rules: describe only what the tool returns. sPEG was retired on Nov 28, 2026, so no description should offer sPEG or stock-valuation data. The MCP Registry listing (ai.exmxc/exmxc) still says "sPEG growth-valuation data" and needs republishing from wherever it was first published; `registry/server.json` in this repo is stale (io.github.trailgenic/exmxc-workers) and is not that listing.
+Rules: describe only what the tool returns. sPEG was retired on Nov 28, 2026, so no description should offer sPEG or stock-valuation data. The official MCP Registry listing (ai.exmxc/exmxc) lives in `registry/official/`; see `registry/official/PUBLISHING.md`. `registry/server.json` is a generated packet for other directories, not that listing.
