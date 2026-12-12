@@ -4,6 +4,7 @@ import { readFile } from 'node:fs/promises';
 import Ajv2020 from 'ajv/dist/2020.js';
 import { BUILD, DATA_TOOLS, MCP_RESOURCES, DATASETS } from '../lib/registry.js';
 import { contentIndexResource, mcpResourceProjection } from '../lib/mcp-server.js';
+import { PROMPTS } from '../lib/prompts.js';
 import pilotPanel from '../data/eci/pilots/2026-09-11-v2-panel.json' with { type: 'json' };
 
 const BASE = 'https://mcp.exmxc.ai';
@@ -269,6 +270,24 @@ describe('tools and schemas', () => {
     const { json } = await rpc('tools/list');
     const byName = Object.fromEntries(json.result.tools.map((tool) => [tool.name, tool]));
     for (const tool of DATA_TOOLS) expect(normalizeSchema(byName[tool.id].inputSchema)).toEqual(normalizeSchema(tool.inputSchema));
+  });
+
+  it('lists the ready-made workflows and fills them in', async () => {
+    const { json } = await rpc('prompts/list');
+    expect(json.result.prompts.map((p) => p.name).sort()).toEqual(PROMPTS.map((p) => p.name).sort());
+    const toolIds = new Set(DATA_TOOLS.map((t) => t.id));
+    for (const prompt of PROMPTS) {
+      for (const id of prompt.tools) {
+        expect(toolIds.has(id)).toBe(true);
+        expect(prompt.build({})).toContain(id);
+      }
+      expect(prompt.build({}).toLowerCase()).not.toContain('speg');
+      const args = Object.fromEntries(prompt.arguments.map((a) => [a.name, 'https://example.com']));
+      const got = await rpc('prompts/get', { name: prompt.name, arguments: args }, 2);
+      expect(got.json.result.messages[0].content.text).toContain('https://example.com');
+    }
+    const bad = await rpc('prompts/get', { name: 'company-ai-position', arguments: {} }, 3);
+    expect(bad.json.error).toBeTruthy();
   });
 
   it('successfully calls every registered tool with exhaustive fixtures', async () => {
