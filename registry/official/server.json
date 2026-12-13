@@ -3,8 +3,17 @@
   "name": "ai.exmxc/exmxc",
   "title": "exmxc",
   "description": "AI company rankings, AI power index, AI search visibility audits and agentic commerce research.",
-  "version": "2.18.0",
+  "version": "2.19.0",
   "websiteUrl": "https://www.exmxc.ai",
+  "icons": [
+    {
+      "src": "https://www.exmxc.ai/assets/cdn/68bf4541648aa50f5744573f/6a9c971cf0acf531350d5654_exmxc-favicon-48.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ],
   "remotes": [
     {
       "type": "streamable-http",

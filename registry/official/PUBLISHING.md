@@ -13,3 +13,5 @@ Rules for each update:
 - `description` is 100 characters at most, plain words agents search for, and only what the tools return. sPEG was retired Nov 28, 2026 and must not appear.
 
 History: v2.17.0 (Nov 27, 2026, published by hand) said "AI Power Index rankings, sPEG growth-valuation data and AI commerce research." v2.18.0 removes sPEG.
+
+Icon (Dec 12, 2026): each listing carries `icons` pointing at the site's own logo file (https, under 255 characters). If the site moves that file, update the URL and bump the version.
