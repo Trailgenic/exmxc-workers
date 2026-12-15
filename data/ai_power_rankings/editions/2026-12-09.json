@@ -1,0 +1,3660 @@
+{
+  "edition_id": "2026-12-09",
+  "as_of": "2026-12-09",
+  "methodology_id": "ai-power-rankings-2.1.0",
+  "cohort_id": "global-50-2026-09",
+  "company_count": 50,
+  "years": [
+    2026,
+    2027,
+    2030
+  ],
+  "change_note": "Full quarterly review of all 50 companies under methodology 2.1.0, research cut-off December 9, 2026. For the first time, every current force score of 75 or more is checked against a published figure, and an Alignment score above 70 needs documentation that the company can block, revoke and audit AI actions in production. Ten companies did not meet that Alignment test and are capped at 70: Apple, Oracle, SAP, CrowdStrike, ServiceNow, Palo Alto Networks, Palantir, IBM, Huawei and Tencent. No other score changes. Of the 55 other scores of 75 or more, 27 cite a figure of the kind the method names. The other 28 use the closest available measure we could verify, and the record says what it does not show; three of those rely on secondary sources. These gaps do not lower a score. Events since November 30, including NVIDIA's delayed quarterly filing, Amazon's chip and agent launches, Snowflake's results and new models from Alibaba, MiniMax and Mistral, were reviewed and change no score: none shows supply cut or users moved. Forecasts are unchanged. The 2027 forecast ranks in this edition are new frozen calls; earlier calls stay frozen and are graded as published.",
+  "supersedes": null,
+  "rows": [
+    {
+      "id": "alphabet",
+      "company": "Alphabet",
+      "assessments": {
+        "2026": {
+          "kind": "current_assessment",
+          "target_date": "2026-12-09",
+          "forces": {
+            "compute": 100,
+            "interface": 100,
+            "alignment": 90,
+            "energy": 70
+          }
+        },
+        "2027": {
+          "kind": "forecast",
+          "target_date": "2027-09-18",
+          "forces": {
+            "compute": 100,
+            "interface": 100,
+            "alignment": 95,
+            "energy": 80
+          }
+        },
+        "2030": {
+          "kind": "forecast",
+          "target_date": "2030-09-18",
+          "forces": {
+            "compute": 100,
+            "interface": 100,
+            "alignment": 95,
+            "energy": 90
+          }
+        }
+      },
+      "research_premise": "Alphabet reports Q3 Google Cloud revenue of $30.7 billion, up 103%, with TPU systems sales contributing. Search revenue grew 12%.",
+      "thesis": "Compute rises to 100: deployed cloud scale and external TPU commercialization strengthen the infrastructure bottleneck. Interface was already at 100. Future OCI TPU deployments do not add current Energy credit.",
+      "reconsider_if": "Agents displace Google’s discovery surfaces faster than Gemini captures the new interaction.",
+      "sources": [
+        {
+          "title": "Alphabet Q3 2026 results",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/googexhibit991q32026.htm",
+          "date_label": "2026-10-28",
+          "accessed_on": "2026-11-09"
+        }
+      ],
+      "change_note": "Reviewed December 9 under the evidence rule; no change.",
+      "evidence": [
+        {
+          "force": "compute",
+          "year": 2026,
+          "score": 100,
+          "figure": "First-party model APIs process nearly 32 billion tokens per minute, 40% more than the prior quarter and more than four times a year earlier",
+          "figure_type": "usage, not capacity or share",
+          "meets_rule": "closest available",
+          "limits": "We found no published Alphabet figure for data center capacity in GW, TPU volumes or share. Token throughput shows scale of use, not capacity owned.",
+          "source_title": "Q3 2026 earnings call: Remarks from our CEO (Google blog)",
+          "url": "https://blog.google/company-news/inside-google/message-ceo/alphabet-earnings-q3-2026/",
+          "date_label": "2026-10-28",
+          "source_type": "primary",
+          "accessed_on": "2026-12-15"
+        },
+        {
+          "force": "interface",
+          "year": 2026,
+          "score": 100,
+          "figure": "Gemini app passed 1 billion users",
+          "figure_type": "users",
+          "meets_rule": "yes",
+          "source_title": "Q3 2026 earnings call: Remarks from our CEO (Google blog)",
+          "url": "https://blog.google/company-news/inside-google/message-ceo/alphabet-earnings-q3-2026/",
+          "date_label": "2026-10-28",
+          "source_type": "primary",
+          "accessed_on": "2026-12-09"
+        },
+        {
+          "force": "alignment",
+          "year": 2026,
+          "score": 90,
+          "test": "block, revoke and audit AI actions in production",
+          "result": "documented",
+          "product": "Gemini Enterprise Agent Platform: Agent Identity, IAM allow and deny policies, Agent Gateway",
+          "block_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/agent-identity",
+          "revoke_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/manage-agent-access",
+          "audit_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/agent-identity",
+          "availability_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes",
+          "note": "Deny policies block an agent's access to a resource, and connections are blocked unless a policy grants access. Access is revoked by removing the agent identity's roles; this covers the permissions removed, and no page says it stops the agent altogether. Logs show the agent's identity when it acts on its own authority. Agent Identity has been generally available since April 22, 2026.",
+          "accessed_on": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "microsoft",
+      "company": "Microsoft",
+      "assessments": {
+        "2026": {
+          "kind": "current_assessment",
+          "target_date": "2026-12-09",
+          "forces": {
+            "compute": 95,
+            "interface": 95,
+            "alignment": 95,
+            "energy": 75
+          }
+        },
+        "2027": {
+          "kind": "forecast",
+          "target_date": "2027-09-18",
+          "forces": {
+            "compute": 95,
+            "interface": 100,
+            "alignment": 95,
+            "energy": 80
+          }
+        },
+        "2030": {
+          "kind": "forecast",
+          "target_date": "2030-09-18",
+          "forces": {
+            "compute": 95,
+            "interface": 100,
+            "alignment": 100,
+            "energy": 90
+          }
+        }
+      },
+      "research_premise": "Microsoft reports Azure revenue of $33.2 billion, up 48%, and Microsoft Cloud growth of 30% in the September quarter.",
+      "thesis": "Compute rises to 95 as operating Azure capacity and adoption substantiate more of the platform position. Existing enterprise Interface and Alignment judgments hold; revenue growth alone does not establish greater electricity control.",
+      "reconsider_if": "Customers move their agent orchestration and identities outside Microsoft’s products.",
+      "sources": [
+        {
+          "title": "Microsoft FY2027 Q1 results",
+          "url": "https://www.microsoft.com/en-us/Investor/earnings/FY-2027-Q1/press-release-webcast",
+          "date_label": "2026-10-28",
+          "accessed_on": "2026-11-09"
+        }
+      ],
+      "change_note": "Reviewed December 9 under the evidence rule; no change.",
+      "evidence": [
+        {
+          "force": "compute",
+          "year": 2026,
+          "score": 95,
+          "figure": "Added another gigawatt of capacity in the June 2026 quarter; on track to roughly double overall capacity in two years",
+          "figure_type": "capacity added (GW)",
+          "meets_rule": "yes",
+          "limits": "Capacity added in one quarter, not total capacity. No GW figure was given for the September 2026 quarter.",
+          "source_title": "Microsoft FY26 Q4 earnings call (Satya Nadella), Microsoft Investor Relations",
+          "url": "https://microsoft.com/en-us/investor/events/fy-2026/earnings-fy-2026-q4",
+          "date_label": "2026-07-29",
+          "source_type": "primary",
+          "accessed_on": "2026-12-09"
+        },
+        {
+          "force": "interface",
+          "year": 2026,
+          "score": 95,
+          "figure": "Over 30 million paid Microsoft 365 Copilot seats; GitHub Copilot 50 million users",
+          "figure_type": "seats and users",
+          "meets_rule": "yes",
+          "source_title": "Microsoft FY26 Q4 earnings call (Satya Nadella), Microsoft Investor Relations",
+          "url": "https://microsoft.com/en-us/investor/events/fy-2026/earnings-fy-2026-q4",
+          "date_label": "2026-07-29",
+          "source_type": "primary",
+          "accessed_on": "2026-12-09"
+        },
+        {
+          "force": "alignment",
+          "year": 2026,
+          "score": 95,
+          "test": "block, revoke and audit AI actions in production",
+          "result": "documented",
+          "product": "Microsoft Agent 365, Microsoft 365 admin center agent controls, Microsoft Purview audit",
+          "block_url": "https://learn.microsoft.com/en-us/purview/ai-agent-365",
+          "revoke_url": "https://learn.microsoft.com/en-us/microsoft-365/admin/manage/agent-actions",
+          "audit_url": "https://learn.microsoft.com/en-us/purview/audit-log-activities",
+          "availability_url": "https://learn.microsoft.com/en-us/microsoft-agent-365/overview",
+          "note": "Data loss prevention policies block agent interactions; admins can restrict an agent across the organization; the audit log records each tool call an agent runs. Blocking individual tool calls in real time is still a preview.",
+          "accessed_on": "2026-12-15"
+        },
+        {
+          "force": "energy",
+          "year": 2026,
+          "score": 75,
+          "figure": "Agreements for up to 40 GW of new renewable energy across 26 countries, of which 19 GW are online",
+          "figure_type": "renewable power contracted, not firm power",
+          "meets_rule": "closest available",
+          "limits": "Wind and solar contracts, not firm power. Microsoft states no figure for firm power owned or energized under contract; the Crane nuclear restart (835 MW, per Constellation) is expected in service in 2027.",
+          "source_title": "2026 Environmental Sustainability Report (Microsoft)",
+          "url": "https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/msc/documents/presentations/CSR/2026-Microsoft-Environmental-Sustainability-Report-PDF.pdf",
+          "date_label": "2026",
+          "source_type": "primary",
+          "accessed_on": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "amazon",
+      "company": "Amazon",
+      "assessments": {
+        "2026": {
+          "kind": "current_assessment",
+          "target_date": "2026-12-09",
+          "forces": {
+            "compute": 95,
+            "interface": 90,
+            "alignment": 90,
+            "energy": 80
+          }
+        },
+        "2027": {
+          "kind": "forecast",
+          "target_date": "2027-09-18",
+          "forces": {
+            "compute": 100,
+            "interface": 90,
+            "alignment": 95,
+            "energy": 85
+          }
+        },
+        "2030": {
+          "kind": "forecast",
+          "target_date": "2030-09-18",
+          "forces": {
+            "compute": 100,
+            "interface": 95,
+            "alignment": 95,
+            "energy": 90
+          }
+        }
+      },
+      "research_premise": "Amazon reports AWS Q3 revenue of $46.0 billion, up 39%, and operating income of $17.8 billion.",
+      "thesis": "All inputs hold. Strong operating evidence reinforces the already high Compute score; faster revenue growth is not a separate force or an automatic upgrade.",
+      "reconsider_if": "Custom-chip commitments fail to convert into useful capacity or customers bypass AWS’s agent layer.",
+      "sources": [
+        {
+          "title": "Amazon Q3 2026 results",
+          "url": "https://www.aboutamazon.com/news/company-news/amazon-earnings-q3-2026-report",
+          "date_label": "Q3 2026 results; accessed 2026-11-09",
+          "accessed_on": "2026-11-09"
+        }
+      ],
+      "change_note": "Reviewed December 9 under the evidence rule; no change.",
+      "evidence": [
+        {
+          "force": "compute",
+          "year": 2026,
+          "score": 95,
+          "figure": "Trainium powers the majority of traffic on Amazon Bedrock; Claude runs on more than 1 million Trainium2 chips",
+          "figure_type": "chips in use by one customer and share of internal traffic, not capacity or market share",
+          "meets_rule": "closest available",
+          "source_title": "Amazon: Trainium3SR and Trainium4",
+          "url": "https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip",
+          "date_label": "2026-12-01",
+          "source_type": "primary",
+          "accessed_on": "2026-12-15",
+          "limits": "Amazon states neither operating capacity in GW nor a share of the AI chip market. The traffic figure is for its own Bedrock service and gives no percentage."
+        },
+        {
+          "force": "interface",
+          "year": 2026,
+          "score": 90,
+          "figure": "Alexa for Shopping used by 400 million+ customers in the last 12 months",
+          "figure_type": "users",
+          "meets_rule": "yes",
+          "source_title": "Amazon.com Announces Third Quarter Results (Amazon IR)",
+          "url": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/",
+          "date_label": "2026-10-29",
+          "source_type": "primary",
+          "accessed_on": "2026-12-09"
+        },
+        {
+          "force": "alignment",
+          "year": 2026,
+          "score": 90,
+          "test": "block, revoke and audit AI actions in production",
+          "result": "documented",
+          "product": "Amazon Bedrock AgentCore (Policy, Gateway, Runtime) with AWS IAM and CloudTrail",
+          "block_url": "https://aws.amazon.com/about-aws/whats-new/2026/03/policy-amazon-bedrock-agentcore-generally-available",
+          "revoke_url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_revoke-sessions.html",
+          "audit_url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability-gateway-metrics.html",
+          "availability_url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-permissions.html",
+          "note": "Policy (generally available since March 2026) checks each agent tool call and the gateway does not run a denied call. An agent runs under an IAM execution role, and IAM documents revoking all permissions of a role's active sessions. AWS's own page that applies this step to agents is still a preview. Gateway records each tool call; CloudTrail records the API calls. Revoking sessions does not stop a role from being assumed again; that needs the role's permissions to be changed.",
+          "accessed_on": "2026-12-15"
+        },
+        {
+          "force": "energy",
+          "year": 2026,
+          "score": 80,
+          "figure": "AWS added 3.9 GW of new power capacity in 2025 and expects to double total power capacity by the end of 2027",
+          "figure_type": "data center power capacity added, not firm generation",
+          "meets_rule": "closest available",
+          "limits": "Power capacity of AWS data centers, with no statement of its source. Amazon states no figure for firm power owned or energized under contract; Talen reports a contract for 1,920 MW of nuclear power ramping to full volume by 2032.",
+          "source_title": "CEO Andy Jassy's 2025 Letter to Shareholders (Amazon)",
+          "url": "https://www.aboutamazon.com/news/company-news/amazon-ceo-andy-jassy-2025-letter-to-shareholders",
+          "date_label": "2026-04-09",
+          "source_type": "primary",
+          "accessed_on": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "nvidia",
+      "company": "NVIDIA",
+      "assessments": {
+        "2026": {
+          "kind": "current_assessment",
+          "target_date": "2026-12-09",
+          "forces": {
+            "compute": 95,
+            "interface": 90,
+            "alignment": 65,
+            "energy": 30
+          }
+        },
+        "2027": {
+          "kind": "forecast",
+          "target_date": "2027-09-18",
+          "forces": {
+            "compute": 95,
+            "interface": 90,
+            "alignment": 70,
+            "energy": 35
+          }
+        },
+        "2030": {
+          "kind": "forecast",
+          "target_date": "2030-09-18",
+          "forces": {
+            "compute": 90,
+            "interface": 90,
+            "alignment": 75,
+            "energy": 45
+          }
+        }
+      },
+      "research_premise": "NVIDIA said on its November 17 earnings call that it is no longer shipping licensed Hopper data center chips to China and that its guidance includes none. Those shipments were $2.4 billion in the quarter ended October 25. The board reinstated Jensen Huang as president and CEO on November 23, eleven days after his resignation.",
+      "thesis": "Current Compute falls to 95. A current score moves when access or supply has already been cut, and NVIDIA no longer supplies China's data center market. The score measures how hard a company is to replace: in China it has been replaced, while it remains the leading supplier of AI compute everywhere else. Forecast scores are unchanged. Leadership is restored, but the investigation and export access remain open.",
+      "reconsider_if": "Restore current Compute to 100 if NVIDIA resumes data center shipments to China at scale. Restore the forecast Compute points if the investigation closes without operational consequences. Cut further if export or operating restrictions reduce the compute NVIDIA can deliver outside China.",
+      "sources": [
+        {
+          "title": "NVIDIA is no longer shipping licensed Hopper data center chips to China (Bloomberg)",
+          "url": "https://www.bloomberg.com/news/articles/2026-11-18/interim-nvidia-ceo-says-it-s-no-longer-sending-ai-chips-to-china",
+          "date_label": "2026-11-18",
+          "accessed_on": "2026-11-30"
+        },
+        {
+          "title": "NVIDIA board reinstates Jensen Huang (Form 8-K press release)",
+          "url": "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000090/nov23pressrelease.htm",
+          "date_label": "2026-11-23",
+          "accessed_on": "2026-11-30"
+        },
+        {
+          "title": "NVIDIA announces CEO transition (Form 8-K press release)",
+          "url": "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000082/nvidiaannouncesceotransiti.htm",
+          "date_label": "2026-11-12",
+          "accessed_on": "2026-11-30"
+        }
+      ],
+      "change_note": "Reviewed December 9 under the evidence rule; no change.",
+      "evidence": [
+        {
+          "force": "compute",
+          "year": 2026,
+          "score": 95,
+          "figure": "Q3 FY2027 (quarter ended Oct 25, 2026) Data Center revenue $107.6 billion, up 110% year on year, of $115.8 billion total",
+          "figure_type": "revenue, not share",
+          "meets_rule": "closest available",
+          "limits": "Revenue stands in for share of AI accelerators; we found no published share figure from NVIDIA.",
+          "source_title": "NVIDIA Announces Financial Results for Third Quarter Fiscal 2027 (Form 8-K exhibit)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27pr.htm",
+          "date_label": "2026-11-17",
+          "source_type": "primary",
+          "accessed_on": "2026-12-09"
+        },
+        {
+          "force": "interface",
+          "year": 2026,
+          "score": 90,
+          "figure": "More than 7.5 million developers worldwide use CUDA and other NVIDIA software tools",
+          "figure_type": "developers (users)",
+          "meets_rule": "yes",
+          "source_title": "NVIDIA Form 10-K for fiscal 2026, Item 1",
+          "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+          "date_label": "2026-02-25",
+          "source_type": "primary",
+          "accessed_on": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "meta",
+      "company": "Meta",
+      "assessments": {
+        "2026": {
+          "kind": "current_assessment",
+          "target_date": "2026-12-09",
+          "forces": {
+            "compute": 90,
+            "interface": 95,
+            "alignment": 65,
+            "energy": 65
+          }
+        },
+        "2027": {
+          "kind": "forecast",
+          "target_date": "2027-09-18",
+          "forces": {
+            "compute": 95,
+            "interface": 95,
+            "alignment": 70,
+            "energy": 70
+          }
+        },
+        "2030": {
+          "kind": "forecast",
+          "target_date": "2030-09-18",
+          "forces": {
+            "compute": 95,
+            "interface": 95,
+            "alignment": 80,
+            "energy": 80
+          }
+        }
+      },
+      "research_premise": "Meta reports 3.64 billion daily active people, launches of Muse and Muse Wonder, and $34.91 billion of quarterly capital expenditure. Its $135–145 billion annual capex range is guidance.",
+      "thesis": "All inputs hold. Distribution remains a major strength; model launches and planned spending do not by themselves demonstrate a new five-point step in control.",
+      "reconsider_if": "Meta turns messaging into the dominant environment for commercial agent transactions.",
+      "sources": [
+        {
+          "title": "Meta Q3 2026 results",
+          "url": "https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Third-Quarter-2026-Results/",
+          "date_label": "2026-10-21",
+          "accessed_on": "2026-11-09"
+        }
+      ],
+      "change_note": "Reviewed December 9 under the evidence rule; no change.",
+      "evidence": [
+        {
+          "force": "compute",
+          "year": 2026,
+          "score": 90,
+          "figure": "Prometheus gigawatt-scale supercluster: first phase complete, hundreds of thousands of GPUs today, ~1 million GPUs at full scale",
+          "figure_type": "chips and capacity",
+          "meets_rule": "yes",
+          "source_title": "Inside Prometheus: Meta's Journey to a Gigawatt-Scale Supercluster (Engineering at Meta)",
+          "url": "https://engineering.fb.com/2026/10/19/data-center-engineering/inside-prometheus-meta-gigawatt-scale-supercluster/",
+          "date_label": "2026-10-19",
+          "source_type": "primary",
+          "accessed_on": "2026-12-09"
+        },
+        {
+          "force": "interface",
+          "year": 2026,
+          "score": 95,
+          "figure": "Family daily active people 3.64 billion (September 2026 average)",
+          "figure_type": "users",
+          "meets_rule": "yes",
+          "source_title": "Meta Reports Third Quarter 2026 Results",
+          "url": "https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Third-Quarter-2026-Results/",
+          "date_label": "2026-10-21",
+          "source_type": "primary",
+          "accessed_on": "2026-12-09"
+        }
+      ]
+    },
+    {
+      "id": "openai",
+      "company": "OpenAI",
+      "assessments": {
+        "2026": {
+          "kind": "current_assessment",
+          "target_date": "2026-12-09",
+          "forces": {
+            "compute": 85,
+            "interface": 100,
+            "alignment": 80,
+            "energy": 45
+          }
+        },
+        "2027": {
+          "kind": "forecast",
+          "target_date": "2027-09-18",
+          "forces": {
+            "compute": 90,
+            "interface": 100,
+            "alignment": 85,
+            "energy": 50
+          }
+        },
+        "2030": {
+          "kind": "forecast",
+          "target_date": "2030-09-18",
+          "forces": {
+            "compute": 95,
+            "interface": 100,
+            "alignment": 95,
+            "energy": 75
+          }
+        }
+      },
+      "research_premise": "OpenAI closed about $11 billion of new funding on November 6 at a $1.25 trillion valuation, the first part of a round planned at up to $20 billion. It reports more than 1.2 billion weekly ChatGPT users and sells ChatGPT Enterprise through AWS Marketplace.",
+      "thesis": "Current scores hold: Interface stays at 100 for direct reach. The 2027 forecast falls to Compute 90 and Energy 50. The compute and power OpenAI has contracted for are built and financed by partners, and that financing is now in doubt. The 2030 forecast is unchanged.",
+      "reconsider_if": "Restore the 2027 forecast if partners deliver contracted capacity on schedule by March 2027. Cut current scores if direct user and enterprise adoption stalls.",
+      "sources": [
+        {
+          "title": "OpenAI completes $11 billion portion of funding at $1.25 trillion value (Bloomberg)",
+          "url": "https://www.bloomberg.com/news/articles/2026-11-06/openai-completes-11-billion-portion-of-funding-at-1-25-trillion-value",
+          "date_label": "2026-11-06",
+          "accessed_on": "2026-11-30"
+        },
+        {
+          "title": "ChatGPT Enterprise in AWS Marketplace",
+          "url": "https://openai.com/index/chatgpt-enterprise-aws-marketplace/",
+          "date_label": "2026-11-09",
+          "accessed_on": "2026-11-09"
+        },
+        {
+          "title": "OpenAI models coming to Google Cloud",
+          "url": "https://openai.com/index/openai-models-google-cloud/",
+          "date_label": "2026-10-21; availability prospective",
+          "accessed_on": "2026-11-09"
+        }
+      ],
+      "change_note": "Reviewed December 9 under the evidence rule; no change.",
+      "evidence": [
+        {
+          "force": "compute",
+          "year": 2026,
+          "score": 85,
+          "figure": "Compute of about 1.9 GW in 2025, up from 0.6 GW in 2024 and 0.2 GW in 2023",
+          "figure_type": "contracted compute in use, not owned or operated",
+          "meets_rule": "closest available",
+          "limits": "A 2025 figure; we found none published for 2026. It is compute available to OpenAI, largely on partners' infrastructure, and the post does not say whether it is a year-end figure. The 10 GW OpenAI says it has secured toward 2029 is prospective and is not counted here.",
+          "source_title": "A business that scales with the value of intelligence (OpenAI)",
+          "url": "https://openai.com/index/a-business-that-scales-with-the-value-of-intelligence/",
+          "date_label": "2026-01-18",
+          "source_type": "primary",
+          "accessed_on": "2026-12-15"
+        },
+        {
+          "force": "interface",
+          "year": 2026,
+          "score": 100,
+          "figure": "Over 1 billion weekly ChatGPT users",
+          "figure_type": "users",
+          "meets_rule": "yes",
+          "source_title": "Rapidly scaling online storage to serve over 1 billion ChatGPT users (OpenAI)",
+          "url": "https://openai.com/index/scaling-storage-one-billion-users-part-one/",
+          "date_label": "2026-09-11",
+          "source_type": "primary",
+          "accessed_on": "2026-12-09"
+        },
+        {
+          "force": "alignment",
+          "year": 2026,
+          "score": 80,
+          "test": "block, revoke and audit AI actions in production",
+          "result": "documented",
+          "product": "ChatGPT workspace agents (Business, Enterprise and Edu), with the Compliance Platform",
+          "block_url": "https://openai.com/index/introducing-workspace-agents-in-chatgpt/",
+          "revoke_url": "https://openai.com/index/introducing-workspace-agents-in-chatgpt/",
+          "audit_url": "https://openai.com/index/introducing-workspace-agents-in-chatgpt/",
+          "availability_url": "https://openai.com/index/introducing-workspace-agents-in-chatgpt/",
+          "note": "Admins control which tools and actions user groups can use, can suspend agents, and can see agent runs through the Compliance API. The action controls are documented for Enterprise and Edu. The launch page says workspace agents are generally available, though one line of the same page still says research preview.",
+          "accessed_on": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "apple",
+      "company": "Apple",
+      "assessments": {
+        "2026": {
+          "kind": "current_assessment",
+          "target_date": "2026-12-09",
+          "forces": {
+            "compute": 65,
+            "interface": 100,
+            "alignment": 70,
+            "energy": 20
+          }
+        },
+        "2027": {
+          "kind": "forecast",
+          "target_date": "2027-09-18",
+          "forces": {
+            "compute": 70,
+            "interface": 100,
+            "alignment": 90,
+            "energy": 25
+          }
+        },
+        "2030": {
+          "kind": "forecast",
+          "target_date": "2030-09-18",
+          "forces": {
+            "compute": 75,
+            "interface": 95,
+            "alignment": 90,
+            "energy": 30
+          }
+        }
+      },
+      "research_premise": "Apple expanded Siri AI beta to additional languages with personal context, onscreen awareness and systemwide app actions. Regional restrictions and daily limits remain.",
+      "thesis": "Current Alignment falls from 90 to 70. From this review, an Alignment score above 70 needs documentation that the company can block, revoke and audit AI actions in production, and we found none for Apple; its Siri app actions are still a beta. Interface stays at 100: the App Store alone reaches more than 850 million weekly users. Forecasts are unchanged and assume Apple documents and ships these controls before 2027.",
+      "reconsider_if": "Restore current Alignment above 70 when Apple documents, for a generally available product, that it can block, revoke and audit AI actions taken on its devices. Cut the 2027 Alignment forecast if that has not happened by the March 2027 review.",
+      "sources": [
+        {
+          "title": "Siri AI language and action availability",
+          "url": "https://www.apple.com/newsroom/2026/10/siri-ai-is-available-in-more-languages-starting-today/",
+          "date_label": "2026-10-26",
+          "accessed_on": "2026-11-09"
+        }
+      ],
+      "change_note": "2026 Alignment 90 → 70. Forecasts unchanged.",
+      "evidence": [
+        {
+          "force": "interface",
+          "year": 2026,
+          "score": 100,
+          "figure": "More than 850 million average weekly users of the App Store in 2025",
+          "figure_type": "users of one surface",
+          "meets_rule": "yes",
+          "source_title": "Apple Newsroom: 2025 marked a record-breaking year for Apple services",
+          "url": "https://www.apple.com/newsroom/2026/01/2025-marked-a-record-breaking-year-for-apple-services/",
+          "date_label": "2026-01-12",
+          "source_type": "primary",
+          "accessed_on": "2026-12-15",
+          "limits": "App Store visitors, not users of Siri or Apple Intelligence. We found no published user count for either; Apple reports more than 2.5 billion active devices."
+        },
+        {
+          "force": "alignment",
+          "year": 2026,
+          "score": 70,
+          "previous_score": 90,
+          "test": "block, revoke and audit AI actions in production",
+          "result": "not documented; capped at 70",
+          "note": "Apple's support page labels Siri AI, including its app actions, a beta and describes no control to block, revoke or audit those actions. We found no other Apple documentation of them.",
+          "accessed_on": "2026-12-15",
+          "availability_url": "https://support.apple.com/en-us/127893"
+        }
+      ]
+    },
+    {
+      "id": "huawei",
+      "company": "Huawei",
+      "assessments": {
+        "2026": {
+          "kind": "current_assessment",
+          "target_date": "2026-12-09",
+          "forces": {
+            "compute": 90,
+            "interface": 80,
+            "alignment": 70,
+            "energy": 45
+          }
+        },
+        "2027": {
+          "kind": "forecast",
+          "target_date": "2027-09-18",
+          "forces": {
+            "compute": 90,
+            "interface": 85,
+            "alignment": 80,
+            "energy": 55
+          }
+        },
+        "2030": {
+          "kind": "forecast",
+          "target_date": "2030-09-18",
+          "forces": {
+            "compute": 95,
+            "interface": 90,
+            "alignment": 85,
+            "energy": 70
+          }
+        }
+      },
+      "research_premise": "Huawei reports over 1,000 deployed Atlas 900 A3 SuperPoDs and large-scale commercial use of Atlas 950. Ascend 960 variants remain scheduled for 2027.",
+      "thesis": "Current Alignment falls from 75 to 70. Huawei documents deleting an agent, but not blocking agent actions or auditing what agents do, which the rule needs. Compute stays at 90 on more than 1,000 deployed Atlas 900 A3 SuperPoDs. Forecasts are unchanged; no credit is given for unshipped roadmap hardware.",
+      "reconsider_if": "Restore current Alignment above 70 when Huawei documents blocking and auditing agent actions in production. Cut forecasts if manufacturing limits or weak developer adoption stop Ascend from becoming a durable alternative.",
+      "sources": [
+        {
+          "title": "Huawei compute deployment and roadmap",
+          "url": "https://www.huawei.com/en/news/2026/9/hc-wang-keynote",
+          "date_label": "HUAWEI CONNECT September 2026",
+          "accessed_on": "2026-11-09"
+        }
+      ],
+      "change_note": "2026 Alignment 75 → 70. Forecasts unchanged.",
+      "evidence": [
+        {
+          "force": "compute",
+          "year": 2026,
+          "score": 90,
+          "figure": "Over 1,000 Atlas 900 A3 SuperPoDs have been deployed",
+          "figure_type": "systems deployed at customers, not GW or share",
+          "meets_rule": "closest available",
+          "limits": "A count of systems sold and deployed, not compute Huawei operates, and with no chip count, GW or market share.",
+          "source_title": "Advancing the Agentic World, Building a Solid Silicon Foundation (keynote by David Wang, HUAWEI CONNECT 2026, huawei.com)",
+          "url": "https://www.huawei.com/en/news/2026/9/hc-wang-keynote",
+          "date_label": "2026-09-17",
+          "source_type": "primary",
+          "accessed_on": "2026-12-15"
+        },
+        {
+          "force": "interface",
+          "year": 2026,
+          "score": 80,
+          "figure": "More than 100 million phones, tablets and computers run HarmonyOS 5, 6 and 7",
+          "figure_type": "devices, reported by state media",
+          "meets_rule": "closest available",
+          "limits": "Devices, not users, and the source is a state news agency reporting an announcement by Huawei Device. No Huawei page with the figure was found.",
+          "source_title": "Xinhua: Huawei Device announcement of November 24, 2026",
+          "url": "https://www.xinhuanet.com/20261124/68842538167d4e59a875056d5eb885ad/c.html",
+          "date_label": "2026-11-24",
+          "source_type": "secondary",
+          "accessed_on": "2026-12-15"
+        },
+        {
+          "force": "alignment",
+          "year": 2026,
+          "score": 70,
+          "previous_score": 75,
+          "test": "block, revoke and audit AI actions in production",
+          "result": "not documented; capped at 70",
+          "note": "Huawei documents an interface that deletes an agent, refused while the agent has an active session. We found no documentation of blocking agent actions, and its audit log lists administrator operations rather than agent actions.",
+          "revoke_url": "https://support.huaweicloud.com/api-agentarts/DeleteCoreAgent.html",
+          "audit_url": "https://support.huaweicloud.com/usermanual-agentarts0/agentarts_05_0225.html",
+          "accessed_on": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "alibaba",
+      "company": "Alibaba",
+      "assessments": {
+        "2026": {
+          "kind": "current_assessment",
+          "target_date": "2026-12-09",
+          "forces": {
+            "compute": 80,
+            "interface": 85,
+            "alignment": 75,
+            "energy": 50
+          }
+        },
+        "2027": {
+          "kind": "forecast",
+          "target_date": "2027-09-18",
+          "forces": {
+            "compute": 90,
+            "interface": 90,
+            "alignment": 80,
+            "energy": 55
+          }
+        },
+        "2030": {
+          "kind": "forecast",
+          "target_date": "2030-09-18",
+          "forces": {
+            "compute": 95,
+            "interface": 90,
+            "alignment": 85,
+            "energy": 65
+          }
+        }
+      },
+      "research_premise": "Alibaba unveiled a full-stack roadmap, Qwen Intelligence and Zhenwu V900 silicon scheduled for commercial release in Q1 2027. Its more-than-20-GW target is for 2032.",
+      "thesis": "All inputs hold. Alignment stays at 75: Alibaba Cloud documents denying an agent's tool calls, ending the access of the cloud role an agent runs under, and recording the operations. Forecasts hold.",
+      "reconsider_if": "Cut current Alignment to 70 if those controls prove not to apply to agents in production. Cut forecasts if model use grows without Alibaba retaining the cloud workload or customer interaction.",
+      "sources": [
+        {
+          "title": "Alibaba Apsara 2026 roadmap",
+          "url": "https://www.alibabagroup.com/en-US/document-2041268239081668608",
+          "date_label": "2026-09-25",
+          "accessed_on": "2026-11-09"
+        }
+      ],
+      "change_note": "Reviewed December 9 under the evidence rule; no change.",
+      "evidence": [
+        {
+          "force": "compute",
+          "year": 2026,
+          "score": 80,
+          "figure": "Asia Pacific IaaS market share 22.5% in 2025 (Gartner), up from 20.8% in 2024",
+          "figure_type": "market share",
+          "meets_rule": "yes",
+          "source_title": "Alibaba Cloud press room: Alibaba Maintains Leading Position by Revenue as Asia Pacific's Largest Cloud Provider with Growing Market Share",
+          "url": "https://www.alibabacloud.com/en/press-room/alibaba-maintains-leading-position-by-revenue",
+          "date_label": "2026-04-22",
+          "source_type": "primary",
+          "accessed_on": "2026-12-09"
+        },
+        {
+          "force": "interface",
+          "year": 2026,
+          "score": 85,
+          "figure": "Qwen consumer app over 300 million MAU across all platforms as of February 2026",
+          "figure_type": "users",
+          "meets_rule": "yes",
+          "source_title": "Alibaba Group: Alibaba Reports Solid Progress in AI + Cloud on the Strength of Its Full-Stack Capabilities",
+          "url": "https://www.alibabagroup.com/document-1971445322303406080",
+          "date_label": "2026-03-19",
+          "source_type": "primary",
+          "accessed_on": "2026-12-09"
+        },
+        {
+          "force": "alignment",
+          "year": 2026,
+          "score": 75,
+          "test": "block, revoke and audit AI actions in production",
+          "result": "documented",
+          "product": "Alibaba Cloud Agent Identity (runtime role, gateway policies) with Resource Access Management and ActionTrail",
+          "block_url": "https://help.aliyun.com/zh/agentidentity/policy-description",
+          "revoke_url": "https://www.alibabacloud.com/help/en/ram/support/faq-about-ram-roles-and-sts-tokens",
+          "audit_url": "https://www.alibabacloud.com/help/en/agentidentity/what-is-agent-identity",
+          "availability_url": "https://www.alibabacloud.com/help/en/agentidentity/obtain-sts-token",
+          "note": "Policies on the gateway deny an agent's tool calls by default, and a deny rule wins. An agent calls Alibaba Cloud services through a runtime role; deleting that role immediately invalidates every unexpired token issued for it, and a role shared by several agents is cut for all of them. ActionTrail records which agent user used which agent and role to obtain a credential. This covers actions governed by Alibaba Cloud, not unrelated credentials, and is not a universal stop switch. The role documentation is general and does not name agents; no page opened states general availability in so many words.",
+          "accessed_on": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "tencent",
+      "company": "Tencent",
+      "assessments": {
+        "2026": {
+          "kind": "current_assessment",
+          "target_date": "2026-12-09",
+          "forces": {
+            "compute": 70,
+            "interface": 90,
+            "alignment": 70,
+            "energy": 35
+          }
+        },
+        "2027": {
+          "kind": "forecast",
+          "target_date": "2027-09-18",
+          "forces": {
+            "compute": 75,
+            "interface": 90,
+            "alignment": 80,
+            "energy": 40
+          }
+        },
+        "2030": {
+          "kind": "forecast",
+          "target_date": "2030-09-18",
+          "forces": {
+            "compute": 80,
+            "interface": 90,
+            "alignment": 85,
+            "energy": 50
+          }
+        }
+      },
+      "research_premise": "Tencent describes WorkBuddy and CodeBuddy subscriptions, Hy model services and a prototype Xiaowei agent embedded in Weixin.",
+      "thesis": "Current Alignment falls from 75 to 70. Tencent Cloud documents blocking and logging agent requests, but not revoking an agent, and the rule needs all three. Weixin distribution remains powerful: 1.449 billion combined monthly users. Compute holds at 70; Tencent is spending more, but domestic chip supply remains short. Forecasts are unchanged.",
+      "reconsider_if": "Restore current Alignment above 70 when Tencent documents revoking agents in production. Cut forecasts if commercial agents bypass Tencent’s interaction and transaction environment.",
+      "sources": [
+        {
+          "title": "Tencent October company disclosure",
+          "url": "https://www.tencent.com/wp-content/uploads/2026/10/c700_Joshua-PS-Publication-Announcement.pdf",
+          "date_label": "October 2026 company publication",
+          "accessed_on": "2026-11-09"
+        }
+      ],
+      "change_note": "2026 Alignment 75 → 70. Forecasts unchanged.",
+      "evidence": [
+        {
+          "force": "interface",
+          "year": 2026,
+          "score": 90,
+          "figure": "Combined MAU of Weixin and WeChat 1,449 million at September 30, 2026, up 2% from a year earlier; WorkBuddy over 10 million DAU",
+          "figure_type": "users",
+          "meets_rule": "yes",
+          "limits": "Weixin and WeChat users are the whole app, not AI users. Read from the company-issued release on PR Newswire; the PDF on tencent.com could not be read.",
+          "source_title": "Tencent Announces 2026 Third Quarter Results (Tencent Holdings, via PR Newswire)",
+          "url": "https://www.prnewswire.com/apac/news-releases/tencent-announces-2026-third-quarter-results-302943839.html",
+          "date_label": "2026-11-18",
+          "source_type": "primary",
+          "accessed_on": "2026-12-15"
+        },
+        {
+          "force": "alignment",
+          "year": 2026,
+          "score": 70,
+          "previous_score": 75,
+          "test": "block, revoke and audit AI actions in production",
+          "result": "not documented; capped at 70",
+          "note": "Tencent Cloud documents blocking and logging of AI agent requests. Quarantining a file does not withdraw an agent's authority, and we found no documentation of revoking an agent or switching it off.",
+          "block_url": "https://cloud.tencent.com/document/product/664/132314",
+          "revoke_url": "https://cloud.tencent.com/document/product/664/132314",
+          "audit_url": "https://cloud.tencent.com/document/product/664/132314",
+          "accessed_on": "2026-12-09"
+        }
+      ]
+    },
+    {
+      "id": "bytedance",
+      "company": "ByteDance",
+      "assessments": {
+        "2026": {
+          "kind": "current_assessment",
+          "target_date": "2026-12-09",
+          "forces": {
+            "compute": 80,
+            "interface": 95,
+            "alignment": 55,
+            "energy": 35
+          }
+        },
+        "2027": {
+          "kind": "forecast",
+          "target_date": "2027-09-18",
+          "forces": {
+            "compute": 85,
+            "interface": 95,
+            "alignment": 60,
+            "energy": 40
+          }
+        },
+        "2030": {
+          "kind": "forecast",
+          "target_date": "2030-09-18",
+          "forces": {
+            "compute": 85,
+            "interface": 90,
+            "alignment": 65,
+            "energy": 50
+          }
+        }
+      },
+      "research_premise": "ByteDance Seed lists Seedream 5.5 alongside Dola, Dreamina and BytePlus distribution. Its portfolio spans models, consumer creation and enterprise delivery.",
+      "thesis": "All inputs hold. Additional model releases reinforce breadth but do not establish a new step in infrastructure, permission or electricity control.",
+      "reconsider_if": "Agent products capture enterprise permissions at the same scale as its consumer products capture attention.",
+      "sources": [
+        {
+          "title": "ByteDance Seed product portfolio",
+          "url": "https://seed.bytedance.com/en/",
+          "date_label": "Current product page; Seedream 5.5 dated 2026-11-09",
+          "accessed_on": "2026-11-09"
+        }
+      ],
+      "change_note": "Reviewed December 9 under the evidence rule; no change.",
+      "evidence": [
+        {
+          "force": "compute",
+          "year": 2026,
+          "score": 80,
+          "figure": "Volcano Engine first in China's public-cloud large-model call volume in 2024 with a 46.4% share (IDC, as restated by Volcano Engine)",
+          "figure_type": "third-party estimate of usage share, restated by the company",
+          "meets_rule": "closest available",
+          "limits": "ByteDance is private; we found no published capacity or share figure. This is an IDC estimate for 2024 that Volcano Engine restates on its developer site; it measures model calls, not compute owned.",
+          "source_title": "Volcano Engine developer community, citing IDC, China public cloud large-model services market, 1Q25",
+          "url": "https://developer.volcengine.com/articles/7491601165575012406",
+          "date_label": "2025",
+          "source_type": "secondary",
+          "accessed_on": "2026-12-15"
+        },
+        {
+          "force": "interface",
+          "year": 2026,
+          "score": 95,
+          "figure": "Doubao about 419 million monthly active users in September 2026 (QuestMobile estimate)",
+          "figure_type": "third-party estimate of users",
+          "meets_rule": "closest available",
+          "limits": "A QuestMobile panel estimate reported by the press. We found no user count published by ByteDance.",
+          "source_title": "DoNews, citing QuestMobile",
+          "url": "https://www.donews.com/news/detail/1/6746468.html",
+          "date_label": "2026-10-20",
+          "source_type": "secondary",
+          "accessed_on": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "oracle",
+      "company": "Oracle",
+      "assessments": {
+        "2026": {
+          "kind": "current_assessment",
+          "target_date": "2026-12-09",
+          "forces": {
+            "compute": 85,
+            "interface": 70,
+            "alignment": 70,
+            "energy": 65
+          }
+        },
+        "2027": {
+          "kind": "forecast",
+          "target_date": "2027-09-18",
+          "forces": {
+            "compute": 90,
+            "interface": 75,
+            "alignment": 85,
+            "energy": 65
+          }
+        },
+        "2030": {
+          "kind": "forecast",
+          "target_date": "2030-09-18",
+          "forces": {
+            "compute": 95,
+            "interface": 80,
+            "alignment": 90,
+            "energy": 80
+          }
+        }
+      },
+      "research_premise": "Oracle raised $20 billion on November 2, half in stock and half in bonds, and says that with cash on hand this carries it until its AI business funds itself, by May 2029 at the latest. Axios reported Oracle's five-year credit default spread at about 294 basis points on October 30, up from about 38 two years earlier, with Moody's rating two notches above junk on a negative outlook. Oracle and Google announced TPUs on OCI starting in calendar 2027.",
+      "thesis": "Current Alignment falls from 85 to 70: Oracle documents that agent actions are logged and can be paused for approval, but not that an agent can be revoked or disabled in production, and the rule needs all three. Other current scores hold, and financing still does not change what Oracle controls today. The 2027 forecast keeps Compute 90 and Energy 65 from the November 30 review; the 2030 forecast is unchanged.",
+      "reconsider_if": "Restore current Alignment above 70 when Oracle documents revoking or disabling an agent in a generally available product. Restore the 2027 forecast if Oracle hands over its contracted racks on schedule by March 2027. Cut further if large AI customers internalize capacity or fail to meet commitments.",
+      "sources": [
+        {
+          "title": "Oracle is raising $20 billion in bonds and stock (Quartz)",
+          "url": "https://qz.com/oracle-10-billion-bond-sale-debt-cap-110226",
+          "date_label": "2026-11-02",
+          "accessed_on": "2026-11-30"
+        },
+        {
+          "title": "Bond investors have cooled to AI debt (Axios)",
+          "url": "https://www.axios.com/2026/11/03/ai-bonds-rates-cds",
+          "date_label": "2026-11-03",
+          "accessed_on": "2026-11-30"
+        },
+        {
+          "title": "Google TPUs on OCI: 2027 availability",
+          "url": "https://www.oracle.com/news/announcement/ai-world-oracle-brings-google-tpus-to-oracle-cloud-infrastructure-2026-10-27/",
+          "date_label": "2026-10-27",
+          "accessed_on": "2026-11-09"
+        }
+      ],
+      "change_note": "2026 Alignment 85 → 70. Forecasts unchanged.",
+      "evidence": [
+        {
+          "force": "compute",
+          "year": 2026,
+          "score": 85,
+          "figure": "Delivered 850 MW additional datacenter capacity and 300,000+ GPUs to AI Cloud customers in Q1 FY27; RPO $664B",
+          "figure_type": "capacity delivered (MW) and chips",
+          "meets_rule": "yes",
+          "source_title": "Oracle Announces Q1 Results Driven by Triple Digit Growth in Cloud Infrastructure Revenues",
+          "url": "https://www.oracle.com/news/announcement/q1fy27-earnings-release-2026-09-10/",
+          "date_label": "2026-09-10",
+          "source_type": "primary",
+          "accessed_on": "2026-12-09"
+        },
+        {
+          "force": "alignment",
+          "year": 2026,
+          "score": 70,
+          "previous_score": 85,
+          "test": "block, revoke and audit AI actions in production",
+          "result": "not documented; capped at 70",
+          "note": "Oracle documents audit records of agent tool calls and approval steps (Agent Engine, generally available since October 26, 2026), but we found no documentation of revoking or disabling an agent in production; approval and logging do not establish that.",
+          "block_url": "https://blogs.oracle.com/database/introducing-oracle-ai-database-agent-engine",
+          "audit_url": "https://blogs.oracle.com/database/introducing-oracle-ai-database-agent-engine",
+          "accessed_on": "2026-12-09"
+        }
+      ]
+    },
+    {
+      "id": "anthropic",
+      "company": "Anthropic",
+      "assessments": {
+        "2026": {
+          "kind": "current_assessment",
+          "target_date": "2026-12-09",
+          "forces": {
+            "compute": 80,
+            "interface": 85,
+            "alignment": 85,
+            "energy": 35
+          }
+        },
+        "2027": {
+          "kind": "forecast",
+          "target_date": "2027-09-18",
+          "forces": {
+            "compute": 85,
+            "interface": 95,
+            "alignment": 90,
+            "energy": 45
+          }
+        },
+        "2030": {
+          "kind": "forecast",
+          "target_date": "2030-09-18",
+          "forces": {
+            "compute": 90,
+            "interface": 95,
+            "alignment": 90,
+            "energy": 60
+          }
+        }
+      },
+      "research_premise": "Anthropic reports about 40 million smaller customers and more than 11,900 with at least $100,000 of trailing revenue at September 30, 2026. Its compute is contracted from Amazon, Google, Broadcom and SpaceX rather than owned.",
+      "thesis": "Scores hold. Compute stays at 80 on contracted compute already in use, Interface at 85, and Alignment at 85 on documented blocking, revoking and logging of agent actions for Enterprise customers. Energy stays at 35: Anthropic states no firm power of its own. Forecasts are unchanged.",
+      "reconsider_if": "Direct user and enterprise adoption stalls, or external compute and firm-power delivery fails to convert contracted access into reliable capacity. Verified control of more energized infrastructure would support higher forecasts.",
+      "sources": [
+        {
+          "title": "Anthropic prospectus (approved November 11, 2026)",
+          "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026073040/anthropicpbc-fwpxeeaprospea.htm",
+          "date_label": "2026-11-11",
+          "accessed_on": "2026-12-15"
+        },
+        {
+          "title": "Claude Enterprise security controls",
+          "url": "https://claude.com/resources/articles/claude-enterprise-security-updates",
+          "date_label": "2026-11-05",
+          "accessed_on": "2026-12-15"
+        },
+        {
+          "title": "Intuit and Anthropic: QuickBooks in Claude",
+          "url": "https://quickbooks.intuit.com/r/news/intuit-and-anthropic-announce-quickbooks-in-claude/",
+          "date_label": "2026-12-08",
+          "accessed_on": "2026-12-15"
+        }
+      ],
+      "change_note": "Reviewed December 9 under the evidence rule; no change.",
+      "evidence": [
+        {
+          "force": "compute",
+          "year": 2026,
+          "score": 80,
+          "figure": "Uses over one million Trainium2 chips to train and serve Claude (April 2026); agreement to use all of the compute capacity at SpaceX’s Colossus 1, more than 300 MW and over 220,000 NVIDIA GPUs (May 2026)",
+          "figure_type": "contracted compute in use, not owned or operated",
+          "meets_rule": "closest available",
+          "limits": "Rented from Amazon and SpaceX, not owned or operated by Anthropic. Anthropic’s prospectus gives no capacity figure in GW; it says the first data center facility became operational this year and expects all SpaceX capacity to be delivered in December 2026, which is not confirmed. The SpaceX agreements can be ended on 90 days’ notice after their initial periods.",
+          "source_title": "Anthropic: compute agreement with Amazon (April 20, 2026) and with SpaceX (May 6, 2026)",
+          "url": "https://www.anthropic.com/news/anthropic-amazon-compute",
+          "url_2": "https://www.anthropic.com/news/higher-limits-spacex",
+          "date_label": "2026-04-20; 2026-05-06",
+          "source_type": "primary",
+          "accessed_on": "2026-12-15"
+        },
+        {
+          "force": "interface",
+          "year": 2026,
+          "score": 85,
+          "figure": "About 40 million customers with under $100,000 of trailing-twelve-month revenue each, and more than 11,900 customers with $100,000 or more, at September 30, 2026",
+          "figure_type": "customers, not users or seats",
+          "meets_rule": "closest available",
+          "limits": "A customer is a person or organization that uses Anthropic’s products and contributes revenue; the prospectus gives no monthly-user or seat count for the company. Intuit reports that more than 85,000 businesses have used QuickBooks in Claude since late October 2026.",
+          "source_title": "Anthropic prospectus (approved November 11, 2026), sections 4.10 and 5.3.5",
+          "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026073040/anthropicpbc-fwpxeeaprospea.htm",
+          "date_label": "2026-11-11",
+          "source_type": "primary",
+          "accessed_on": "2026-12-15"
+        },
+        {
+          "force": "alignment",
+          "year": 2026,
+          "score": 85,
+          "test": "block, revoke and audit AI actions in production",
+          "result": "documented",
+          "product": "Claude Enterprise: inference hooks, connector and tool controls, Compliance API",
+          "block_url": "https://platform.claude.com/docs/en/manage-claude/inference-hooks",
+          "revoke_url": "https://support.claude.com/en/articles/12684923-microsoft-365-connector-security-guide",
+          "audit_url": "https://support.claude.com/en/articles/15167101-get-started-with-claude-compliance-api-integrations",
+          "availability_url": "https://claude.com/changelog/inference-hooks-out-of-beta",
+          "note": "Inference hooks (generally available since October 20, 2026) can allow or deny a tool call before it runs, with a setting for whether a failed check blocks the call or lets it proceed; owners can disable a connector for all members; the Compliance API returns tool-call content for Cowork and Claude Code sessions. All three are for Claude Enterprise only; hooks are not available on Amazon Bedrock, Google Cloud or the Claude Platform.",
+          "accessed_on": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "spacex",
+      "company": "SpaceX (including xAI)",
+      "assessments": {
+        "2026": {
+          "kind": "current_assessment",
+          "target_date": "2026-12-09",
+          "forces": {
+            "compute": 85,
+            "interface": 80,
+            "alignment": 50,
+            "energy": 40
+          }
+        },
+        "2027": {
+          "kind": "forecast",
+          "target_date": "2027-09-18",
+          "forces": {
+            "compute": 90,
+            "interface": 85,
+            "alignment": 55,
+            "energy": 55
+          }
+        },
+        "2030": {
+          "kind": "forecast",
+          "target_date": "2030-09-18",
+          "forces": {
+            "compute": 95,
+            "interface": 90,
+            "alignment": 65,
+            "energy": 70
+          }
+        }
+      },
+      "research_premise": "The xAI product site lists Grok, Grok Bot, Grok Build and multimodal APIs, with October and November enterprise product updates.",
+      "thesis": "All inputs hold. Retain SpaceX including xAI and X as the group boundary, with Tesla separate. New product surfaces reinforce the thesis without proving a five-point increase in control; announced campuses do not count as energized capacity.",
+      "reconsider_if": "Infrastructure expansion fails to produce durable AI usage and governing authority.",
+      "sources": [
+        {
+          "title": "SpaceX superintelligence product portfolio",
+          "url": "https://x.ai/",
+          "date_label": "Current product page; accessed 2026-11-09",
+          "accessed_on": "2026-11-09"
+        }
+      ],
+      "change_note": "Reviewed December 9 under the evidence rule; no change.",
+      "evidence": [
+        {
+          "force": "compute",
+          "year": 2026,
+          "score": 85,
+          "figure": "Nameplate compute of 1.7 GW as of September 30, 2026, up from 1.4 GW at June 30, 2026 and 0.6 GW a year earlier",
+          "figure_type": "nameplate capacity (GW)",
+          "meets_rule": "yes",
+          "limits": "SpaceX reports nameplate compute and does not define it or say how much is operating.",
+          "source_title": "SpaceX Reports Third Quarter 2026 Results (Form 8-K, Exhibit 99.1)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026066482/spaceexplorationtechnologi.htm",
+          "date_label": "2026-10-20",
+          "source_type": "primary",
+          "accessed_on": "2026-12-15"
+        },
+        {
+          "force": "interface",
+          "year": 2026,
+          "score": 80,
+          "figure": "About 550 million monthly active users of X and Grok, of whom about 117 million used Grok's AI features, as of March 31, 2026",
+          "figure_type": "users",
+          "meets_rule": "yes",
+          "limits": "Figures as of March 31, 2026; the 550 million counts X and Grok together and is described as an estimate.",
+          "source_title": "SpaceX prospectus (Rule 424(b)(4), dated June 11, 2026)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm",
+          "date_label": "2026-06-11",
+          "source_type": "primary",
+          "accessed_on": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "samsung-electronics",
+      "company": "Samsung Electronics",
+      "assessments": {
+        "2026": {
+          "kind": "current_assessment",
+          "target_date": "2026-12-09",
+          "forces": {
+            "compute": 90,
+            "interface": 80,
+            "alignment": 60,
+            "energy": 20
+          }
+        },
+        "2027": {
+          "kind": "forecast",
+          "target_date": "2027-09-18",
+          "forces": {
+            "compute": 90,
+            "interface": 80,
+            "alignment": 65,
+            "energy": 25
+          }
+        },
+        "2030": {
+          "kind": "forecast",
+          "target_date": "2030-09-18",
+          "forces": {
+            "compute": 90,
+            "interface": 80,
+            "alignment": 70,
+            "energy": 30
+          }
+        }
+      },
+      "research_premise": "Samsung reports materially expanded HBM4 sales and continued growth in AI memory and server SSD demand.",
+      "thesis": "Current Compute rises to 90 for HBM execution within a diversified semiconductor platform. Future scores already anticipate that position. Other Samsung group businesses remain excluded.",
+      "reconsider_if": "Memory and foundry improvements fail to turn into durable competitive positions.",
+      "sources": [
+        {
+          "title": "Samsung Q3 2026 results",
+          "url": "https://news.samsung.com/global/samsung-electronics-announces-third-quarter-2026-results",
+          "date_label": "2026-10-29",
+          "accessed_on": "2026-11-09"
+        }
+      ],
+      "change_note": "Reviewed December 9 under the evidence rule; no change.",
+      "evidence": [
+        {
+          "force": "compute",
+          "year": 2026,
+          "score": 90,
+          "figure": "Q3 2026 chip division revenue of KRW 147.1 trillion, with HBM4 sales significantly scaled up",
+          "figure_type": "revenue, not share",
+          "meets_rule": "closest available",
+          "limits": "Revenue stands in for share of memory; we found no published share figure from Samsung.",
+          "source_title": "Samsung Electronics Announces Third Quarter 2026 Results (Samsung Semiconductor newsroom)",
+          "url": "https://news.samsungsemiconductor.com/global/samsung-electronics-announces-third-quarter-2026-results/",
+          "date_label": "2026-10-29",
+          "source_type": "primary",
+          "accessed_on": "2026-12-09",
+          "url_2": "https://news.samsung.com/global/samsung-electronics-announces-third-quarter-2026-results"
+        },
+        {
+          "force": "interface",
+          "year": 2026,
+          "score": 80,
+          "figure": "Galaxy AI is available on more than 400 million devices worldwide",
+          "figure_type": "devices with the feature available, not active users",
+          "meets_rule": "closest available",
+          "limits": "Samsung's own pages support devices on which Galaxy AI is available, not people using it.",
+          "source_title": "Samsung US Newsroom: AI is Already Revolutionizing the Mobile Phone Experience",
+          "url": "https://news.samsung.com/us/ai-is-already-revolutionizing-mobile-phone-experience-most-users-dont-even-realize",
+          "date_label": "2026-01-12",
+          "source_type": "primary",
+          "accessed_on": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "tsmc",
+      "company": "TSMC",
+      "assessments": {
+        "2026": {
+          "kind": "current_assessment",
+          "target_date": "2026-12-09",
+          "forces": {
+            "compute": 100,
+            "interface": 15,
+            "alignment": 10,
+            "energy": 20
+          }
+        },
+        "2027": {
+          "kind": "forecast",
+          "target_date": "2027-09-18",
+          "forces": {
+            "compute": 100,
+            "interface": 15,
+            "alignment": 10,
+            "energy": 25
+          }
+        },
+        "2030": {
+          "kind": "forecast",
+          "target_date": "2030-09-18",
+          "forces": {
+            "compute": 100,
+            "interface": 15,
+            "alignment": 10,
+            "energy": 25
+          }
+        }
+      },
+      "research_premise": "TSMC reports $46.72 billion of Q3 revenue; 2-nanometer accounts for 8% of wafer revenue and 7-nanometer-and-better technologies for 79%.",
+      "thesis": "All inputs hold. Leading-edge manufacturing remains a defining Compute bottleneck already scored at 100. Better revenue does not create new Interface or Alignment power.",
+      "reconsider_if": "Leading-edge production diversifies enough to weaken TSMC’s bottleneck.",
+      "sources": [
+        {
+          "title": "TSMC Q3 2026 results",
+          "url": "https://pr.tsmc.com/english/news/3346",
+          "date_label": "2026-10-15",
+          "accessed_on": "2026-11-09"
+        }
+      ],
+      "change_note": "Reviewed December 9 under the evidence rule; no change.",
+      "evidence": [
+        {
+          "force": "compute",
+          "year": 2026,
+          "score": 100,
+          "figure": "40% of the foundry and advanced packaging market (“Foundry 2.0”) in 2025",
+          "figure_type": "market share",
+          "meets_rule": "yes",
+          "source_title": "TSMC 2025 Annual Report, Chapter 2",
+          "url": "https://investor.tsmc.com/static/annualReports/2025/english/pdf/2025_tsmc_ar_e_ch2.pdf",
+          "date_label": "2026-03-01",
+          "source_type": "primary",
+          "accessed_on": "2026-12-09"
+        }
+      ]
+    },
+    {
+      "id": "asml",
+      "company": "ASML",
+      "assessments": {
+        "2026": {
+          "kind": "current_assessment",
+          "target_date": "2026-12-09",
+          "forces": {
+            "compute": 100,
+            "interface": 20,
+            "alignment": 10,
+            "energy": 0
+          }
+        },
+        "2027": {
+          "kind": "forecast",
+          "target_date": "2027-09-18",
+          "forces": {
+            "compute": 100,
+            "interface": 20,
+            "alignment": 10,
+            "energy": 0
+          }
+        },
+        "2030": {
+          "kind": "forecast",
+          "target_date": "2030-09-18",
+          "forces": {
+            "compute": 100,
+            "interface": 20,
+            "alignment": 10,
+            "energy": 0
+          }
+        }
+      },
+      "research_premise": "ASML reports record Q3 sales and expects planned 2027–2028 supply to fall short of customer demand.",
+      "thesis": "All inputs hold. The evidence reinforces the existing 100 Compute anchor; customer demand and future orders do not grant broad AI permission authority.",
+      "reconsider_if": "Customers achieve comparable leading-edge production with materially less dependence on ASML.",
+      "sources": [
+        {
+          "title": "ASML Q3 2026 results",
+          "url": "https://www.investor.asml.com/news-releases/news-release-details/asml-reports-eu11.7-billion-total-net-sales-and-eu5.0-billion-net-income-q3-2026",
+          "date_label": "2026-10-14",
+          "accessed_on": "2026-11-09"
+        }
+      ],
+      "change_note": "Reviewed December 9 under the evidence rule; no change.",
+      "evidence": [
+        {
+          "force": "compute",
+          "year": 2026,
+          "score": 100,
+          "figure": "The world’s only manufacturer of EUV lithography systems",
+          "figure_type": "sole supplier",
+          "meets_rule": "yes",
+          "source_title": "ASML 2025 Annual Report, strategic report section (p.16)",
+          "url": "https://ourbrand.asml.com/m/8ab959d4926657b/original/asml-2025-annual-report-strategic-report-section.pdf",
+          "date_label": "2026-02 (FY2025 annual report; exact publication day not verified)",
+          "source_type": "primary",
+          "accessed_on": "2026-12-09"
+        }
+      ]
+    },
+    {
+      "id": "broadcom",
+      "company": "Broadcom",
+      "assessments": {
+        "2026": {
+          "kind": "current_assessment",
+          "target_date": "2026-12-09",
+          "forces": {
+            "compute": 90,
+            "interface": 35,
+            "alignment": 35,
+            "energy": 5
+          }
+        },
+        "2027": {
+          "kind": "forecast",
+          "target_date": "2027-09-18",
+          "forces": {
+            "compute": 95,
+            "interface": 40,
+            "alignment": 35,
+            "energy": 5
+          }
+        },
+        "2030": {
+          "kind": "forecast",
+          "target_date": "2030-09-18",
+          "forces": {
+            "compute": 95,
+            "interface": 45,
+            "alignment": 45,
+            "energy": 5
+          }
+        }
+      },
+      "research_premise": "A $63 billion financing structure supports Broadcom accelerators and networking to be leased to Anthropic, with deliveries expected from 2027 and residual-value support from Broadcom.",
+      "thesis": "All force scores hold. The arrangement strengthens the existing 95 forecast Compute call, while creating financing exposure. A funding structure is not shipped hardware or customer ownership.",
+      "reconsider_if": "Hyperscalers internalize chip design and networking value faster than Broadcom expands.",
+      "sources": [
+        {
+          "title": "Broadcom compute financing: primary partner disclosure",
+          "url": "https://newsroom.bankofamerica.com/content/newsroom/press-releases/2026/10/bank-of-america--blackstone--citi-and-morgan-stanley-announce-la",
+          "date_label": "2026-10-26",
+          "accessed_on": "2026-11-09"
+        }
+      ],
+      "change_note": "Reviewed December 9 under the evidence rule; no change.",
+      "evidence": [
+        {
+          "force": "compute",
+          "year": 2026,
+          "score": 90,
+          "figure": "Q4 FY2026 (ended November 1, 2026) AI semiconductor revenue of $22.3 billion, up 245% from a year earlier; Q1 FY2027 guided to $26.0 billion",
+          "figure_type": "revenue, not share",
+          "meets_rule": "closest available",
+          "limits": "Revenue stands in for share of custom AI chips; we found no published share figure from Broadcom.",
+          "source_title": "Broadcom Q4 FY2026 results (Form 8-K, Exhibit 99.1)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000089/avgo-11012026x8kxex99.htm",
+          "date_label": "2026-12-09",
+          "source_type": "primary",
+          "accessed_on": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "amd",
+      "company": "AMD",
+      "assessments": {
+        "2026": {
+          "kind": "current_assessment",
+          "target_date": "2026-12-09",
+          "forces": {
+            "compute": 90,
+            "interface": 55,
+            "alignment": 30,
+            "energy": 10
+          }
+        },
+        "2027": {
+          "kind": "forecast",
+          "target_date": "2027-09-18",
+          "forces": {
+            "compute": 90,
+            "interface": 60,
+            "alignment": 35,
+            "energy": 10
+          }
+        },
+        "2030": {
+          "kind": "forecast",
+          "target_date": "2030-09-18",
+          "forces": {
+            "compute": 90,
+            "interface": 70,
+            "alignment": 40,
+            "energy": 15
+          }
+        }
+      },
+      "research_premise": "AMD reports Q3 datacenter revenue of $8.5 billion, up 97%, with Instinct MI450 launch sales and EPYC demand; further Helios and Venice scaling is forward guidance.",
+      "thesis": "Current Compute rises to 90 as a second accelerator ecosystem gains operating scale. Forecasts hold: more sales alone do not establish ownership of customers or their action permissions.",
+      "reconsider_if": "Accelerator adoption remains episodic and developers remain locked into competing stacks.",
+      "sources": [
+        {
+          "title": "AMD Q3 2026 results",
+          "url": "https://newsroom.amd.com/news/amd-reports-third-quarter-2026-earnings/",
+          "date_label": "2026-11-03",
+          "accessed_on": "2026-11-09"
+        }
+      ],
+      "change_note": "Reviewed December 9 under the evidence rule; no change.",
+      "evidence": [
+        {
+          "force": "compute",
+          "year": 2026,
+          "score": 90,
+          "figure": "Q3 2026 Data Center segment revenue a record $8.5 billion, up 97% year on year (of $13.4 billion total); Helios rack systems with MI450 running workloads at Anthropic, Meta, Microsoft, OpenAI and OCI",
+          "figure_type": "revenue, not share",
+          "meets_rule": "closest available",
+          "limits": "Revenue stands in for share; we found no published share figure from AMD.",
+          "source_title": "AMD Reports Third Quarter 2026 Financial Results (Form 8-K Ex. 99.1)",
+          "url": "https://www.sec.gov/Archives/edgar/data/0000002488/000000248826000188/q32026991.htm",
+          "date_label": "2026-11-03",
+          "source_type": "primary",
+          "accessed_on": "2026-12-09"
+        }
+      ]
+    },
+    {
+      "id": "sk-hynix",
+      "company": "SK hynix",
+      "assessments": {
+        "2026": {
+          "kind": "current_assessment",
+          "target_date": "2026-12-09",
+          "forces": {
+            "compute": 95,
+            "interface": 15,
+            "alignment": 5,
+            "energy": 5
+          }
+        },
+        "2027": {
+          "kind": "forecast",
+          "target_date": "2027-09-18",
+          "forces": {
+            "compute": 95,
+            "interface": 20,
+            "alignment": 5,
+            "energy": 5
+          }
+        },
+        "2030": {
+          "kind": "forecast",
+          "target_date": "2030-09-18",
+          "forces": {
+            "compute": 95,
+            "interface": 20,
+            "alignment": 10,
+            "energy": 5
+          }
+        }
+      },
+      "research_premise": "SK hynix reports HBM4 shipments ramping and long-term agreements covering more than half of 2027–2028 production capacity. Its expectation of shortage through 2030 is a forecast.",
+      "thesis": "All inputs hold. The 95 Compute score already recognizes a difficult-to-substitute memory position. Contracted production and forecast scarcity do not justify maximum control over a market with credible suppliers.",
+      "reconsider_if": "Competing supply or architectural changes reduce memory scarcity and differentiation.",
+      "sources": [
+        {
+          "title": "SK hynix Q3 2026 results",
+          "url": "https://news.skhynix.com/en/q3-2026-business-results/",
+          "date_label": "2026-10-28",
+          "accessed_on": "2026-11-09"
+        }
+      ],
+      "change_note": "Reviewed December 9 under the evidence rule; no change.",
+      "evidence": [
+        {
+          "force": "compute",
+          "year": 2026,
+          "score": 95,
+          "figure": "Long-term agreements with 14 major customers cover more than half of 2027-2028 production capacity",
+          "figure_type": "capacity under long-term agreements, not share",
+          "meets_rule": "closest available",
+          "limits": "Shows committed demand for its memory, not its share of high-bandwidth memory.",
+          "source_title": "SK hynix Q3 2026 business results",
+          "url": "https://news.skhynix.com/q3-2026-business-results/",
+          "date_label": "2026-10-28",
+          "source_type": "primary",
+          "accessed_on": "2026-12-09"
+        }
+      ]
+    },
+    {
+      "id": "micron",
+      "company": "Micron",
+      "assessments": {
+        "2026": {
+          "kind": "current_assessment",
+          "target_date": "2026-12-09",
+          "forces": {
+            "compute": 85,
+            "interface": 10,
+            "alignment": 5,
+            "energy": 5
+          }
+        },
+        "2027": {
+          "kind": "forecast",
+          "target_date": "2027-09-18",
+          "forces": {
+            "compute": 90,
+            "interface": 15,
+            "alignment": 5,
+            "energy": 5
+          }
+        },
+        "2030": {
+          "kind": "forecast",
+          "target_date": "2030-09-18",
+          "forces": {
+            "compute": 90,
+            "interface": 20,
+            "alignment": 10,
+            "energy": 5
+          }
+        }
+      },
+      "research_premise": "Micron reports HBM4 volume production and HBM4 16-high samples; HBM4E volume ramp remains expected in calendar 2027.",
+      "thesis": "All inputs hold. HBM4 execution supports the existing 85 Compute score; HBM4E remains prospective and lower chip power consumption is not control of electricity.",
+      "reconsider_if": "HBM execution or customer qualification fails to sustain the expected gains.",
+      "sources": [
+        {
+          "title": "Micron FY2026 Form 10-K",
+          "url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000023/mu-20260903.htm",
+          "date_label": "FY2026 Form 10-K; year ended 2026-09-03",
+          "accessed_on": "2026-11-09"
+        }
+      ],
+      "change_note": "Reviewed December 9 under the evidence rule; no change.",
+      "evidence": [
+        {
+          "force": "compute",
+          "year": 2026,
+          "score": 85,
+          "figure": "Fiscal 2026 revenue of $133.2 billion, up 256%; data center units 63% of Q4 revenue",
+          "figure_type": "revenue, not share",
+          "meets_rule": "closest available",
+          "limits": "Revenue stands in for share; we found no published share figure from Micron.",
+          "source_title": "Micron Q4 FY26 Prepared Remarks",
+          "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2026/q4/Q4-FY26-Prepared-Remarks.pdf",
+          "date_label": "2026-09-30",
+          "source_type": "primary",
+          "accessed_on": "2026-12-09"
+        }
+      ]
+    },
+    {
+      "id": "arm",
+      "company": "Arm",
+      "assessments": {
+        "2026": {
+          "kind": "current_assessment",
+          "target_date": "2026-12-09",
+          "forces": {
+            "compute": 85,
+            "interface": 60,
+            "alignment": 25,
+            "energy": 5
+          }
+        },
+        "2027": {
+          "kind": "forecast",
+          "target_date": "2027-09-18",
+          "forces": {
+            "compute": 90,
+            "interface": 65,
+            "alignment": 30,
+            "energy": 5
+          }
+        },
+        "2030": {
+          "kind": "forecast",
+          "target_date": "2030-09-18",
+          "forces": {
+            "compute": 90,
+            "interface": 70,
+            "alignment": 35,
+            "energy": 10
+          }
+        }
+      },
+      "research_premise": "Arm reports doubled datacenter royalties and growing Neoverse adoption. Its own AGI CPU commercial deliveries are still scheduled for fiscal Q4 2027.",
+      "thesis": "Current Compute rises to 85 for deployed architecture reach. Forecast Compute rises to 90 in 2027 and 2030 for the move toward a more complete compute platform; direct silicon shipments remain prospective.",
+      "reconsider_if": "Customers capture AI growth through architectures or software layers that reduce Arm’s influence.",
+      "sources": [
+        {
+          "title": "Arm FY2027 Q2 results",
+          "url": "https://newsroom.arm.com/news/arm-q2-fye27-results",
+          "date_label": "2026-11-04",
+          "accessed_on": "2026-11-09"
+        }
+      ],
+      "change_note": "Reviewed December 9 under the evidence rule; no change.",
+      "evidence": [
+        {
+          "force": "compute",
+          "year": 2026,
+          "score": 85,
+          "figure": "Arm-based share at top hyperscalers rose from 15% in 2024 to more than 50% in 2025",
+          "figure_type": "share",
+          "meets_rule": "yes",
+          "source_title": "Arm delivers a record second quarter, reaching $1.44 billion in total revenue (Arm newsroom)",
+          "url": "https://newsroom.arm.com/?p=23474",
+          "date_label": "2026-11-04",
+          "source_type": "primary",
+          "accessed_on": "2026-12-09"
+        }
+      ]
+    },
+    {
+      "id": "tesla",
+      "company": "Tesla",
+      "assessments": {
+        "2026": {
+          "kind": "current_assessment",
+          "target_date": "2026-12-09",
+          "forces": {
+            "compute": 65,
+            "interface": 80,
+            "alignment": 50,
+            "energy": 60
+          }
+        },
+        "2027": {
+          "kind": "forecast",
+          "target_date": "2027-09-18",
+          "forces": {
+            "compute": 70,
+            "interface": 80,
+            "alignment": 55,
+            "energy": 60
+          }
+        },
+        "2030": {
+          "kind": "forecast",
+          "target_date": "2030-09-18",
+          "forces": {
+            "compute": 80,
+            "interface": 90,
+            "alignment": 65,
+            "energy": 70
+          }
+        }
+      },
+      "research_premise": "Tesla reports Cybercab rides in Austin and the start of Megafactory Texas production. Planned 50-GWh factory capacity is distinct from achieved output; FSD Supervised still requires driver supervision.",
+      "thesis": "Current Interface rises to 80 and Energy to 60 for deployed physical action and storage manufacturing. Forecasts hold. We do not generalize Austin service to unrestricted autonomy or treat planned factory capacity as delivered output.",
+      "reconsider_if": "Autonomy and robotics fail to scale operationally, or deployments require substantially more human supervision.",
+      "sources": [
+        {
+          "title": "Tesla Q3 2026 update",
+          "url": "https://assets-ir.tesla.com/tesla-contents/IR/TSLA-Q3-2026-Update.pdf",
+          "date_label": "2026-10-21",
+          "accessed_on": "2026-11-09"
+        }
+      ],
+      "change_note": "Reviewed December 9 under the evidence rule; no change.",
+      "evidence": [
+        {
+          "force": "interface",
+          "year": 2026,
+          "score": 80,
+          "figure": "Full Self-Driving (Supervised) reached 1.74 million paid customers globally",
+          "figure_type": "paying users",
+          "meets_rule": "yes",
+          "limits": "From a board letter to shareholders in proxy materials; \"paid\" is not defined (subscription or purchase).",
+          "source_title": "Tesla, Schedule 14A additional materials: board letter to shareholders dated October 29, 2026",
+          "url": "https://www.sec.gov/Archives/edgar/data/1318605/000110465926120263/tm267596d8_defa14a.htm",
+          "date_label": "2026-10-29",
+          "source_type": "primary",
+          "accessed_on": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "palantir",
+      "company": "Palantir",
+      "assessments": {
+        "2026": {
+          "kind": "current_assessment",
+          "target_date": "2026-12-09",
+          "forces": {
+            "compute": 20,
+            "interface": 75,
+            "alignment": 70,
+            "energy": 0
+          }
+        },
+        "2027": {
+          "kind": "forecast",
+          "target_date": "2027-09-18",
+          "forces": {
+            "compute": 25,
+            "interface": 75,
+            "alignment": 95,
+            "energy": 0
+          }
+        },
+        "2030": {
+          "kind": "forecast",
+          "target_date": "2030-09-18",
+          "forces": {
+            "compute": 25,
+            "interface": 85,
+            "alignment": 95,
+            "energy": 5
+          }
+        }
+      },
+      "research_premise": "Palantir reports Q3 revenue growth of 96%, US commercial growth of 148%, and net dollar retention of 165%, describing AIP deployment through its Ontology.",
+      "thesis": "Current Alignment falls from 90 to 70. Palantir documents permission checks, approvals and audit logs for its agent, but not revoking an agent or general availability. Interface holds at 75. Forecasts are unchanged.",
+      "reconsider_if": "Restore current Alignment above 70 when Palantir documents revoking agents in a generally available product. Cut forecasts if customers standardize agent permissions on competing platforms.",
+      "sources": [
+        {
+          "title": "Palantir Q3 2026 results",
+          "url": "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000045/a2026q3ex991pressrelease.htm",
+          "date_label": "2026-11-02",
+          "accessed_on": "2026-11-09"
+        }
+      ],
+      "change_note": "2026 Alignment 90 → 70. Forecasts unchanged.",
+      "evidence": [
+        {
+          "force": "interface",
+          "year": 2026,
+          "score": 75,
+          "figure": "1,090 customers at September 30, 2026, up from 911 a year earlier",
+          "figure_type": "customers, not users or seats",
+          "meets_rule": "closest available",
+          "limits": "We found no published user or seat count for Foundry or AIP. A customer is an organization with revenue in the past twelve months.",
+          "source_title": "Palantir Form 10-Q for the quarter ended September 30, 2026",
+          "url": "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000048/pltr-20260930.htm",
+          "date_label": "2026-11",
+          "source_type": "primary",
+          "accessed_on": "2026-12-15"
+        },
+        {
+          "force": "alignment",
+          "year": 2026,
+          "score": 70,
+          "previous_score": 90,
+          "test": "block, revoke and audit AI actions in production",
+          "result": "not documented; capped at 70",
+          "note": "Palantir documents that its AI agent can do only what the user's permissions allow, asks for approval before changes, and is covered by Foundry audit logs. We found no documentation of revoking or disabling an agent, and no statement that its agent products are generally available; its documentation says AIP features may differ between customers.",
+          "block_url": "https://palantir.com/docs/foundry/ai-fde/security-and-governance/",
+          "audit_url": "https://palantir.com/docs/foundry/ai-fde/security-and-governance/",
+          "accessed_on": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "servicenow",
+      "company": "ServiceNow",
+      "assessments": {
+        "2026": {
+          "kind": "current_assessment",
+          "target_date": "2026-12-09",
+          "forces": {
+            "compute": 15,
+            "interface": 80,
+            "alignment": 70,
+            "energy": 0
+          }
+        },
+        "2027": {
+          "kind": "forecast",
+          "target_date": "2027-09-18",
+          "forces": {
+            "compute": 20,
+            "interface": 80,
+            "alignment": 90,
+            "energy": 0
+          }
+        },
+        "2030": {
+          "kind": "forecast",
+          "target_date": "2030-09-18",
+          "forces": {
+            "compute": 20,
+            "interface": 85,
+            "alignment": 95,
+            "energy": 0
+          }
+        }
+      },
+      "research_premise": "ServiceNow reports $3.988 billion of subscription revenue and raises its 2026 AI annual contract value target to $1.7 billion. Its Control Tower strategy remains central.",
+      "thesis": "Current Alignment falls from 85 to 70. ServiceNow documents revoking an agent with a kill switch, but not blocking or logging individual agent actions, and the rule needs all three. Interface holds at 80. Forecasts are unchanged.",
+      "reconsider_if": "Restore current Alignment above 70 when ServiceNow documents blocking and logging individual agent actions in production. Cut forecasts if the control layer remains a reporting dashboard.",
+      "sources": [
+        {
+          "title": "ServiceNow Q3 2026 results",
+          "url": "https://newsroom.servicenow.com/press-releases/details/2026/ServiceNow-Reports-Third-Quarter-2026-Financial-Results/default.aspx",
+          "date_label": "2026-10-28",
+          "accessed_on": "2026-11-09"
+        }
+      ],
+      "change_note": "2026 Alignment 85 → 70. Forecasts unchanged.",
+      "evidence": [
+        {
+          "force": "interface",
+          "year": 2026,
+          "score": 80,
+          "figure": "680 customers with more than $5 million in ACV at end of Q3 2026",
+          "figure_type": "large customers, not users or seats",
+          "meets_rule": "closest available",
+          "limits": "We found no published user or seat count; this counts only its largest customers.",
+          "source_title": "ServiceNow Reports Third Quarter 2026 Financial Results (ServiceNow investor relations)",
+          "url": "https://investor.servicenow.com/news/news-details/2026/ServiceNow-Reports-Third-Quarter-2026-Financial-Results/default.aspx",
+          "date_label": "2026-10-28",
+          "source_type": "primary",
+          "accessed_on": "2026-12-15"
+        },
+        {
+          "force": "alignment",
+          "year": 2026,
+          "score": 70,
+          "previous_score": 85,
+          "test": "block, revoke and audit AI actions in production",
+          "result": "not documented; capped at 70",
+          "note": "ServiceNow's product documentation shows a kill switch that contains an agent and revokes its credentials, and a policy that blocks people from using an agent. We found no product documentation of blocking an individual agent action, or of a log of each action an agent takes; those appear only in posts by ServiceNow staff on its community site.",
+          "block_url": "https://www.servicenow.com/docs/r/intelligent-experiences/gov-pol-create-explicit-block-policy.html",
+          "revoke_url": "https://www.servicenow.com/docs/r/intelligent-experiences/gov-sec-exploring-ai-agent-containment.html",
+          "accessed_on": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "sap",
+      "company": "SAP",
+      "assessments": {
+        "2026": {
+          "kind": "current_assessment",
+          "target_date": "2026-12-09",
+          "forces": {
+            "compute": 20,
+            "interface": 80,
+            "alignment": 70,
+            "energy": 5
+          }
+        },
+        "2027": {
+          "kind": "forecast",
+          "target_date": "2027-09-18",
+          "forces": {
+            "compute": 20,
+            "interface": 80,
+            "alignment": 90,
+            "energy": 5
+          }
+        },
+        "2030": {
+          "kind": "forecast",
+          "target_date": "2030-09-18",
+          "forces": {
+            "compute": 25,
+            "interface": 80,
+            "alignment": 95,
+            "energy": 5
+          }
+        }
+      },
+      "research_premise": "SAP reports cloud ERP Suite revenue growth of 29% and continued customer adoption of its Business AI and Joule Work strategy.",
+      "thesis": "Current Alignment falls from 85 to 70. SAP holds authority over business records and transactions, but the rule needs product documentation that it can block, revoke and audit AI actions in production, and SAP has not published it for Joule agents: we found no way to revoke an agent, and its blocking and audit material is not product documentation. Forecasts are unchanged.",
+      "reconsider_if": "Restore current Alignment above 70 when SAP documents block, revoke and audit of Joule agent actions in a generally available product. Cut forecasts if customers move authoritative business actions and permissions outside SAP.",
+      "sources": [
+        {
+          "title": "SAP Q3 2026 results",
+          "url": "https://news.sap.com/2026/10/sap-announces-q3-2026-results/",
+          "date_label": "2026-10-21",
+          "accessed_on": "2026-11-09"
+        }
+      ],
+      "change_note": "2026 Alignment 85 → 70. Forecasts unchanged.",
+      "evidence": [
+        {
+          "force": "interface",
+          "year": 2026,
+          "score": 80,
+          "figure": "More than 300 million subscribers in its cloud user base",
+          "figure_type": "users",
+          "meets_rule": "yes",
+          "limits": "An undated company page whose other figures are for 2025. It counts cloud subscribers, not users of SAP's AI products.",
+          "source_title": "SAP: Global Company Information",
+          "url": "https://www.sap.com/about/company.html",
+          "date_label": "undated",
+          "source_type": "primary",
+          "accessed_on": "2026-12-15"
+        },
+        {
+          "force": "alignment",
+          "year": 2026,
+          "score": 70,
+          "previous_score": 85,
+          "test": "block, revoke and audit AI actions in production",
+          "result": "not documented; capped at 70",
+          "note": "We found no SAP documentation of revoking or disabling an agent, and its material on blocking and auditing agent actions is a news release and an architecture page marked as not a commitment.",
+          "block_url": "https://news.sap.com/2026/10/sap-teched-developers-you-can-build-autonomous-enterprise/",
+          "revoke_url": "https://architecture.learning.sap.com/docs/ai-native-north-star-architecture/frequently-asked-questions",
+          "audit_url": "https://news.sap.com/2026/10/sap-teched-developers-you-can-build-autonomous-enterprise/",
+          "accessed_on": "2026-12-09"
+        }
+      ]
+    },
+    {
+      "id": "salesforce",
+      "company": "Salesforce",
+      "assessments": {
+        "2026": {
+          "kind": "current_assessment",
+          "target_date": "2026-12-09",
+          "forces": {
+            "compute": 20,
+            "interface": 80,
+            "alignment": 80,
+            "energy": 0
+          }
+        },
+        "2027": {
+          "kind": "forecast",
+          "target_date": "2027-09-18",
+          "forces": {
+            "compute": 20,
+            "interface": 80,
+            "alignment": 85,
+            "energy": 0
+          }
+        },
+        "2030": {
+          "kind": "forecast",
+          "target_date": "2030-09-18",
+          "forces": {
+            "compute": 20,
+            "interface": 80,
+            "alignment": 90,
+            "energy": 0
+          }
+        }
+      },
+      "research_premise": "Salesforce describes AIforce across Claude, Slack and its own applications, governed by existing permissions. Claudeforce is beta; Agentforce Coworker was generally available at announcement.",
+      "thesis": "All inputs hold. External interfaces can preserve Salesforce permission authority while sharing the user relationship. Preview functionality receives no blanket current-control uplift.",
+      "reconsider_if": "External agents reduce Salesforce to replaceable data storage and capture the workflow logic.",
+      "sources": [
+        {
+          "title": "Salesforce Dreamforce 2026 release and availability summary",
+          "url": "https://www.salesforce.com/blog/dreamforce-2026-announcements/",
+          "date_label": "2026-09-28",
+          "accessed_on": "2026-11-09"
+        }
+      ],
+      "change_note": "Reviewed December 9 under the evidence rule; no change.",
+      "evidence": [
+        {
+          "force": "interface",
+          "year": 2026,
+          "score": 80,
+          "figure": "Slackbot reached over 2 million monthly active users, up 75% from the prior quarter",
+          "figure_type": "users of one product",
+          "meets_rule": "yes",
+          "limits": "Monthly users of Slackbot only. The release gives no Agentforce or platform-wide user or seat count.",
+          "source_title": "Salesforce Delivers Record Third Quarter Fiscal 2027 Results",
+          "url": "https://www.salesforce.com/news/press-releases/2026/12/02/fy27-q3-earnings/",
+          "date_label": "2026-12-02",
+          "source_type": "primary",
+          "accessed_on": "2026-12-15"
+        },
+        {
+          "force": "alignment",
+          "year": 2026,
+          "score": 80,
+          "test": "block, revoke and audit AI actions in production",
+          "result": "documented",
+          "product": "Agentforce (agent user permissions, agent activation, session tracing)",
+          "block_url": "https://help.salesforce.com/s/articleView?id=005315874&language=en_US&type=1",
+          "revoke_url": "https://help.salesforce.com/s/articleView?id=ai.copilot_setup_activate_deactivate.htm&language=en_US&type=5",
+          "audit_url": "https://help.salesforce.com/s/articleView?id=ai.generative_ai_session_trace.htm&type=5",
+          "note": "The agent user's permissions set which actions an agent can take; deactivating an agent prevents new sessions (conversations in progress continue until they end); session tracing logs the agent's actions. The help pages carry no beta label; no page opened states general availability in so many words.",
+          "accessed_on": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "ibm",
+      "company": "IBM",
+      "assessments": {
+        "2026": {
+          "kind": "current_assessment",
+          "target_date": "2026-12-09",
+          "forces": {
+            "compute": 55,
+            "interface": 60,
+            "alignment": 70,
+            "energy": 25
+          }
+        },
+        "2027": {
+          "kind": "forecast",
+          "target_date": "2027-09-18",
+          "forces": {
+            "compute": 55,
+            "interface": 60,
+            "alignment": 80,
+            "energy": 25
+          }
+        },
+        "2030": {
+          "kind": "forecast",
+          "target_date": "2030-09-18",
+          "forces": {
+            "compute": 50,
+            "interface": 55,
+            "alignment": 75,
+            "energy": 25
+          }
+        }
+      },
+      "research_premise": "IBM reports accelerated growth led by Software and Infrastructure and describes customer adoption of AI in operating workflows.",
+      "thesis": "Current Alignment falls from 80 to 70. IBM describes policy enforcement and credential revocation for agents in watsonx Orchestrate, but the containment features are a technology preview and the attribution of actions to agents and tools is a private preview. The hybrid enterprise position remains meaningful. Forecasts are unchanged.",
+      "reconsider_if": "Restore current Alignment above 70 when IBM documents block, revoke and audit of agent actions in a generally available product. Its hybrid governance becoming the default across mixed AI environments would support higher forecasts.",
+      "sources": [
+        {
+          "title": "IBM Q3 2026 results",
+          "url": "https://newsroom.ibm.com/2026-10-21-IBM-RELEASES-THIRD-QUARTER-RESULTS",
+          "date_label": "2026-10-21",
+          "accessed_on": "2026-11-09"
+        }
+      ],
+      "change_note": "2026 Alignment 80 → 70. Forecasts unchanged.",
+      "evidence": [
+        {
+          "force": "alignment",
+          "year": 2026,
+          "score": 70,
+          "previous_score": 80,
+          "test": "block, revoke and audit AI actions in production",
+          "result": "not documented; capped at 70",
+          "note": "IBM describes runtime policies and credential revocation for agents, but the containment features are in technology preview, and agent and tool attribution is documented in private preview.",
+          "block_url": "https://www.ibm.com/new/announcements/introducing-the-agentic-control-plane",
+          "revoke_url": "https://www.cdomagazine.tech/aiml/ibm-adds-identity-and-access-controls-to-govern-enterprise-ai-agents",
+          "accessed_on": "2026-12-15",
+          "audit_url": "https://www.ibm.com/new/announcements/new-in-ibm-watsonx-orchestrate-expanded-third-party-agent-management-and-agent-identities"
+        }
+      ]
+    },
+    {
+      "id": "coreweave",
+      "company": "CoreWeave",
+      "assessments": {
+        "2026": {
+          "kind": "current_assessment",
+          "target_date": "2026-12-09",
+          "forces": {
+            "compute": 80,
+            "interface": 35,
+            "alignment": 30,
+            "energy": 55
+          }
+        },
+        "2027": {
+          "kind": "forecast",
+          "target_date": "2027-09-18",
+          "forces": {
+            "compute": 85,
+            "interface": 45,
+            "alignment": 35,
+            "energy": 70
+          }
+        },
+        "2030": {
+          "kind": "forecast",
+          "target_date": "2030-09-18",
+          "forces": {
+            "compute": 80,
+            "interface": 40,
+            "alignment": 45,
+            "energy": 70
+          }
+        }
+      },
+      "research_premise": "CoreWeave schedules Q3 results for November 10, after this edition cutoff, and describes its specialized cloud as serving nine of ten leading foundation model providers.",
+      "thesis": "All inputs hold. No November 10 earnings are anticipated or inserted. Specialized infrastructure remains valuable, with supplier, funding and customer concentration limiting independent control.",
+      "reconsider_if": "Independent GPU cloud platforms retain pricing and customer control as infrastructure matures.",
+      "sources": [
+        {
+          "title": "CoreWeave reporting calendar and platform disclosure",
+          "url": "https://investors.coreweave.com/news/news-details/2026/CoreWeave-Announces-Date-of-Third-Quarter-2026-Financial-Results-and-Conference-Call/default.aspx",
+          "date_label": "2026-10-27",
+          "accessed_on": "2026-11-09"
+        }
+      ],
+      "change_note": "Reviewed December 9 under the evidence rule; no change.",
+      "evidence": [
+        {
+          "force": "compute",
+          "year": 2026,
+          "score": 80,
+          "figure": "Over 1.7 GW of active power and over 4.6 GW of contracted power at the end of Q3 2026",
+          "figure_type": "active and contracted power (GW)",
+          "meets_rule": "yes",
+          "limits": "4.6 GW is contracted, not deployed.",
+          "source_title": "CoreWeave Reports Strong Third Quarter 2026 Results (Form 8-K exhibit)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000461/coreweave3q26earningspress.htm",
+          "date_label": "2026-11-10",
+          "source_type": "primary",
+          "accessed_on": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "deepseek",
+      "company": "DeepSeek",
+      "assessments": {
+        "2026": {
+          "kind": "current_assessment",
+          "target_date": "2026-12-09",
+          "forces": {
+            "compute": 65,
+            "interface": 65,
+            "alignment": 45,
+            "energy": 15
+          }
+        },
+        "2027": {
+          "kind": "forecast",
+          "target_date": "2027-09-18",
+          "forces": {
+            "compute": 75,
+            "interface": 70,
+            "alignment": 50,
+            "energy": 20
+          }
+        },
+        "2030": {
+          "kind": "forecast",
+          "target_date": "2030-09-18",
+          "forces": {
+            "compute": 85,
+            "interface": 80,
+            "alignment": 60,
+            "energy": 25
+          }
+        }
+      },
+      "research_premise": "DeepSeek opened its in-house Search and Fetch API and updated V4.1 Flash across its API, web and app products. Search scale and benchmark results are company-reported.",
+      "thesis": "Current Interface rises five points to 65 for direct retrieval and developer integration beyond model weights. Forecasts hold; an open API does not establish authority over downstream action permissions.",
+      "reconsider_if": "Adoption fails to create durable infrastructure access or direct user relationships.",
+      "sources": [
+        {
+          "title": "DeepSeek October release notes",
+          "url": "https://api-docs.deepseek.com/updates/",
+          "date_label": "2026-10-17 release entry",
+          "accessed_on": "2026-11-09"
+        }
+      ],
+      "change_note": "Reviewed December 9 under the evidence rule; no change.",
+      "evidence": []
+    },
+    {
+      "id": "databricks",
+      "company": "Databricks",
+      "assessments": {
+        "2026": {
+          "kind": "current_assessment",
+          "target_date": "2026-12-09",
+          "forces": {
+            "compute": 40,
+            "interface": 65,
+            "alignment": 85,
+            "energy": 5
+          }
+        },
+        "2027": {
+          "kind": "forecast",
+          "target_date": "2027-09-18",
+          "forces": {
+            "compute": 45,
+            "interface": 75,
+            "alignment": 85,
+            "energy": 5
+          }
+        },
+        "2030": {
+          "kind": "forecast",
+          "target_date": "2030-09-18",
+          "forces": {
+            "compute": 50,
+            "interface": 80,
+            "alignment": 90,
+            "energy": 10
+          }
+        }
+      },
+      "research_premise": "Databricks made AI Functions Unity Catalog permissions and default OAuth clients for external agents generally available, alongside gateway usage controls. Other catalog features remain beta.",
+      "thesis": "Current Alignment rises to 85 for documented permissions applied to AI execution. Other forces and forecasts hold; a usage dashboard alone would not warrant this upgrade.",
+      "reconsider_if": "Open standards or cloud-native catalogs displace its authority over AI execution.",
+      "sources": [
+        {
+          "title": "Databricks October product release notes",
+          "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/october",
+          "date_label": "October 2026 release notes; updated 2026-11-04",
+          "accessed_on": "2026-11-09"
+        }
+      ],
+      "change_note": "Reviewed December 9 under the evidence rule; no change.",
+      "evidence": [
+        {
+          "force": "alignment",
+          "year": 2026,
+          "score": 85,
+          "test": "block, revoke and audit AI actions in production",
+          "result": "documented",
+          "product": "Unity Gateway and Unity Catalog governance of agent tools (MCP services)",
+          "block_url": "https://docs.databricks.com/aws/en/ai-gateway/govern-mcp-service",
+          "revoke_url": "https://docs.databricks.com/ai-gateway/ai-governance/",
+          "audit_url": "https://docs.databricks.com/gcp/en/ai-gateway/usage-tracking",
+          "availability_url": "https://docs.databricks.com/ai-gateway/ai-governance/",
+          "note": "Tools not selected for a service cannot be called; access is granted and revoked in Unity Catalog; system tables record each tool an agent invokes. Per-request deny policies are still a beta.",
+          "accessed_on": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "snowflake",
+      "company": "Snowflake",
+      "assessments": {
+        "2026": {
+          "kind": "current_assessment",
+          "target_date": "2026-12-09",
+          "forces": {
+            "compute": 35,
+            "interface": 60,
+            "alignment": 75,
+            "energy": 5
+          }
+        },
+        "2027": {
+          "kind": "forecast",
+          "target_date": "2027-09-18",
+          "forces": {
+            "compute": 40,
+            "interface": 65,
+            "alignment": 80,
+            "energy": 5
+          }
+        },
+        "2030": {
+          "kind": "forecast",
+          "target_date": "2030-09-18",
+          "forces": {
+            "compute": 45,
+            "interface": 70,
+            "alignment": 85,
+            "energy": 10
+          }
+        }
+      },
+      "research_premise": "Snowflake announced Business Ontology and Cortex AI Gateway capabilities for context, model access, tools and agent actions. The related Horizon Context release is a public preview.",
+      "thesis": "All inputs hold. The roadmap supports our existing governance forecast; announcements and previews are not evidence of broad deployed enforcement.",
+      "reconsider_if": "Agent builders access governed data without adopting Snowflake’s execution or control layer.",
+      "sources": [
+        {
+          "title": "Snowflake Expedition 2026 agent governance announcement",
+          "url": "https://www.snowflake.com/en/news/press-releases/expedition-2026-business-ontology-ai-gateway/",
+          "date_label": "2026-11-03",
+          "accessed_on": "2026-11-09"
+        }
+      ],
+      "change_note": "Reviewed December 9 under the evidence rule; no change.",
+      "evidence": [
+        {
+          "force": "alignment",
+          "year": 2026,
+          "score": 75,
+          "test": "block, revoke and audit AI actions in production",
+          "result": "documented",
+          "product": "Cortex Agents with Snowflake access control and AI Observability",
+          "block_url": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-setup",
+          "revoke_url": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-resource-budgets",
+          "audit_url": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-monitor",
+          "availability_url": "https://docs.snowflake.com/en/release-notes/2025/other/2025-11-04-cortex-agents",
+          "note": "A role needs the USAGE privilege on an agent and on each tool; an agent runs only with the tools its role can reach. Snowflake's own example revokes a role's access to an agent, which needs a dedicated role for that agent and says nothing about runs already in progress. Monitoring records tool and SQL execution. Cortex Agents have been generally available since November 4, 2025.",
+          "accessed_on": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "cloudflare",
+      "company": "Cloudflare",
+      "assessments": {
+        "2026": {
+          "kind": "current_assessment",
+          "target_date": "2026-12-09",
+          "forces": {
+            "compute": 45,
+            "interface": 60,
+            "alignment": 75,
+            "energy": 10
+          }
+        },
+        "2027": {
+          "kind": "forecast",
+          "target_date": "2027-09-18",
+          "forces": {
+            "compute": 50,
+            "interface": 70,
+            "alignment": 85,
+            "energy": 10
+          }
+        },
+        "2030": {
+          "kind": "forecast",
+          "target_date": "2030-09-18",
+          "forces": {
+            "compute": 60,
+            "interface": 75,
+            "alignment": 90,
+            "energy": 15
+          }
+        }
+      },
+      "research_premise": "Cloudflare reports revenue growth of 39% and current remaining performance obligation growth of 37%, while emphasizing its developer and security platform.",
+      "thesis": "All inputs hold. Platform adoption reinforces the edge-control thesis; company-wide revenue does not isolate agent enforcement sufficiently to justify another step.",
+      "reconsider_if": "Cloud and identity incumbents capture agent enforcement before Cloudflare establishes durable control.",
+      "sources": [
+        {
+          "title": "Cloudflare Q3 2026 results",
+          "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733326000060/q326exhibit991.htm",
+          "date_label": "2026-11-05",
+          "accessed_on": "2026-11-09"
+        }
+      ],
+      "change_note": "Reviewed December 9 under the evidence rule; no change.",
+      "evidence": [
+        {
+          "force": "alignment",
+          "year": 2026,
+          "score": 75,
+          "test": "block, revoke and audit AI actions in production",
+          "result": "documented",
+          "product": "Cloudflare One Access: MCP server portals",
+          "block_url": "https://developers.cloudflare.com/cloudflare-one/access-controls/ai-controls/mcp-portals/",
+          "revoke_url": "https://developers.cloudflare.com/cloudflare-one/identity/users/session-management/",
+          "audit_url": "https://developers.cloudflare.com/cloudflare-one/access-controls/ai-controls/mcp-portals/",
+          "availability_url": "https://developers.cloudflare.com/changelog/post/2026-09-24-mcp-portals-ga/",
+          "note": "Admins switch off individual tools in a portal; Access revokes a user session or service token at once; Access logs each tool request made through the portal. MCP server portals have been generally available since September 24, 2026. A blocked user can still reach a server by its direct address unless that is closed separately.",
+          "accessed_on": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "cisco",
+      "company": "Cisco",
+      "assessments": {
+        "2026": {
+          "kind": "current_assessment",
+          "target_date": "2026-12-09",
+          "forces": {
+            "compute": 55,
+            "interface": 50,
+            "alignment": 70,
+            "energy": 10
+          }
+        },
+        "2027": {
+          "kind": "forecast",
+          "target_date": "2027-09-18",
+          "forces": {
+            "compute": 55,
+            "interface": 55,
+            "alignment": 75,
+            "energy": 10
+          }
+        },
+        "2030": {
+          "kind": "forecast",
+          "target_date": "2030-09-18",
+          "forces": {
+            "compute": 55,
+            "interface": 55,
+            "alignment": 80,
+            "energy": 10
+          }
+        }
+      },
+      "research_premise": "Cisco reports two AI Defense integrations already on the ServiceNow Store and participation in the Control Tower Alliance.",
+      "thesis": "All inputs hold. Integrations improve the route to enterprise enforcement, but partnership membership is not proof that Cisco controls the entire permission layer.",
+      "reconsider_if": "Network visibility does not translate into authority over application-level agent actions.",
+      "sources": [
+        {
+          "title": "Cisco AI Defense and ServiceNow integrations",
+          "url": "https://blogs.cisco.com/ai/cisco-ai-defense-joins-servicenows-control-tower-alliance",
+          "date_label": "2026-10-28",
+          "accessed_on": "2026-11-09"
+        }
+      ],
+      "change_note": "Reviewed December 9 under the evidence rule; no change.",
+      "evidence": []
+    },
+    {
+      "id": "palo-alto-networks",
+      "company": "Palo Alto Networks",
+      "assessments": {
+        "2026": {
+          "kind": "current_assessment",
+          "target_date": "2026-12-09",
+          "forces": {
+            "compute": 10,
+            "interface": 50,
+            "alignment": 70,
+            "energy": 0
+          }
+        },
+        "2027": {
+          "kind": "forecast",
+          "target_date": "2027-09-18",
+          "forces": {
+            "compute": 15,
+            "interface": 60,
+            "alignment": 90,
+            "energy": 0
+          }
+        },
+        "2030": {
+          "kind": "forecast",
+          "target_date": "2030-09-18",
+          "forces": {
+            "compute": 15,
+            "interface": 65,
+            "alignment": 95,
+            "energy": 0
+          }
+        }
+      },
+      "research_premise": "Strata Cloud Manager adds scoped roles for AI Gateway, Agent Identity Security, Runtime Security and related applications, including third-party identity-provider mappings.",
+      "thesis": "Current Alignment falls from 90 to 70. Palo Alto Networks documents blocking and logging agent actions, but not revoking an agent, and the rule needs all three. Forecasts are unchanged.",
+      "reconsider_if": "Restore current Alignment above 70 when it documents revoking an agent in production. Cut forecasts if cloud platforms bundle sufficient agent security.",
+      "sources": [
+        {
+          "title": "Palo Alto Networks October access-control release",
+          "url": "https://docs.paloaltonetworks.com/strata-cloud-manager/new-features/by-date/strata-cloud-manager/october-2026",
+          "date_label": "October 2026 product release",
+          "accessed_on": "2026-11-09"
+        }
+      ],
+      "change_note": "2026 Alignment 90 → 70. Forecasts unchanged.",
+      "evidence": [
+        {
+          "force": "alignment",
+          "year": 2026,
+          "score": 70,
+          "previous_score": 90,
+          "test": "block, revoke and audit AI actions in production",
+          "result": "not documented; capped at 70",
+          "note": "Palo Alto Networks documents policies that decide which agents may call which tools, enforced on every request, and logs of every agent action. We found no documentation of revoking or disabling an agent so that it stops acting. The product is generally available in one US region, which does not by itself fail the test, and covers only agents that use the Model Context Protocol.",
+          "block_url": "https://docs.paloaltonetworks.com/content/techdocs/en_US/prisma-airs/ai-agent-identity/agent-identity-security-configuration/agent-identity-register-agents-access-policies.html",
+          "audit_url": "https://docs.paloaltonetworks.com/prisma-airs/ai-agent-identity/agent-identity-security-configuration/audit-logs-and-traceability",
+          "accessed_on": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "crowdstrike",
+      "company": "CrowdStrike",
+      "assessments": {
+        "2026": {
+          "kind": "current_assessment",
+          "target_date": "2026-12-09",
+          "forces": {
+            "compute": 5,
+            "interface": 50,
+            "alignment": 70,
+            "energy": 0
+          }
+        },
+        "2027": {
+          "kind": "forecast",
+          "target_date": "2027-09-18",
+          "forces": {
+            "compute": 10,
+            "interface": 60,
+            "alignment": 85,
+            "energy": 0
+          }
+        },
+        "2030": {
+          "kind": "forecast",
+          "target_date": "2030-09-18",
+          "forces": {
+            "compute": 10,
+            "interface": 65,
+            "alignment": 90,
+            "energy": 0
+          }
+        }
+      },
+      "research_premise": "CrowdStrike reports Falcon Guardian deployment at hundreds of organizations since September. Its separate NVIDIA hardware-enforcement collaboration is an expansion announcement.",
+      "thesis": "Current Alignment falls from 85 to 70. CrowdStrike documents blocking individual tool calls and logging activity through Falcon AIDR. Its November 3 announcement describes an available gateway kill switch. We could not verify revocation of an agent’s existing access from product documentation or a filing for this workflow the third control the rule needs. Falcon Guardian is selling, past $100 million of annual recurring revenue. The Zscaler acquisition, signed November 23, is not closed and transfers no control yet. Forecasts are unchanged.",
+      "reconsider_if": "Restore current Alignment above 70 when CrowdStrike documents, in product documentation or a filing, revoking an agent’s existing access in a generally available product. Revisit forecasts when the Zscaler deal clears regulators or closes.",
+      "sources": [
+        {
+          "title": "CrowdStrike Falcon Guardian deployment report",
+          "url": "https://www.crowdstrike.com/en-us/blog/why-organizations-secure-ai-agents-with-falcon-guardian/",
+          "date_label": "2026-10-23",
+          "accessed_on": "2026-11-09"
+        }
+      ],
+      "change_note": "2026 Alignment 85 → 70. Forecasts unchanged.",
+      "evidence": [
+        {
+          "force": "alignment",
+          "year": 2026,
+          "score": 70,
+          "previous_score": 85,
+          "test": "block, revoke and audit AI actions in production",
+          "result": "not documented; capped at 70",
+          "note": "CrowdStrike documents blocking individual tool calls and logging activity through Falcon AIDR. Its November 3 announcement describes an available gateway kill switch. We could not verify revocation of an agent’s existing access from product documentation or a filing for this workflow, so current Alignment remains capped at 70.",
+          "block_url": "https://aidr-docs.crowdstrike.com/docs/aidr/collectors/agentic/claude-code",
+          "revoke_url": "https://www.crowdstrike.com/en-us/press-releases/crowdstrike-introduces-ai-kill-switch-for-ai-safety/",
+          "audit_url": "https://aidr-docs.crowdstrike.com/docs/aidr/collectors/agentic",
+          "accessed_on": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "synopsys",
+      "company": "Synopsys",
+      "assessments": {
+        "2026": {
+          "kind": "current_assessment",
+          "target_date": "2026-12-09",
+          "forces": {
+            "compute": 80,
+            "interface": 55,
+            "alignment": 25,
+            "energy": 0
+          }
+        },
+        "2027": {
+          "kind": "forecast",
+          "target_date": "2027-09-18",
+          "forces": {
+            "compute": 85,
+            "interface": 60,
+            "alignment": 30,
+            "energy": 0
+          }
+        },
+        "2030": {
+          "kind": "forecast",
+          "target_date": "2030-09-18",
+          "forces": {
+            "compute": 85,
+            "interface": 65,
+            "alignment": 35,
+            "energy": 0
+          }
+        }
+      },
+      "research_premise": "Synopsys reports strength in Design Automation and Ansys, with the latter already part of the group. No later quarterly result is assumed at this cutoff.",
+      "thesis": "All inputs hold. Existing design and simulation breadth remains consistent with the baseline; verification tooling is not general authority over AI agent actions.",
+      "reconsider_if": "Design automation becomes more substitutable or is internalized by major chip companies.",
+      "sources": [
+        {
+          "title": "Synopsys latest available quarterly results",
+          "url": "https://news.synopsys.com/2026-08-26-Synopsys-Posts-Financial-Results-for-Third-Quarter-Fiscal-Year-2026",
+          "date_label": "2026-08-26; re-reviewed 2026-11-09",
+          "accessed_on": "2026-11-09"
+        }
+      ],
+      "change_note": "Reviewed December 9 under the evidence rule; no change.",
+      "evidence": [
+        {
+          "force": "compute",
+          "year": 2026,
+          "score": 80,
+          "figure": "Describes itself as number one in EDA (electronic design automation)",
+          "figure_type": "rank, with no share percentage",
+          "meets_rule": "closest available",
+          "limits": "Synopsys states its rank; we found no published share percentage.",
+          "source_title": "Synopsys Corporate Overview for Investors, August 2026",
+          "url": "https://s201.q4cdn.com/778493406/files/doc_earnings/2026/q3/presentation/2026-08-26-Q326-Investor-Overview.pdf",
+          "date_label": "2026-08",
+          "source_type": "primary",
+          "accessed_on": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "cadence",
+      "company": "Cadence",
+      "assessments": {
+        "2026": {
+          "kind": "current_assessment",
+          "target_date": "2026-12-09",
+          "forces": {
+            "compute": 75,
+            "interface": 60,
+            "alignment": 25,
+            "energy": 0
+          }
+        },
+        "2027": {
+          "kind": "forecast",
+          "target_date": "2027-09-18",
+          "forces": {
+            "compute": 80,
+            "interface": 65,
+            "alignment": 30,
+            "energy": 0
+          }
+        },
+        "2030": {
+          "kind": "forecast",
+          "target_date": "2030-09-18",
+          "forces": {
+            "compute": 85,
+            "interface": 70,
+            "alignment": 40,
+            "energy": 0
+          }
+        }
+      },
+      "research_premise": "Cadence reports more than 100 active AI Super Agent customer engagements, new domain models and growth in core EDA, hardware and system design.",
+      "thesis": "Current Interface rises to 60 as engineering workflows deepen. Future scores hold. Specialized design control is distinct from universal AI Alignment authority.",
+      "reconsider_if": "Agent capabilities commoditize design interfaces faster than simulation platforms gain influence.",
+      "sources": [
+        {
+          "title": "Cadence Q3 2026 results",
+          "url": "https://www.cadence.com/en_US/home/company/newsroom/press-releases/pr-ir/2026/cadence-reports-third-quarter-2026-financial-results.html",
+          "date_label": "2026-10-26",
+          "accessed_on": "2026-11-09"
+        }
+      ],
+      "change_note": "Reviewed December 9 under the evidence rule; no change.",
+      "evidence": [
+        {
+          "force": "compute",
+          "year": 2026,
+          "score": 75,
+          "figure": "Fiscal 2025 revenue of $5,297 million",
+          "figure_type": "revenue, not share",
+          "meets_rule": "closest available",
+          "limits": "We found no share or rank for design software in Cadence’s annual report, results remarks or proxy.",
+          "source_title": "Cadence Design Systems Form 10-K for fiscal 2025",
+          "url": "https://s206.q4cdn.com/597110084/files/doc_downloads/2026/Mar/CDNS-FY-2025-Form-10-K.pdf",
+          "date_label": "2026-03",
+          "source_type": "primary",
+          "accessed_on": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "applied-materials",
+      "company": "Applied Materials",
+      "assessments": {
+        "2026": {
+          "kind": "current_assessment",
+          "target_date": "2026-12-09",
+          "forces": {
+            "compute": 85,
+            "interface": 15,
+            "alignment": 10,
+            "energy": 0
+          }
+        },
+        "2027": {
+          "kind": "forecast",
+          "target_date": "2027-09-18",
+          "forces": {
+            "compute": 85,
+            "interface": 20,
+            "alignment": 10,
+            "energy": 0
+          }
+        },
+        "2030": {
+          "kind": "forecast",
+          "target_date": "2030-09-18",
+          "forces": {
+            "compute": 85,
+            "interface": 20,
+            "alignment": 10,
+            "energy": 0
+          }
+        }
+      },
+      "research_premise": "Applied Materials outlines longer-term growth expectations and its materials-engineering role in AI semiconductor manufacturing at SEMICON West.",
+      "thesis": "All inputs hold. The evidence supports a major Compute position; growth expectations and research investment do not yet establish a higher control anchor.",
+      "reconsider_if": "New process architectures increase its strategic dependence beyond our forecast.",
+      "sources": [
+        {
+          "title": "Applied Materials SEMICON West investor presentation release",
+          "url": "https://ir.appliedmaterials.com/node/29776/pdf",
+          "date_label": "2026-10-13",
+          "accessed_on": "2026-11-09"
+        }
+      ],
+      "change_note": "Reviewed December 9 under the evidence rule; no change.",
+      "evidence": [
+        {
+          "force": "compute",
+          "year": 2026,
+          "score": 85,
+          "figure": "18.3% share of wafer fab equipment spending in calendar 2025 (TechInsights, as cited by Applied Materials)",
+          "figure_type": "market share",
+          "meets_rule": "yes",
+          "limits": "TechInsights data for calendar 2025, republished by Applied Materials. Share of all wafer fab equipment, not of one chokepoint step.",
+          "source_title": "Applied Materials investor presentation, October 2026",
+          "url": "https://ir.appliedmaterials.com/static-files/2e2e3831-97bb-439c-a469-14b855b6d4f0",
+          "date_label": "2026-10-13",
+          "source_type": "primary",
+          "accessed_on": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "lam-research",
+      "company": "Lam Research",
+      "assessments": {
+        "2026": {
+          "kind": "current_assessment",
+          "target_date": "2026-12-09",
+          "forces": {
+            "compute": 80,
+            "interface": 10,
+            "alignment": 5,
+            "energy": 0
+          }
+        },
+        "2027": {
+          "kind": "forecast",
+          "target_date": "2027-09-18",
+          "forces": {
+            "compute": 85,
+            "interface": 15,
+            "alignment": 5,
+            "energy": 0
+          }
+        },
+        "2030": {
+          "kind": "forecast",
+          "target_date": "2030-09-18",
+          "forces": {
+            "compute": 90,
+            "interface": 15,
+            "alignment": 10,
+            "energy": 0
+          }
+        }
+      },
+      "research_premise": "Lam reports September-quarter revenue of $8.22 billion, up 22% sequentially, and stronger operating margins.",
+      "thesis": "All inputs hold. Execution reinforces process-equipment dependence, but a quarterly sales increase alone does not demonstrate a structural step in control.",
+      "reconsider_if": "Process shifts favor rival equipment or reduce the value of its manufacturing steps.",
+      "sources": [
+        {
+          "title": "Lam Research September 2026 quarter results",
+          "url": "https://newsroom.lamresearch.com/2026-10-21-Lam-Research-Corporation-Reports-Financial-Results-for-the-Quarter-Ended-September-27%2C-2026",
+          "date_label": "2026-10-21",
+          "accessed_on": "2026-11-09"
+        }
+      ],
+      "change_note": "Reviewed December 9 under the evidence rule; no change.",
+      "evidence": [
+        {
+          "force": "compute",
+          "year": 2026,
+          "score": 80,
+          "figure": "Expects its served market to be above the mid-30s percent of wafer fab equipment spending in 2026",
+          "figure_type": "served market as a share of equipment spending, not Lam's share",
+          "meets_rule": "closest available",
+          "limits": "This is the size of the market Lam serves relative to all wafer equipment spending. We found no published figure for Lam’s own share of etch or deposition.",
+          "source_title": "Lam Research March 2026 quarter results slides",
+          "url": "https://filecache.investorroom.com/mr5ir_lamresearch2/1476/MarQ26_slides_Full_Final.pdf",
+          "date_label": "2026-04-22",
+          "source_type": "primary",
+          "accessed_on": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "kla",
+      "company": "KLA",
+      "assessments": {
+        "2026": {
+          "kind": "current_assessment",
+          "target_date": "2026-12-09",
+          "forces": {
+            "compute": 80,
+            "interface": 15,
+            "alignment": 20,
+            "energy": 0
+          }
+        },
+        "2027": {
+          "kind": "forecast",
+          "target_date": "2027-09-18",
+          "forces": {
+            "compute": 85,
+            "interface": 15,
+            "alignment": 20,
+            "energy": 0
+          }
+        },
+        "2030": {
+          "kind": "forecast",
+          "target_date": "2030-09-18",
+          "forces": {
+            "compute": 85,
+            "interface": 20,
+            "alignment": 25,
+            "energy": 0
+          }
+        }
+      },
+      "research_premise": "KLA reports September-quarter revenue of $4.14 billion and results above the midpoint of guidance.",
+      "thesis": "All inputs hold. Process-control importance persists; manufacturing inspection is not general authority over AI systems or their actions.",
+      "reconsider_if": "Manufacturing changes reduce dependence on its inspection and process-control tools.",
+      "sources": [
+        {
+          "title": "KLA FY2027 Q1 results",
+          "url": "https://ir.kla.com/sec-filings/all-sec-filings/content/0000319201-26-000032/exhibit991earningsrelease0.htm",
+          "date_label": "2026-10-28",
+          "accessed_on": "2026-11-09"
+        }
+      ],
+      "change_note": "Reviewed December 9 under the evidence rule; no change.",
+      "evidence": [
+        {
+          "force": "compute",
+          "year": 2026,
+          "score": 80,
+          "figure": "56.5% share of the process control market in 2024, 6.5 times its nearest competitor (Gartner, as cited by KLA)",
+          "figure_type": "market share",
+          "meets_rule": "yes",
+          "limits": "Gartner data for calendar 2024, as presented by KLA. KLA gives no percentage for 2025.",
+          "source_title": "KLA 2026 Investor Day, presentation, slide 9",
+          "url": "https://ir.kla.com/news-events/investor-day-2026",
+          "date_label": "2026-03-12",
+          "source_type": "primary",
+          "accessed_on": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "schneider-electric",
+      "company": "Schneider Electric",
+      "assessments": {
+        "2026": {
+          "kind": "current_assessment",
+          "target_date": "2026-12-09",
+          "forces": {
+            "compute": 10,
+            "interface": 40,
+            "alignment": 25,
+            "energy": 95
+          }
+        },
+        "2027": {
+          "kind": "forecast",
+          "target_date": "2027-09-18",
+          "forces": {
+            "compute": 15,
+            "interface": 45,
+            "alignment": 30,
+            "energy": 95
+          }
+        },
+        "2030": {
+          "kind": "forecast",
+          "target_date": "2030-09-18",
+          "forces": {
+            "compute": 15,
+            "interface": 50,
+            "alignment": 35,
+            "energy": 95
+          }
+        }
+      },
+      "research_premise": "Schneider reports record revenue, strong Energy Management execution and triple-digit datacenter demand growth, with electrical, prefabricated and cooling solutions contributing.",
+      "thesis": "Current Energy rises to 95 as scarce electrical and thermal delivery strengthens the supplier position. Forecasts already recognize that level. Pending PTC acquisition assets are not treated as currently controlled.",
+      "reconsider_if": "Equipment supply catches up quickly or large operators internalize the management layer.",
+      "sources": [
+        {
+          "title": "Schneider Electric Q3 2026 financial results",
+          "url": "https://www.se.com/ww/en/about-us/investor-relations/financial-results/",
+          "date_label": "2026-10-16 Q3 release",
+          "accessed_on": "2026-11-09"
+        }
+      ],
+      "change_note": "Reviewed December 9 under the evidence rule; no change.",
+      "evidence": [
+        {
+          "force": "energy",
+          "year": 2026,
+          "score": 95,
+          "figure": "Q3 2026 Energy Management revenue of EUR 9,615 million, up 18.8% organically; data center demand up triple digits",
+          "figure_type": "equipment supply position, not owned power",
+          "meets_rule": "closest available",
+          "limits": "Schneider supplies electrical equipment; it owns no generation, so no firm-power figure applies.",
+          "source_title": "Schneider Electric Q3 2026 Revenues (se.com)",
+          "url": "https://www.se.com/ww/en/assets/pdf/release-Q3-revenues-2026",
+          "date_label": "2026-10-16",
+          "source_type": "primary",
+          "accessed_on": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "vertiv",
+      "company": "Vertiv",
+      "assessments": {
+        "2026": {
+          "kind": "current_assessment",
+          "target_date": "2026-12-09",
+          "forces": {
+            "compute": 10,
+            "interface": 25,
+            "alignment": 15,
+            "energy": 90
+          }
+        },
+        "2027": {
+          "kind": "forecast",
+          "target_date": "2027-09-18",
+          "forces": {
+            "compute": 15,
+            "interface": 30,
+            "alignment": 20,
+            "energy": 95
+          }
+        },
+        "2030": {
+          "kind": "forecast",
+          "target_date": "2030-09-18",
+          "forces": {
+            "compute": 15,
+            "interface": 35,
+            "alignment": 25,
+            "energy": 95
+          }
+        }
+      },
+      "research_premise": "Vertiv reports sales growth of 61%, organic order growth above 100% and continuing capacity investment in critical digital infrastructure.",
+      "thesis": "Current Energy rises to 90 and the 2027 forecast to 95 as power and cooling integration becomes harder to substitute. The 2030 forecast holds; this is enabling infrastructure control, not ownership of generation.",
+      "reconsider_if": "Standardized cooling and power designs make the supplier readily replaceable.",
+      "sources": [
+        {
+          "title": "Vertiv Q3 2026 results",
+          "url": "https://investors.vertiv.com/news/news-details/2026/Vertiv-Reports-Strong-Third-Quarter-2026-with-Net-Sales-Growth-of-61-Organic-Orders-Growth-over-100-and-Diluted-EPS-Growth-of-91-Adjusted-Diluted-EPS-Growth-of-78-Raises-Full-Year-2026-Guidance-Across-All-Key-Metrics/",
+          "date_label": "2026-10-28",
+          "accessed_on": "2026-11-09"
+        }
+      ],
+      "change_note": "Reviewed December 9 under the evidence rule; no change.",
+      "evidence": [
+        {
+          "force": "energy",
+          "year": 2026,
+          "score": 90,
+          "figure": "Q3 2026 organic orders up more than 100% from a year earlier; net sales of $4,313 million, up 61%",
+          "figure_type": "equipment supply position, not owned power",
+          "meets_rule": "closest available",
+          "limits": "Vertiv supplies power and cooling equipment; it owns no generation, so no firm-power figure applies.",
+          "source_title": "Vertiv Third Quarter 2026 Earnings Release (Vertiv investor relations)",
+          "url": "https://s205.q4cdn.com/554782763/files/content_files/Vertiv-Third-Quarter-2026-Earnings-Release.pdf",
+          "date_label": "2026-10-28",
+          "source_type": "primary",
+          "accessed_on": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "eaton",
+      "company": "Eaton",
+      "assessments": {
+        "2026": {
+          "kind": "current_assessment",
+          "target_date": "2026-12-09",
+          "forces": {
+            "compute": 5,
+            "interface": 20,
+            "alignment": 15,
+            "energy": 90
+          }
+        },
+        "2027": {
+          "kind": "forecast",
+          "target_date": "2027-09-18",
+          "forces": {
+            "compute": 5,
+            "interface": 25,
+            "alignment": 20,
+            "energy": 90
+          }
+        },
+        "2030": {
+          "kind": "forecast",
+          "target_date": "2030-09-18",
+          "forces": {
+            "compute": 5,
+            "interface": 30,
+            "alignment": 25,
+            "energy": 90
+          }
+        }
+      },
+      "research_premise": "Eaton reports record electrical orders, electrical backlog growth of 46% and an agreement to acquire COL Group.",
+      "thesis": "Current Energy rises to 90 for electrical delivery and continuity infrastructure. Future scores hold. COL Group is pending and is not added to current ownership.",
+      "reconsider_if": "Capacity expansion eliminates equipment scarcity and customers regain bargaining power.",
+      "sources": [
+        {
+          "title": "Eaton Q3 2026 results",
+          "url": "https://www.eaton.com/us/en-us/company/news-insights/news-releases/2026/eaton-reports-record-third-quarter-2026-results.html",
+          "date_label": "Q3 2026 release; accessed 2026-11-09",
+          "accessed_on": "2026-11-09"
+        }
+      ],
+      "change_note": "Reviewed December 9 under the evidence rule; no change.",
+      "evidence": [
+        {
+          "force": "energy",
+          "year": 2026,
+          "score": 90,
+          "figure": "Electrical backlog up 46% from a year earlier at the end of Q3 2026",
+          "figure_type": "equipment supply position, not owned power",
+          "meets_rule": "closest available",
+          "limits": "Eaton supplies electrical equipment; it owns no generation, so no firm-power figure applies.",
+          "source_title": "Eaton Q3 2026 earnings release, Form 8-K Exhibit 99",
+          "url": "https://www.sec.gov/Archives/edgar/data/0001551182/000155118226000037/etn09302026exhibit99.htm",
+          "date_label": "2026-11-03",
+          "source_type": "primary",
+          "accessed_on": "2026-12-09"
+        }
+      ]
+    },
+    {
+      "id": "ge-vernova",
+      "company": "GE Vernova",
+      "assessments": {
+        "2026": {
+          "kind": "current_assessment",
+          "target_date": "2026-12-09",
+          "forces": {
+            "compute": 5,
+            "interface": 15,
+            "alignment": 10,
+            "energy": 95
+          }
+        },
+        "2027": {
+          "kind": "forecast",
+          "target_date": "2027-09-18",
+          "forces": {
+            "compute": 5,
+            "interface": 20,
+            "alignment": 10,
+            "energy": 95
+          }
+        },
+        "2030": {
+          "kind": "forecast",
+          "target_date": "2030-09-18",
+          "forces": {
+            "compute": 5,
+            "interface": 20,
+            "alignment": 15,
+            "energy": 95
+          }
+        }
+      },
+      "research_premise": "GE Vernova reports gas-equipment backlog and slot reservations of 122 GW and growing power and grid equipment demand. The Trench acquisition is expected to close in late 2027.",
+      "thesis": "Current Energy rises to 95 for scarce delivery slots and installed service capability. Orders are not operating generation. Trench remains excluded from current ownership and the forecast does not require its completion.",
+      "reconsider_if": "Project delays prevent equipment demand from becoming energized capacity.",
+      "sources": [
+        {
+          "title": "GE Vernova Q3 2026 results and transaction status",
+          "url": "https://www.gevernova.com/news/articles/ge-vernova-releases-third-quarter-2026-financial-results-announces-agreement-acquire",
+          "date_label": "2026-10-28",
+          "accessed_on": "2026-11-09"
+        }
+      ],
+      "change_note": "Reviewed December 9 under the evidence rule; no change.",
+      "evidence": [
+        {
+          "force": "energy",
+          "year": 2026,
+          "score": 95,
+          "figure": "122 GW of gas turbine backlog and slot reservations at the end of Q3 2026 (64 GW backlog, 58 GW reservations)",
+          "figure_type": "equipment orders (GW of turbines), not owned power",
+          "meets_rule": "closest available",
+          "limits": "Turbines ordered by customers, not power GE Vernova owns or has energized under contract.",
+          "source_title": "GE Vernova Q3 2026 press release, Form 8-K Exhibit",
+          "url": "https://www.sec.gov/Archives/edgar/data/0001996810/000199681026000162/gevpressrelease3q26.htm",
+          "date_label": "2026-10-28",
+          "source_type": "primary",
+          "accessed_on": "2026-12-09"
+        }
+      ]
+    },
+    {
+      "id": "siemens-energy",
+      "company": "Siemens Energy",
+      "assessments": {
+        "2026": {
+          "kind": "current_assessment",
+          "target_date": "2026-12-09",
+          "forces": {
+            "compute": 5,
+            "interface": 15,
+            "alignment": 10,
+            "energy": 85
+          }
+        },
+        "2027": {
+          "kind": "forecast",
+          "target_date": "2027-09-18",
+          "forces": {
+            "compute": 5,
+            "interface": 20,
+            "alignment": 10,
+            "energy": 90
+          }
+        },
+        "2030": {
+          "kind": "forecast",
+          "target_date": "2030-09-18",
+          "forces": {
+            "compute": 5,
+            "interface": 20,
+            "alignment": 15,
+            "energy": 95
+          }
+        }
+      },
+      "research_premise": "Siemens Energy lists its August FY2026 Q3 release and a November 11 annual press conference, after this cutoff. Its operating portfolio includes gas turbines and grid equipment.",
+      "thesis": "All inputs hold. Do not substitute Siemens AG automation announcements for Siemens Energy or anticipate November 11 results. Existing generation-equipment scarcity remains central.",
+      "reconsider_if": "Delivery constraints or competing technologies weaken its role in new powered capacity.",
+      "sources": [
+        {
+          "title": "Siemens Energy reporting calendar and portfolio",
+          "url": "https://www.siemens-energy.com/us/en/home/press.html",
+          "date_label": "Current press calendar; accessed 2026-11-09",
+          "accessed_on": "2026-11-09"
+        }
+      ],
+      "change_note": "Reviewed December 9 under the evidence rule; no change.",
+      "evidence": [
+        {
+          "force": "energy",
+          "year": 2026,
+          "score": 85,
+          "figure": "Fiscal 2026 Gas Services orders up 45.9% to EUR 32.8 billion; record order backlog of EUR 164 billion",
+          "figure_type": "equipment orders, not owned power",
+          "meets_rule": "closest available",
+          "limits": "Orders and backlog for equipment, not power Siemens Energy owns or has energized under contract.",
+          "source_title": "Siemens Energy press release: Siemens Energy reports record year and sets ambitious targets (FY2026)",
+          "url": "https://www.siemens-energy.com/content/siemensenergy-aem/global/en/home/press-releases/siemens-energy-reports-record-year-and-sets-ambitious-targets-fo.html",
+          "date_label": "2026-11-11",
+          "source_type": "primary",
+          "accessed_on": "2026-12-09"
+        }
+      ]
+    },
+    {
+      "id": "constellation-energy",
+      "company": "Constellation Energy",
+      "assessments": {
+        "2026": {
+          "kind": "current_assessment",
+          "target_date": "2026-12-09",
+          "forces": {
+            "compute": 0,
+            "interface": 10,
+            "alignment": 5,
+            "energy": 95
+          }
+        },
+        "2027": {
+          "kind": "forecast",
+          "target_date": "2027-09-18",
+          "forces": {
+            "compute": 0,
+            "interface": 10,
+            "alignment": 5,
+            "energy": 100
+          }
+        },
+        "2030": {
+          "kind": "forecast",
+          "target_date": "2030-09-18",
+          "forces": {
+            "compute": 0,
+            "interface": 15,
+            "alignment": 5,
+            "energy": 100
+          }
+        }
+      },
+      "research_premise": "Constellation reports a 97.2% nuclear capacity factor, includes Calpine acquired in January, and details new nuclear contracts. Google uprates begin no earlier than 2028; RISEC is a pending acquisition.",
+      "thesis": "All inputs hold. Current Energy at 95 already recognizes firm-generation scarcity. Calpine is within the group, but future uprates, conditional financing and pending RISEC are not current output.",
+      "reconsider_if": "Grid access, outages, or contract structures prevent firm generation from translating into bargaining power.",
+      "sources": [
+        {
+          "title": "Constellation Q3 2026 results",
+          "url": "https://investors.constellationenergy.com/news-releases/news-release-details/constellation-reports-third-quarter-2026-results",
+          "date_label": "2026-11-09",
+          "accessed_on": "2026-11-09"
+        }
+      ],
+      "change_note": "Reviewed December 9 under the evidence rule; no change.",
+      "evidence": [
+        {
+          "force": "energy",
+          "year": 2026,
+          "score": 95,
+          "figure": "22.069 GW: Constellation’s share of nuclear baseload capacity at December 31, 2025 (our sum of the station ratings in its 10-K)",
+          "figure_type": "firm generation owned (GW)",
+          "meets_rule": "yes",
+          "limits": "At December 31, 2025, Constellation’s share of nuclear baseload capacity was 22.069 GW, our sum of the station ratings in its 10-K. This is the nuclear portion alone, before Calpine. It uses annual mean ratings and does not measure guaranteed delivery. The later 55 GW figure covers the entire mixed fleet.",
+          "source_title": "Constellation Energy Form 10-K for 2025, Item 2, Properties (SEC)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1868275/000186827526000032/ceg-20251231.htm",
+          "date_label": "2026-02",
+          "source_type": "primary",
+          "accessed_on": "2026-12-15",
+          "context_url": "https://www.constellationenergy.com/news/2026/11/constellation-reports-third-quarter-2026-results.html"
+        }
+      ]
+    },
+    {
+      "id": "nextera-energy",
+      "company": "NextEra Energy",
+      "assessments": {
+        "2026": {
+          "kind": "current_assessment",
+          "target_date": "2026-12-09",
+          "forces": {
+            "compute": 0,
+            "interface": 10,
+            "alignment": 5,
+            "energy": 90
+          }
+        },
+        "2027": {
+          "kind": "forecast",
+          "target_date": "2027-09-18",
+          "forces": {
+            "compute": 0,
+            "interface": 15,
+            "alignment": 5,
+            "energy": 90
+          }
+        },
+        "2030": {
+          "kind": "forecast",
+          "target_date": "2030-09-18",
+          "forces": {
+            "compute": 0,
+            "interface": 15,
+            "alignment": 5,
+            "energy": 95
+          }
+        }
+      },
+      "research_premise": "NextEra reports 3.7 GW of new renewables and storage origination and a 36.7-GW backlog. Its Dominion combination remains pending despite shareholder approval.",
+      "thesis": "All inputs hold. Development scale supports the thesis, but backlog is not operating power and Dominion assets remain outside current ownership.",
+      "reconsider_if": "Interconnection and execution delays prevent development scale from becoming dependable power.",
+      "sources": [
+        {
+          "title": "NextEra Q3 2026 results",
+          "url": "https://www.investor.nexteraenergy.com/~/media/Files/N/NEE-IR/reports-and-fillings/quarterly-earnings/2026/Q3%202026/2026-1021%20NEEQ32026News%20Release%20vFinal.pdf",
+          "date_label": "2026-10-21",
+          "accessed_on": "2026-11-09"
+        }
+      ],
+      "change_note": "Reviewed December 9 under the evidence rule; no change.",
+      "evidence": [
+        {
+          "force": "energy",
+          "year": 2026,
+          "score": 90,
+          "figure": "About 32 GW (31,692 MW) of nuclear and natural gas capacity (our sum) within approximately 80 GW of net generation and storage at December 31, 2025",
+          "figure_type": "firm generation owned (GW), within a mixed fleet",
+          "meets_rule": "yes",
+          "limits": "The 31,692 MW is our sum of the natural gas and nuclear plant figures in the 10-K (24,314 + 3,502 + 1,584 + 1,102 + 595 + 595). FPL also reports a 215 MW coal interest, not included. Only the summed gas and nuclear capacity is counted as firm here.",
+          "source_title": "NextEra Energy Form 10-K for 2025 (SEC)",
+          "url": "https://www.sec.gov/Archives/edgar/data/37634/000075330826000015/nee-20251231.htm",
+          "date_label": "2026-02",
+          "source_type": "primary",
+          "accessed_on": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "vistra",
+      "company": "Vistra",
+      "assessments": {
+        "2026": {
+          "kind": "current_assessment",
+          "target_date": "2026-12-09",
+          "forces": {
+            "compute": 0,
+            "interface": 10,
+            "alignment": 5,
+            "energy": 90
+          }
+        },
+        "2027": {
+          "kind": "forecast",
+          "target_date": "2027-09-18",
+          "forces": {
+            "compute": 0,
+            "interface": 15,
+            "alignment": 5,
+            "energy": 95
+          }
+        },
+        "2030": {
+          "kind": "forecast",
+          "target_date": "2030-09-18",
+          "forces": {
+            "compute": 0,
+            "interface": 15,
+            "alignment": 5,
+            "energy": 95
+          }
+        }
+      },
+      "research_premise": "Vistra reports completion of the Cogentrix acquisition in October, adding approximately 5,500 MW of natural-gas generation.",
+      "thesis": "Current Energy rises to 90 for completed, controlled generation; the 2027 forecast rises to 95 as firm-power bargaining capacity strengthens. The 2030 forecast holds at 95. Nuclear uprates remain prospective.",
+      "reconsider_if": "Uprates slip or the value of firm output fails to translate into stronger commercial control.",
+      "sources": [
+        {
+          "title": "Vistra Q3 2026 investor results",
+          "url": "https://investor.vistracorp.com/2026-11-06-Vistra-Reports-Third-Quarter-2026-Results",
+          "date_label": "2026-11-06",
+          "accessed_on": "2026-11-09"
+        }
+      ],
+      "change_note": "Reviewed December 9 under the evidence rule; no change.",
+      "evidence": [
+        {
+          "force": "energy",
+          "year": 2026,
+          "score": 90,
+          "figure": "43,641 MW of generating capacity at December 31, 2025: natural gas 26,989 MW, coal 8,743 MW, nuclear 6,448 MW, solar and battery 1,274 MW, fuel oil 187 MW",
+          "figure_type": "generating capacity owned (GW)",
+          "meets_rule": "yes",
+          "limits": "Natural gas, coal and nuclear come to 42,180 MW by our sum; with 1,274 MW of solar and batteries and 187 MW of fuel oil that reconciles to 43,641 MW. Solar and batteries are not counted as firm. A year-end 2025 fleet total. Vistra closed its purchase of Cogentrix (about 5,500 MW of natural gas plants) in October 2026; no later fleet total by fuel has been published.",
+          "source_title": "Vistra Form 10-K for 2025 (SEC)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1692819/000169281926000006/vistra-20251231.htm",
+          "date_label": "2026-02",
+          "source_type": "primary",
+          "accessed_on": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "equinix",
+      "company": "Equinix",
+      "assessments": {
+        "2026": {
+          "kind": "current_assessment",
+          "target_date": "2026-12-09",
+          "forces": {
+            "compute": 55,
+            "interface": 45,
+            "alignment": 35,
+            "energy": 65
+          }
+        },
+        "2027": {
+          "kind": "forecast",
+          "target_date": "2027-09-18",
+          "forces": {
+            "compute": 60,
+            "interface": 50,
+            "alignment": 40,
+            "energy": 70
+          }
+        },
+        "2030": {
+          "kind": "forecast",
+          "target_date": "2030-09-18",
+          "forces": {
+            "compute": 65,
+            "interface": 55,
+            "alignment": 50,
+            "energy": 75
+          }
+        }
+      },
+      "research_premise": "Equinix reports Q3 revenue of $2.571 billion and raises annual guidance while continuing investment in its connected datacenter footprint.",
+      "thesis": "All inputs hold. Connected, powered locations remain useful to inference, but company-wide results do not establish a new step in independent compute or electricity control.",
+      "reconsider_if": "Inference stays concentrated inside hyperscalers rather than moving to distributed enterprise locations.",
+      "sources": [
+        {
+          "title": "Equinix Q3 2026 results",
+          "url": "https://investor.equinix.com/news-events/press-releases/detail/1128/equinix-reports-third-quarter-results-and-raises-2026",
+          "date_label": "2026-10-28",
+          "accessed_on": "2026-11-09"
+        }
+      ],
+      "change_note": "Reviewed December 9 under the evidence rule; no change.",
+      "evidence": []
+    }
+  ],
+  "previous_edition": "2026-11-30",
+  "edition_type": "quarterly_review",
+  "cohort_stats": {
+    "2026": {
+      "mean": 67.36,
+      "median": 62.81
+    },
+    "2027": {
+      "mean": 71.53,
+      "median": 68.75
+    },
+    "2030": {
+      "mean": 74.05,
+      "median": 70.94
+    }
+  },
+  "frozen_calls": {
+    "year": 2027,
+    "target_date": "2027-09-18",
+    "rule": "Right if the September 2027 assessed rank is within 3 places (forecast rank 1-20) or 5 places (21-50). Graded only after the September 2027 assessment is published.",
+    "ranks": {
+      "alphabet": 1,
+      "microsoft": 2,
+      "amazon": 3,
+      "openai": 4,
+      "meta": 5,
+      "anthropic": 6,
+      "apple": 7,
+      "alibaba": 8,
+      "oracle": 9,
+      "nvidia": 10,
+      "huawei": 11,
+      "bytedance": 12,
+      "spacex": 13,
+      "tencent": 14,
+      "samsung-electronics": 15,
+      "tesla": 16,
+      "palantir": 17,
+      "coreweave": 18,
+      "schneider-electric": 19,
+      "broadcom": 20,
+      "sap": 21,
+      "amd": 22,
+      "cloudflare": 23,
+      "tsmc": 24,
+      "servicenow": 25,
+      "arm": 26,
+      "databricks": 27,
+      "vertiv": 28,
+      "ibm": 29,
+      "asml": 30,
+      "palo-alto-networks": 31,
+      "salesforce": 32,
+      "constellation-energy": 33,
+      "synopsys": 34,
+      "deepseek": 35,
+      "ge-vernova": 36,
+      "snowflake": 37,
+      "sk-hynix": 38,
+      "eaton": 39,
+      "equinix": 40,
+      "vistra": 41,
+      "crowdstrike": 42,
+      "cadence": 43,
+      "cisco": 44,
+      "siemens-energy": 45,
+      "micron": 46,
+      "nextera-energy": 47,
+      "kla": 48,
+      "applied-materials": 49,
+      "lam-research": 50
+    }
+  },
+  "bias_tripwire": {
+    "status": "not yet measurable",
+    "note": "The tripwire compares September 2027 assessments with frozen 2027 forecasts, so it cannot fire before then. In this edition the 2027 forecast mean is +4.16 points above the current mean."
+  }
+}
