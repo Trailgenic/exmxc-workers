@@ -9,7 +9,7 @@
     2027,
     2030
   ],
-  "change_note": "Full quarterly review of all 50 companies under methodology 2.1.0, research cut-off December 9, 2026. For the first time, every current force score of 75 or more is checked against a published figure, and an Alignment score above 70 needs documentation that the company can block, revoke and audit AI actions in production. Eleven companies did not meet that Alignment test and are capped at 70: Apple, Oracle, SAP, CrowdStrike, ServiceNow, Palo Alto Networks, Palantir, IBM, Huawei, Tencent and Alibaba. No other score changes. Where a company publishes no figure of the kind the method names, its record gives the closest published figure and says what it does not show. Events since November 30, including NVIDIA's delayed quarterly filing, Amazon's chip and agent launches, Snowflake's results and new models from Alibaba, MiniMax and Mistral, were reviewed and change no score: none shows supply cut or users moved. Forecasts are unchanged. The 2027 forecast ranks in this edition are new frozen calls; earlier calls stay frozen and are graded as published.",
+  "change_note": "Full quarterly review of all 50 companies under methodology 2.1.0, research cut-off December 9, 2026. For the first time, every current force score of 75 or more is checked against a published figure, and an Alignment score above 70 needs documentation that the company can block, revoke and audit AI actions in production. Ten companies did not meet that Alignment test and are capped at 70: Apple, Oracle, SAP, CrowdStrike, ServiceNow, Palo Alto Networks, Palantir, IBM, Huawei and Tencent. No other score changes. Of the 55 other scores of 75 or more, 27 cite a figure of the kind the method names. For the other 28, the company publishes none, so the record gives the closest published figure and says what it does not show; three of those rest on secondary sources. These gaps do not lower a score. Events since November 30, including NVIDIA's delayed quarterly filing, Amazon's chip and agent launches, Snowflake's results and new models from Alibaba, MiniMax and Mistral, were reviewed and change no score: none shows supply cut or users moved. Forecasts are unchanged. The 2027 forecast ranks in this edition are new frozen calls; earlier calls stay frozen and are graded as published.",
   "supersedes": null,
   "rows": [
     {
@@ -98,7 +98,7 @@
           "revoke_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/manage-agent-access",
           "audit_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/agent-identity",
           "availability_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes",
-          "note": "Deny policies block an agent's access to a resource, and connections are blocked unless a policy grants access. Access is revoked by removing the agent identity's roles; no page says in one sentence that this stops the agent. Logs show the agent's identity when it acts on its own authority. Agent Identity has been generally available since April 22, 2026.",
+          "note": "Deny policies block an agent's access to a resource, and connections are blocked unless a policy grants access. Access is revoked by removing the agent identity's roles; this covers the permissions removed, and no page says it stops the agent altogether. Logs show the agent's identity when it acts on its own authority. Agent Identity has been generally available since April 22, 2026.",
           "accessed_on": "2026-12-15"
         }
       ]
@@ -261,13 +261,14 @@
           "year": 2026,
           "score": 95,
           "figure": "Trainium powers the majority of traffic on Amazon Bedrock; Claude runs on more than 1 million Trainium2 chips",
-          "figure_type": "chips in use",
-          "meets_rule": "yes",
+          "figure_type": "chips in use by one customer and share of internal traffic, not capacity or market share",
+          "meets_rule": "closest available",
           "source_title": "Amazon: Trainium3SR and Trainium4",
           "url": "https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip",
           "date_label": "2026-12-01",
           "source_type": "primary",
-          "accessed_on": "2026-12-09"
+          "accessed_on": "2026-12-15",
+          "limits": "Amazon states neither operating capacity in GW nor a share of the AI chip market. The traffic figure is for its own Bedrock service and gives no percentage."
         },
         {
           "force": "interface",
@@ -293,7 +294,7 @@
           "revoke_url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_revoke-sessions.html",
           "audit_url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability-gateway-metrics.html",
           "availability_url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-permissions.html",
-          "note": "Policy (generally available since March 2026) checks each agent tool call and the gateway does not run a denied call. An agent runs under an IAM execution role, and IAM documents revoking all permissions of a role's active sessions. AWS's own page that applies this step to agents is still a preview. Gateway records each tool call; CloudTrail records the API calls.",
+          "note": "Policy (generally available since March 2026) checks each agent tool call and the gateway does not run a denied call. An agent runs under an IAM execution role, and IAM documents revoking all permissions of a role's active sessions. AWS's own page that applies this step to agents is still a preview. Gateway records each tool call; CloudTrail records the API calls. Revoking sessions does not stop a role from being assumed again; that needs the role's permissions to be changed.",
           "accessed_on": "2026-12-15"
         },
         {
@@ -390,14 +391,14 @@
           "force": "interface",
           "year": 2026,
           "score": 90,
-          "figure": "More than 7.5 million developers use CUDA and NVIDIA software tools",
+          "figure": "More than 7.5 million developers worldwide use CUDA and other NVIDIA software tools",
           "figure_type": "developers (users)",
           "meets_rule": "yes",
           "source_title": "NVIDIA Form 10-K for fiscal 2026, Item 1",
-          "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/",
+          "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
           "date_label": "2026-02-25",
           "source_type": "primary",
-          "accessed_on": "2026-12-09"
+          "accessed_on": "2026-12-15"
         }
       ]
     },
@@ -573,9 +574,9 @@
           "product": "ChatGPT workspace agents (Business, Enterprise and Edu), with the Compliance Platform",
           "block_url": "https://openai.com/index/introducing-workspace-agents-in-chatgpt/",
           "revoke_url": "https://openai.com/index/introducing-workspace-agents-in-chatgpt/",
-          "audit_url": "https://cdn.openai.com/business-guides-and-resources/workspace-agents-security-overview.pdf",
+          "audit_url": "https://openai.com/index/introducing-workspace-agents-in-chatgpt/",
           "availability_url": "https://openai.com/index/introducing-workspace-agents-in-chatgpt/",
-          "note": "Admins control which tools and actions user groups can use, can suspend agents, and get logs of connector calls and agent runs. The action controls and logs are documented for Enterprise and Edu. The launch page says workspace agents are generally available, though one line of the same page still says research preview.",
+          "note": "Admins control which tools and actions user groups can use, can suspend agents, and can see agent runs through the Compliance API. The action controls are documented for Enterprise and Edu. The launch page says workspace agents are generally available, though one line of the same page still says research preview.",
           "accessed_on": "2026-12-15"
         }
       ]
@@ -616,7 +617,7 @@
         }
       },
       "research_premise": "Apple expanded Siri AI beta to additional languages with personal context, onscreen awareness and systemwide app actions. Regional restrictions and daily limits remain.",
-      "thesis": "Current Alignment falls from 90 to 70. From this review, an Alignment score above 70 needs documentation that the company can block, revoke and audit AI actions in production, and we found none for Apple; its Siri app actions are still a beta. Interface stays at 100: more than 2.5 billion active devices remain the largest personal AI surface. Forecasts are unchanged and assume Apple documents and ships these controls before 2027.",
+      "thesis": "Current Alignment falls from 90 to 70. From this review, an Alignment score above 70 needs documentation that the company can block, revoke and audit AI actions in production, and we found none for Apple; its Siri app actions are still a beta. Interface stays at 100: the App Store alone reaches more than 850 million weekly users. Forecasts are unchanged and assume Apple documents and ships these controls before 2027.",
       "reconsider_if": "Restore current Alignment above 70 when Apple documents, for a generally available product, that it can block, revoke and audit AI actions taken on its devices. Cut the 2027 Alignment forecast if that has not happened by the March 2027 review.",
       "sources": [
         {
@@ -632,14 +633,15 @@
           "force": "interface",
           "year": 2026,
           "score": 100,
-          "figure": "Installed base of more than 2.5 billion active devices",
-          "figure_type": "active devices",
+          "figure": "More than 850 million average weekly users of the App Store in 2025",
+          "figure_type": "users of one surface",
           "meets_rule": "yes",
-          "source_title": "Apple reports first quarter results (Apple Newsroom)",
-          "url": "https://www.apple.com/bw/newsroom/2026/01/apple-reports-first-quarter-results/",
-          "date_label": "2026-01-29",
+          "source_title": "Apple Newsroom: 2025 marked a record-breaking year for Apple services",
+          "url": "https://www.apple.com/newsroom/2026/01/2025-marked-a-record-breaking-year-for-apple-services/",
+          "date_label": "2026-01-12",
           "source_type": "primary",
-          "accessed_on": "2026-12-09"
+          "accessed_on": "2026-12-15",
+          "limits": "App Store visitors, not users of Siri or Apple Intelligence. Apple publishes no user count for either; it reports more than 2.5 billion active devices."
         },
         {
           "force": "alignment",
@@ -648,8 +650,9 @@
           "previous_score": 90,
           "test": "block, revoke and audit AI actions in production",
           "result": "not documented; capped at 70",
-          "note": "We found no Apple documentation that it can block, revoke and audit AI actions in production. Its systemwide Siri app actions are still described as a beta.",
-          "accessed_on": "2026-12-09"
+          "note": "Apple's support page labels Siri AI, including its app actions, a beta and describes no control to block, revoke or audit those actions. We found no other Apple documentation of them.",
+          "accessed_on": "2026-12-15",
+          "availability_url": "https://support.apple.com/en-us/127893"
         }
       ]
     },
@@ -689,7 +692,7 @@
         }
       },
       "research_premise": "Huawei reports over 1,000 deployed Atlas 900 A3 SuperPoDs and large-scale commercial use of Atlas 950. Ascend 960 variants remain scheduled for 2027.",
-      "thesis": "Current Alignment falls from 75 to 70. Huawei documents removing agents and their credentials, but not blocking agent actions or auditing what agents do, which the rule needs. Compute stays at 90 on more than 1,000 deployed Atlas 900 A3 SuperPoDs. Forecasts are unchanged; no credit is given for unshipped roadmap hardware.",
+      "thesis": "Current Alignment falls from 75 to 70. Huawei documents deleting an agent, but not blocking agent actions or auditing what agents do, which the rule needs. Compute stays at 90 on more than 1,000 deployed Atlas 900 A3 SuperPoDs. Forecasts are unchanged; no credit is given for unshipped roadmap hardware.",
       "reconsider_if": "Restore current Alignment above 70 when Huawei documents blocking and auditing agent actions in production. Cut forecasts if manufacturing limits or weak developer adoption stop Ascend from becoming a durable alternative.",
       "sources": [
         {
@@ -736,11 +739,10 @@
           "previous_score": 75,
           "test": "block, revoke and audit AI actions in production",
           "result": "not documented; capped at 70",
-          "note": "Huawei documents deleting agents and their credentials on its agent platform, but not blocking agent actions, and its audit log records administrator operations rather than agent actions.",
-          "block_url": "https://support.huaweicloud.com/api-agentarts/Permission2.html",
-          "revoke_url": "https://support.huaweicloud.com/api-agentarts/Permission2.html",
+          "note": "Huawei documents an interface that deletes an agent, refused while the agent has an active session. We found no documentation of blocking agent actions, and its audit log lists administrator operations rather than agent actions.",
+          "revoke_url": "https://support.huaweicloud.com/api-agentarts/DeleteCoreAgent.html",
           "audit_url": "https://support.huaweicloud.com/usermanual-agentarts0/agentarts_05_0225.html",
-          "accessed_on": "2026-12-09"
+          "accessed_on": "2026-12-15"
         }
       ]
     },
@@ -754,7 +756,7 @@
           "forces": {
             "compute": 80,
             "interface": 85,
-            "alignment": 70,
+            "alignment": 75,
             "energy": 50
           }
         },
@@ -780,8 +782,8 @@
         }
       },
       "research_premise": "Alibaba unveiled a full-stack roadmap, Qwen Intelligence and Zhenwu V900 silicon scheduled for commercial release in Q1 2027. Its more-than-20-GW target is for 2032.",
-      "thesis": "Current Alignment falls from 75 to 70. Alibaba Cloud documents blocking and logging for agents, but not revoking an agent, and the rule needs all three. Other current scores and the forecasts hold.",
-      "reconsider_if": "Restore current Alignment above 70 when Alibaba Cloud documents revoking agents in production. Cut forecasts if model use grows without Alibaba retaining the cloud workload or customer interaction.",
+      "thesis": "All inputs hold. Alignment stays at 75: Alibaba Cloud documents denying an agent's tool calls, ending the access of the cloud role an agent runs under, and recording the operations. Forecasts hold.",
+      "reconsider_if": "Cut current Alignment to 70 if those controls prove not to apply to agents in production. Cut forecasts if model use grows without Alibaba retaining the cloud workload or customer interaction.",
       "sources": [
         {
           "title": "Alibaba Apsara 2026 roadmap",
@@ -790,7 +792,7 @@
           "accessed_on": "2026-11-09"
         }
       ],
-      "change_note": "2026 Alignment 75 → 70. Forecasts unchanged.",
+      "change_note": "Reviewed December 9 under the evidence rule; no change.",
       "evidence": [
         {
           "force": "compute",
@@ -821,13 +823,15 @@
         {
           "force": "alignment",
           "year": 2026,
-          "score": 70,
-          "previous_score": 75,
+          "score": 75,
           "test": "block, revoke and audit AI actions in production",
-          "result": "not documented; capped at 70",
-          "note": "Alibaba Cloud documents blocking of threats to agents and logs of agent tool calls in its Agent Security Center. We found no documentation of revoking or disabling an agent there; the key controls it documents elsewhere are general API keys, not the agents this product governs.",
-          "block_url": "https://www.alibabacloud.com/help/en/asc/user-guide/agent-real-time-defense",
-          "audit_url": "https://www.alibabacloud.com/help/en/asc/user-guide/agent-oop",
+          "result": "documented",
+          "product": "Alibaba Cloud Agent Identity (runtime role, gateway policies) with Resource Access Management and ActionTrail",
+          "block_url": "https://help.aliyun.com/zh/agentidentity/policy-description",
+          "revoke_url": "https://www.alibabacloud.com/help/en/ram/support/faq-about-ram-roles-and-sts-tokens",
+          "audit_url": "https://www.alibabacloud.com/help/en/agentidentity/what-is-agent-identity",
+          "availability_url": "https://www.alibabacloud.com/help/en/agentidentity/obtain-sts-token",
+          "note": "Policies on the gateway deny an agent's tool calls by default, and a deny rule wins. An agent calls Alibaba Cloud services through a runtime role; deleting that role immediately invalidates every unexpired token issued for it, and a role shared by several agents is cut for all of them. ActionTrail records which agent user used which agent and role to obtain a credential. This covers actions governed by Alibaba Cloud, not unrelated credentials, and is not a universal stop switch. The role documentation is general and does not name agents; no page opened states general availability in so many words.",
           "accessed_on": "2026-12-15"
         }
       ]
@@ -901,7 +905,7 @@
           "previous_score": 75,
           "test": "block, revoke and audit AI actions in production",
           "result": "not documented; capped at 70",
-          "note": "Tencent Cloud documents blocking and logging of AI agent requests, but we found no documentation of revoking an agent or switching it off.",
+          "note": "Tencent Cloud documents blocking and logging of AI agent requests. Quarantining a file does not withdraw an agent's authority, and we found no documentation of revoking an agent or switching it off.",
           "block_url": "https://cloud.tencent.com/document/product/664/132314",
           "revoke_url": "https://cloud.tencent.com/document/product/664/132314",
           "audit_url": "https://cloud.tencent.com/document/product/664/132314",
@@ -1067,7 +1071,7 @@
           "previous_score": 85,
           "test": "block, revoke and audit AI actions in production",
           "result": "not documented; capped at 70",
-          "note": "Oracle documents audit records of agent tool calls and approval steps (Agent Engine, generally available since October 26, 2026), but we found no documentation of revoking or disabling an agent in production.",
+          "note": "Oracle documents audit records of agent tool calls and approval steps (Agent Engine, generally available since October 26, 2026), but we found no documentation of revoking or disabling an agent in production; approval and logging do not establish that.",
           "block_url": "https://blogs.oracle.com/database/introducing-oracle-ai-database-agent-engine",
           "audit_url": "https://blogs.oracle.com/database/introducing-oracle-ai-database-agent-engine",
           "accessed_on": "2026-12-09"
@@ -1141,7 +1145,7 @@
           "figure": "Uses over one million Trainium2 chips to train and serve Claude (April 2026); agreement to use all of the compute capacity at SpaceX’s Colossus 1, more than 300 MW and over 220,000 NVIDIA GPUs (May 2026)",
           "figure_type": "contracted compute in use, not owned or operated",
           "meets_rule": "closest available",
-          "limits": "Rented from Amazon and SpaceX, not owned or operated by Anthropic. Anthropic’s prospectus gives no capacity figure in GW; it says the first data center facility became operational this year and expects all SpaceX capacity to be delivered in December 2026. The SpaceX agreements can be ended on 90 days’ notice after their initial periods.",
+          "limits": "Rented from Amazon and SpaceX, not owned or operated by Anthropic. Anthropic’s prospectus gives no capacity figure in GW; it says the first data center facility became operational this year and expects all SpaceX capacity to be delivered in December 2026, which is not confirmed. The SpaceX agreements can be ended on 90 days’ notice after their initial periods.",
           "source_title": "Anthropic: compute agreement with Amazon (April 20, 2026) and with SpaceX (May 6, 2026)",
           "url": "https://www.anthropic.com/news/anthropic-amazon-compute",
           "url_2": "https://www.anthropic.com/news/higher-limits-spacex",
@@ -1174,7 +1178,7 @@
           "revoke_url": "https://support.claude.com/en/articles/12684923-microsoft-365-connector-security-guide",
           "audit_url": "https://support.claude.com/en/articles/15167101-get-started-with-claude-compliance-api-integrations",
           "availability_url": "https://claude.com/changelog/inference-hooks-out-of-beta",
-          "note": "Inference hooks (generally available since October 20, 2026) can allow or deny a tool call before it runs; owners can disable a connector for all members; the Compliance API returns tool-call content for Cowork and Claude Code sessions. All three are for Claude Enterprise only; hooks are not available on Amazon Bedrock, Google Cloud or the Claude Platform.",
+          "note": "Inference hooks (generally available since October 20, 2026) can allow or deny a tool call before it runs, with a setting for whether a failed check blocks the call or lets it proceed; owners can disable a connector for all members; the Compliance API returns tool-call content for Cowork and Claude Code sessions. All three are for Claude Enterprise only; hooks are not available on Amazon Bedrock, Google Cloud or the Claude Platform.",
           "accessed_on": "2026-12-15"
         }
       ]
@@ -1317,7 +1321,8 @@
           "url": "https://news.samsungsemiconductor.com/global/samsung-electronics-announces-third-quarter-2026-results/",
           "date_label": "2026-10-29",
           "source_type": "primary",
-          "accessed_on": "2026-12-09"
+          "accessed_on": "2026-12-09",
+          "url_2": "https://news.samsung.com/global/samsung-electronics-announces-third-quarter-2026-results"
         },
         {
           "force": "interface",
@@ -1901,7 +1906,7 @@
           "meets_rule": "closest available",
           "limits": "Palantir publishes no user or seat count for Foundry or AIP. A customer is an organization with revenue in the past twelve months.",
           "source_title": "Palantir Form 10-Q for the quarter ended September 30, 2026",
-          "url": "https://www.sec.gov/Archives/edgar/data/0001321655/000132165526000048/pltr-20260930.htm",
+          "url": "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000048/pltr-20260930.htm",
           "date_label": "2026-11",
           "source_type": "primary",
           "accessed_on": "2026-12-15"
@@ -2186,7 +2191,7 @@
         }
       },
       "research_premise": "IBM reports accelerated growth led by Software and Infrastructure and describes customer adoption of AI in operating workflows.",
-      "thesis": "Current Alignment falls from 80 to 70. IBM describes policy enforcement and credential revocation for agents in watsonx Orchestrate, but the containment features are still a technology preview and we found no documentation of audit logs of agent actions in production. The hybrid enterprise position remains meaningful. Forecasts are unchanged.",
+      "thesis": "Current Alignment falls from 80 to 70. IBM describes policy enforcement and credential revocation for agents in watsonx Orchestrate, but the containment features are a technology preview and the attribution of actions to agents and tools is a private preview. The hybrid enterprise position remains meaningful. Forecasts are unchanged.",
       "reconsider_if": "Restore current Alignment above 70 when IBM documents block, revoke and audit of agent actions in a generally available product. Its hybrid governance becoming the default across mixed AI environments would support higher forecasts.",
       "sources": [
         {
@@ -2205,10 +2210,11 @@
           "previous_score": 80,
           "test": "block, revoke and audit AI actions in production",
           "result": "not documented; capped at 70",
-          "note": "IBM describes runtime policies and credential revocation for agents, but the containment features are in technology preview and we found no IBM documentation of audit logs of agent actions.",
+          "note": "IBM describes runtime policies and credential revocation for agents, but the containment features are in technology preview, and agent and tool attribution is documented in private preview.",
           "block_url": "https://www.ibm.com/new/announcements/introducing-the-agentic-control-plane",
           "revoke_url": "https://www.cdomagazine.tech/aiml/ibm-adds-identity-and-access-controls-to-govern-enterprise-ai-agents",
-          "accessed_on": "2026-12-09"
+          "accessed_on": "2026-12-15",
+          "audit_url": "https://www.ibm.com/new/announcements/new-in-ibm-watsonx-orchestrate-expanded-third-party-agent-management-and-agent-identities"
         }
       ]
     },
@@ -2445,10 +2451,10 @@
           "result": "documented",
           "product": "Cortex Agents with Snowflake access control and AI Observability",
           "block_url": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-setup",
-          "revoke_url": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-secure",
+          "revoke_url": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-resource-budgets",
           "audit_url": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-monitor",
           "availability_url": "https://docs.snowflake.com/en/release-notes/2025/other/2025-11-04-cortex-agents",
-          "note": "A role needs the USAGE privilege on an agent and on each tool; an agent runs only with the tools its role can reach. Revoking is by removing that privilege; the documentation states the requirement, not the consequence, in so many words. Monitoring records tool and SQL execution. Cortex Agents have been generally available since November 4, 2025.",
+          "note": "A role needs the USAGE privilege on an agent and on each tool; an agent runs only with the tools its role can reach. Snowflake's own example revokes a role's access to an agent, which needs a dedicated role for that agent and says nothing about runs already in progress. Monitoring records tool and SQL execution. Cortex Agents have been generally available since November 4, 2025.",
           "accessed_on": "2026-12-15"
         }
       ]
@@ -2621,7 +2627,7 @@
           "previous_score": 90,
           "test": "block, revoke and audit AI actions in production",
           "result": "not documented; capped at 70",
-          "note": "Palo Alto Networks documents policies that decide which agents may call which tools, enforced on every request, and logs of every agent action. We found no documentation of revoking or disabling an agent so that it stops acting. The product is generally available in one US region and covers only agents that use the Model Context Protocol.",
+          "note": "Palo Alto Networks documents policies that decide which agents may call which tools, enforced on every request, and logs of every agent action. We found no documentation of revoking or disabling an agent so that it stops acting. The product is generally available in one US region, which does not by itself fail the test, and covers only agents that use the Model Context Protocol.",
           "block_url": "https://docs.paloaltonetworks.com/content/techdocs/en_US/prisma-airs/ai-agent-identity/agent-identity-security-configuration/agent-identity-register-agents-access-policies.html",
           "audit_url": "https://docs.paloaltonetworks.com/prisma-airs/ai-agent-identity/agent-identity-security-configuration/audit-logs-and-traceability",
           "accessed_on": "2026-12-15"
@@ -2664,7 +2670,7 @@
         }
       },
       "research_premise": "CrowdStrike reports Falcon Guardian deployment at hundreds of organizations since September. Its separate NVIDIA hardware-enforcement collaboration is an expansion announcement.",
-      "thesis": "Current Alignment falls from 85 to 70. Falcon Guardian is selling, past $100 million of annual recurring revenue, but the rule needs product documentation of block, revoke and audit in production; the per-agent kill switch is described as coming soon and we found no documentation of audit logs of agent actions. The Zscaler acquisition, signed November 23, is not closed and transfers no control yet. Forecasts are unchanged.",
+      "thesis": "Current Alignment falls from 85 to 70. Falcon Guardian is selling, past $100 million of annual recurring revenue, but the rule needs product documentation of block, revoke and audit in production; its new kill switch is so far described only in a news release and on marketing pages. The Zscaler acquisition, signed November 23, is not closed and transfers no control yet. Forecasts are unchanged.",
       "reconsider_if": "Restore current Alignment above 70 when CrowdStrike documents block, revoke and audit of agent actions in a generally available product. Revisit forecasts when the Zscaler deal clears regulators or closes.",
       "sources": [
         {
@@ -2683,11 +2689,11 @@
           "previous_score": 85,
           "test": "block, revoke and audit AI actions in production",
           "result": "not documented; capped at 70",
-          "note": "CrowdStrike reports adoption (Falcon Guardian past $100 million of annual recurring revenue), but its agent controls are described on marketing pages, the per-agent kill switch is described as coming soon, and we found no documentation of audit logs of agent actions.",
-          "block_url": "https://ir.crowdstrike.com/news-releases/news-release-details/crowdstrike-unveils-falcon-guardian-secure-ai-agents-where-they",
-          "revoke_url": "https://www.crowdstrike.com/en-us/platform/falcon-guardian-aidr/",
-          "audit_url": "https://www.crowdstrike.com/en-us/platform/falcon-guardian-aidr/",
-          "accessed_on": "2026-12-09"
+          "note": "CrowdStrike's November 3 release says its AI Kill Switch is available, cuts an agent off at the gateway and records actions in an audit trail. Stopping an agent on the endpoint and enforcement by agent type are described as coming soon, and no page describes blocking an individual action. These are a news release and product marketing pages; we found no product documentation, which the rule requires.",
+          "block_url": "https://www.crowdstrike.com/en-us/platform/falcon-guardian-aidr/",
+          "revoke_url": "https://www.crowdstrike.com/en-us/press-releases/crowdstrike-introduces-ai-kill-switch-for-ai-safety/",
+          "audit_url": "https://www.crowdstrike.com/en-us/press-releases/crowdstrike-introduces-ai-kill-switch-for-ai-safety/",
+          "accessed_on": "2026-12-15"
         }
       ]
     },
@@ -3003,8 +3009,8 @@
           "figure_type": "market share",
           "meets_rule": "yes",
           "limits": "Gartner data for calendar 2024, as presented by KLA. KLA gives no percentage for 2025.",
-          "source_title": "KLA 2026 Investor Day presentation",
-          "url": "https://d1io3yog0oux5.cloudfront.net/_188dfffe948655771a9ebb5f1b53c52e/klatencor/db/1166/10653/file/2026+Investor+Day+Master+Final_IR+copy.pdf",
+          "source_title": "KLA 2026 Investor Day, presentation, slide 9",
+          "url": "https://ir.kla.com/news-events/investor-day-2026",
           "date_label": "2026-03-12",
           "source_type": "primary",
           "accessed_on": "2026-12-15"
@@ -3390,7 +3396,8 @@
           "url": "https://www.constellationenergy.com/news/2026/11/constellation-reports-third-quarter-2026-results.html",
           "date_label": "2026-11-09",
           "source_type": "primary",
-          "accessed_on": "2026-12-09"
+          "accessed_on": "2026-12-09",
+          "limits": "The 55 GW is the whole fleet, including wind and solar; the firm part is not stated separately here."
         }
       ]
     },
@@ -3446,10 +3453,10 @@
           "force": "energy",
           "year": 2026,
           "score": 90,
-          "figure": "Approximately 80 GW of net generation and storage capacity at December 31, 2025",
-          "figure_type": "generating and storage capacity owned (GW)",
+          "figure": "About 32 GW of nuclear and natural gas capacity (our sum) within approximately 80 GW of net generation and storage at December 31, 2025",
+          "figure_type": "firm generation owned (GW), within a mixed fleet",
           "meets_rule": "yes",
-          "limits": "About 32 GW of the total is nuclear and natural gas by our sum of the plant figures in the report; the rest is wind, solar and storage.",
+          "limits": "The 32 GW is our sum of the plant figures in the report. The rest is wind, solar and storage and is not counted as firm.",
           "source_title": "NextEra Energy Form 10-K for 2025 (SEC)",
           "url": "https://www.sec.gov/Archives/edgar/data/37634/000075330826000015/nee-20251231.htm",
           "date_label": "2026-02",
@@ -3513,7 +3520,7 @@
           "figure": "43,641 MW of generating capacity at December 31, 2025: natural gas 26,989 MW, coal 8,743 MW, nuclear 6,448 MW, solar and battery 1,274 MW",
           "figure_type": "generating capacity owned (GW)",
           "meets_rule": "yes",
-          "limits": "A year-end 2025 fleet total. Vistra closed its purchase of Cogentrix (about 5,500 MW of natural gas plants) in October 2026; no later fleet total by fuel has been published.",
+          "limits": "Natural gas, coal and nuclear come to 42,180 MW by our sum; solar and batteries are not counted as firm. A year-end 2025 fleet total. Vistra closed its purchase of Cogentrix (about 5,500 MW of natural gas plants) in October 2026; no later fleet total by fuel has been published.",
           "source_title": "Vistra Form 10-K for 2025 (SEC)",
           "url": "https://www.sec.gov/Archives/edgar/data/1692819/000169281926000006/vistra-20251231.htm",
           "date_label": "2026-02",
@@ -3576,7 +3583,7 @@
   "edition_type": "quarterly_review",
   "cohort_stats": {
     "2026": {
-      "mean": 67.35,
+      "mean": 67.36,
       "median": 62.81
     },
     "2027": {
@@ -3647,6 +3654,6 @@
   },
   "bias_tripwire": {
     "status": "not yet measurable",
-    "note": "The tripwire compares September 2027 assessments with frozen 2027 forecasts, so it cannot fire before then. In this edition the 2027 forecast mean is +4.18 points above the current mean."
+    "note": "The tripwire compares September 2027 assessments with frozen 2027 forecasts, so it cannot fire before then. In this edition the 2027 forecast mean is +4.16 points above the current mean."
   }
 }
