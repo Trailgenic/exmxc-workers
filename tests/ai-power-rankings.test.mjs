@@ -44,7 +44,7 @@ for(const row of raw.rows) {
 // The public method page prints these counts.
 const ruled=raw.rows.flatMap(r=>r.evidence||[]).filter(e=>e.force!=='alignment');
 assert.deepEqual([ruled.length,ruled.filter(e=>e.meets_rule==='yes').length,ruled.filter(e=>e.meets_rule==='closest available').length,ruled.filter(e=>e.source_type==='secondary').length],[55,27,28,3]);
-assert.ok((await readFile('webflow/ai-power-index-methodology-footer.html','utf8')).includes('27 cite a figure of the kind named. 28 cite the closest figure'));
+assert.ok((await readFile('webflow/ai-power-index-methodology-footer.html','utf8')).includes('27 use the requested measure and 28 use the closest available measure we could verify'));
 for(const y of ['2026','2027','2030']) {
   const v=now.rows.map(r=>r.assessments[y].score_unrounded).sort((a,b)=>a-b);
   assert.equal(raw.cohort_stats[y].mean,Math.round(v.reduce((a,b)=>a+b,0)/50*100)/100);
