@@ -37,9 +37,9 @@
       "edition_id": "2026-12-09",
       "as_of": "2026-12-09",
       "label": "December 2026 \u00b7 Quarterly review",
-      "sha256": "c8f3d52dd5ef072c83b98cee528859c5d9fe0cf425a8f39e7314d8a90ba518de",
+      "sha256": "4bacfac487c77d3404dfd0a9e388a2ef55325fd61e0859ac86a901b4df7334d0",
       "methodology_id": "ai-power-rankings-2.1.0",
-      "change_note": "First full quarterly review under methodology 2.1.0. Every current force score of 75 or more is checked against a published figure, and Alignment above 70 now needs documentation that a company can block, revoke and audit AI actions in production. Apple, Oracle, SAP, CrowdStrike, IBM, OpenAI, Huawei and Tencent did not meet that test and are capped at 70. No other score changes; forecasts are unchanged. The 2027 forecast ranks in this edition are new frozen calls."
+      "change_note": "First full quarterly review under methodology 2.1.0. Every current force score of 75 or more is checked against a published figure, and Alignment above 70 now needs documentation that a company can block, revoke and audit AI actions in production. Apple, Oracle, SAP, CrowdStrike, ServiceNow, Palo Alto Networks, Palantir, IBM, Huawei, Tencent and Alibaba did not meet that test and are capped at 70. No other score changes; forecasts are unchanged. The 2027 forecast ranks in this edition are new frozen calls."
     }
   ],
   "methodology_history": [
