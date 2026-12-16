@@ -50,6 +50,12 @@ for(const y of ['2026','2027','2030']) {
   assert.equal(raw.cohort_stats[y].mean,Math.round(v.reduce((a,b)=>a+b,0)/50*100)/100);
   assert.equal(raw.cohort_stats[y].median,Math.round((v[24]+v[25])/2*100)/100);
 }
+// A search gap is not proof that a company publishes nothing: evidence notes from December 2026 on say what we could verify.
+for(const item of POWER_EDITIONS.editions.filter(e=>e.edition_id>='2026-12-09')) {
+  const ed=JSON.parse(await readFile(`data/ai_power_rankings/editions/${item.edition_id}.json`,'utf8'));
+  const notes=[ed.change_note,...ed.rows.flatMap(r=>(r.evidence||[]).map(e=>e.limits||''))];
+  for(const t of notes) assert.ok(!/\bpublish(es|ed)? (no|none|nothing)\b|\bhas published none\b/i.test(t),`${item.edition_id}: unverifiable non-publication claim: ${t}`);
+}
 const f27=getPowerRankings({edition:'2026-12-09',year:2027});
 for(const r of f27.rows) assert.equal(raw.frozen_calls.ranks[r.id],r.assessments[2027].rank);
 assert.equal(at(now,'apple',2026).rank,7);assert.equal(at(now,'nvidia',2026).rank,6);assert.equal(at(now,'palantir',2026).rank,39);assert.equal(at(now,'openai',2026).rank,4);}
